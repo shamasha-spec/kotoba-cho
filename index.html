@@ -2718,13 +2718,15 @@ async function loadAll(){
     var got=await Promise.all([getValues("Vocab Bank!A1:O5000"),getValues("Journal!A1:J1001"),getValues("Grammar!A1:G300").catch(function(){return null;}),
       /* Phase 7: the JLPT reviewer's grammar cards. Only learners with jlpt can read this tab; for everyone else it fails quietly. */
       window.KC_LEARNER?getValues("JLPT Grammar!A1:I1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
-      window.KC_LEARNER?getValues("JLPT Kanji!A1:I1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
-      window.KC_LEARNER?getValues("JLPT Reading!A1:L1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null)]);
-    var prevR=S.jlpt&&S.jlpt.r;
+      window.KC_LEARNER?getValues("JLPT Kanji!A1:J1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
+      window.KC_LEARNER?getValues("JLPT Reading!A1:L1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
+      window.KC_LEARNER?getValues("JLPT Quiz!A1:K2000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null)]);
+    var prevR=S.jlpt&&S.jlpt.r, prevQ=S.jlpt&&S.jlpt.q;
     S.words=parseVocab(got[0]); S.entries=parseJournal(got[1]); S.loaded=true; S.lastSync=new Date();
     if(!(got[3]&&got[3].keep)){ var jg=got[3]?parseJxGrammar(got[3]):[], jk=got[4]&&!got[4].keep?parseJxKanji(got[4]):((S.jlpt&&S.jlpt.k)||[]); S.jlpt=(jg.length||jk.length)?{g:jg,k:jk}:null; }
     else if(got[4]&&!got[4].keep&&S.jlpt) S.jlpt.k=parseJxKanji(got[4]);
     if(S.jlpt) S.jlpt.r=(got[5]&&!got[5].keep)?parseJxReading(got[5]):(prevR||[]);
+    if(S.jlpt) S.jlpt.q=(got[6]&&!got[6].keep)?parseJxQuiz(got[6]):(prevQ||[]);
     /* Phase 7: the reviewer's Home covers Review, so the Review tab is hidden for these accounts */
     document.documentElement.classList.toggle("kc-jlpt",!!S.jlpt); if(S.jlpt&&S.tab==="review") setTab("add",{noAnim:true});
     if(got[2]) S.sheetG=parseGrammarTab(got[2]); else S.sheetG=S.sheetG||[];
@@ -5346,7 +5348,7 @@ var JX_SETS={
   q:{k:"問",tone:"t-q",ja:"模擬問題",en:"Quiz",unit:["question","questions"],sub:"Pick a part. Multiple choice, like the real test.",all:"Mixed quiz",quiz:1},
   r:{k:"読",tone:"t-r",ja:"読解",en:"Reading",unit:["passage","passages"],sub:"Pick a length. Read the text, then answer.",all:"Mixed reading",quiz:1}
 };
-S.jx={v:"home",set:"g",sort:recall("kc-jx-sort")||"order",deck:null};
+S.jx={v:"home",set:"g",sort:recall("kc-jx-sort")||"order",kv:recall("kc-jx-kview")||"set",deck:null};
 function parseJxGrammar(rows){
   var out=[];
   (rows||[]).forEach(function(r,i){
@@ -5362,7 +5364,9 @@ function parseJxKanji(rows){
     if(i===0||!r) return; var c=function(k){return String(r[k]==null?"":r[k]).trim();};
     if(!c(0)||!c(2)) return;
     var words=c(6)?c(6).split(/\s*;\s*(?=[^|;]+\|)/).map(function(w){ var p=w.split("|"); return {jp:(p[0]||"").trim(),kana:(p[1]||"").trim(),en:(p[2]||"").trim()}; }).filter(function(w){return w.jp;}):[];
-    out.push({t:"k",id:c(0),grp:c(1)||"Set",kj:c(2),m:c(3),on:c(4),kun:c(5),words:words,st:c(7)});
+    /* column J "Book": lesson code|title|English title|order, from 総まとめ N3 漢字 */
+    var bk=c(9).split("|");
+    out.push({t:"k",id:c(0),grp:c(1)||"Set",kj:c(2),m:c(3),on:c(4),kun:c(5),words:words,st:c(7),bk:bk[0]||"",bkJa:bk[1]||"",bkEn:bk[2]||"",bkN:+bk[3]||0});
   });
   return out;
 }
@@ -5376,7 +5380,20 @@ function jxVocab(){
   S.jxVC={src:S.words,items:items}; return items;
 }
 function jxItems(set){ return set==="v"?jxVocab():set==="q"?jxQuizBank():((S.jlpt&&S.jlpt[set])||[]); }
+/* 総まとめ book order: 第N週, day 1 to 6, then the quiz page */
+function jxBookKey(c){ var m=String(c).match(/^(\d+)-(\w+)$/); return m?(+m[1])*10+(m[2]==="Q"?7:+m[2]||8):999; }
+function jxBookGroups(){
+  var map={}, order=[];
+  jxItems("k").forEach(function(it){ if(!it.bk) return; if(!map[it.bk]){ map[it.bk]=[]; order.push(it.bk); } map[it.bk].push(it); });
+  order.sort(function(a,b){ return jxBookKey(a)-jxBookKey(b); });
+  return order.map(function(k,i){
+    var items=map[k].slice().sort(function(a,b){return a.bkN-b.bkN;}), m=k.split("-"), f=items[0];
+    var ja="第"+m[0]+"週 "+(m[1]==="Q"?"":m[1]+"日目 ")+(f.bkJa||"");
+    return {key:"bk:"+k,ja:ja,en:items.map(function(x){return x.kj;}).join(""),items:items,i:i};
+  });
+}
 function jxGroups(set){
+  if(set==="k"&&S.jx.kv==="book"&&jxItems("k").some(function(it){return it.bk;})) return jxBookGroups();
   var G=jxItems(set), map={}, order=[];
   if(set==="g") order=JX_GROUPS.map(function(x){return x[0];});
   if(set==="q") order=JXQ_PARTS.map(function(x){return x[0];});
@@ -5387,7 +5404,7 @@ function jxGroups(set){
     if(set==="g") en=(JX_GROUPS.find(function(x){return x[0]===k;})||[k,""])[1];
     if(set==="k"){ ja=k.replace(/^Set\s*/i,"セット "); en=items.slice(0,8).map(function(x){return x.kj;}).join(""); }
     if(set==="v"){ ja=k; en=""; }
-    if(set==="q"){ var P=JXQ_PARTS.find(function(x){return x[0]===k;})||[k,k,""]; ja=P[1]; en=P[2]; }
+    if(set==="q"){ var P=JXQ_PARTS.find(function(x){return x[0]===k;})||[k,k,/^れんしゅう/.test(k)?"Drills · 総まとめ N3 漢字":/^実戦問題/.test(k)?"Weekly test · 総まとめ N3 漢字":""]; ja=P[1]; en=P[2]; }
     if(set==="r"){ ja=k; en=JXR_LEN[k]||""; }
     return {key:k,ja:ja,en:en,items:items,i:i};
   });
@@ -5460,10 +5477,14 @@ function jxSetView(){
   if(sort==="new") rows=rows.filter(function(r){return r.st.k==="none";});
   var all=jxItems(set);
   var chips=[["order","All"],["weak","Weakest first"],["new","Not started"]].map(function(c){ return '<button type="button" class="jx-chip" data-jx="sort" data-v="'+c[0]+'" aria-pressed="'+(sort===c[0])+'">'+c[1]+'</button>'; }).join("");
+  /* kanji: two ways in, the frequency sets or the 総まとめ book. Same cards and progress either way. */
+  if(set==="k"&&all.some(function(it){return it.bk;})) chips='<div class="jx-chips" role="group" aria-label="Kanji order">'+[["set","Sets"],["book","総まとめ book"]].map(function(c){ return '<button type="button" class="jx-chip" data-jx="kview" data-v="'+c[0]+'" aria-pressed="'+((S.jx.kv==="book")===(c[0]==="book"))+'">'+c[1]+'</button>'; }).join("")+'</div>'+
+    '<div class="jx-chips" role="group" aria-label="Sort groups">'+chips;
+  else chips='<div class="jx-chips" role="group" aria-label="Sort groups">'+chips;
   return '<button type="button" class="jx-back" data-jx="home">'+JX_BACK+'<span>Home</span></button>'+
     '<div class="jx-head"><span class="jx-seal '+D.tone+'" lang="ja" aria-hidden="true">'+D.k+'</span><div><h2 lang="ja">'+D.ja+' <span>'+D.en+'</span></h2><p>'+D.sub+'</p></div></div>'+
     '<button type="button" class="btn primary jx-all" data-jx="all">'+D.all+' <small>'+jxDone(all)+' / '+all.length+'</small></button>'+
-    '<div class="jx-chips" role="group" aria-label="Sort groups">'+chips+'</div>'+
+    chips+'</div>'+
     '<p class="jx-key"><span><span class="jx-b weak" lang="ja">弱</span>under 60% right</span><span><span class="jx-b mid" lang="ja">中</span>60 to 84%</span><span><span class="jx-b strong" lang="ja">強</span>85%+</span><span><span class="jx-b none" lang="ja">未</span>not started</span></p>'+
     '<div class="jx-groups">'+(rows.length?rows.map(function(r){
       return '<button type="button" class="jx-grp" data-jx="grp" data-g="'+esc(r.g.key)+'"><span class="jx-b '+r.st.k+'" lang="ja" title="'+(r.st.pct==null?'Not started':r.st.pct+'% right')+'">'+r.st.b+'</span>'+
@@ -5569,6 +5590,7 @@ $("#home-tiles").addEventListener("click",function(e){
   else if(a==="all"){ var it=jxItems(set); jxStart(it,JX_SETS[set].ja+" · All","set",set==="r"?3:jxLimit(it.length)); }
   else if(a==="grp"){ var g=jxGroups(set).find(function(x){return x.key===b.dataset.g;}); if(g) jxStart(g.items,g.ja,"set",set==="v"?Math.max(20,jxLimit(20)):set==="q"?jxLimit(g.items.length):set==="r"?3:0,g.key); }
   else if(a==="sort"){ S.jx.sort=b.dataset.v; store("kc-jx-sort",S.jx.sort); renderHome(); }
+  else if(a==="kview"){ S.jx.kv=b.dataset.v; store("kc-jx-kview",S.jx.kv); renderHome(); }
   else if(a==="flip") jxFlip();
   else if(a==="pick") jxPick(+b.dataset.i);
   else if(a==="rpick") jxRPick(+b.dataset.q,+b.dataset.i);
@@ -5664,12 +5686,20 @@ function jxQuizBank(){
   extra.forEach(function(q){ items.push(q); });
   S.jxQB={key:key,items:items}; return items;
 }
+var JXQ_CODES={I:"正しいほうに○をつけなさい。",F:"（　）に入れるのに最もよいものを一つえらびなさい。",II:"＿＿の正しい読みに○をつけなさい。",III:"＿＿の正しい漢字に○をつけなさい。",
+  Q:"２つの□には同じ漢字が入ります。どれが入りますか。",Z1:"＿＿に入る漢字はどちら？",Z4:"＿＿の読みはどちら？",Z5:"＿＿はどちらの漢字を使う？",
+  M1:"＿＿のことばの読み方として最もよいものを、1・2・3・4から一つえらびなさい。",M2:"＿＿のことばを漢字で書くとき、最もよいものを、1・2・3・4から一つえらびなさい。",
+  M3:"（　）に入れるのに最もよいものを、1・2・3・4から一つえらびなさい。"};
 function parseJxQuiz(rows){
   var out=[];
   (rows||[]).forEach(function(r,i){
     if(i===0||!r) return; var c=function(k){return String(r[k]==null?"":r[k]).trim();};
     var ch=[c(4),c(5),c(6),c(7)].filter(Boolean), a=(+c(8)||0)-1; if(!c(0)||ch.length<2||a<0||a>=ch.length) return;
-    out.push({t:"q",id:"q:x:"+c(0),grp:"x",part:"x",qtext:c(2),sent:c(3),ch:ch,ans:a,expl:c(9),src:c(10)});
+    /* Type can be a short code (総まとめ N3 漢字 rows); it opens into the question text. With no explanation, show the answer in place. */
+    var qt=JXQ_CODES[c(2)]||c(2), ex=c(9), sent=c(3);
+    if(!ex&&/\[\[[^\]]*\]\]/.test(sent)){ var rd=/^(II|Z4|M1)$/.test(c(2)), A=ch[a];
+      ex=sent.replace(/\[\[([^\]]*)\]\]/g,function(_,x,at,all){ if(rd){ var aft=all.slice(at+_.length); for(var n=A.length-1;n>0;n--){ if(aft.indexOf(A.slice(-n))===0){ A=A.slice(0,-n); break; } } } return rd?(/^[\u3400-\u9fff々]+$/.test(x)?x+"("+A+")":x+"（"+A+"）"):(/^[\u3400-\u9fff々]+$/.test(A)?A+"("+x+")":A+"（"+x+"）"); }); }
+    out.push({t:"q",id:"q:x:"+c(0),grp:c(1)||"x",part:"x",qtext:qt,sent:sent,ch:ch,ans:a,expl:ex,src:c(10)});
   });
   return out;
 }
