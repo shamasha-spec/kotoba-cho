@@ -2722,7 +2722,7 @@ async function loadAll(){
       window.KC_LEARNER?getValues("JLPT Reading!A1:L1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
       window.KC_LEARNER?getValues("JLPT Quiz!A1:K2000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null)]);
     var prevR=S.jlpt&&S.jlpt.r, prevQ=S.jlpt&&S.jlpt.q;
-    S.words=parseVocab(got[0]); S.entries=parseJournal(got[1]); S.loaded=true; S.lastSync=new Date();
+    S.words=parseVocab(got[0]); S.entries=parseJournal(got[1]); S.loaded=true; S.lastSync=new Date(); setTimeout(libDeepLink,300);
     if(!(got[3]&&got[3].keep)){ var jg=got[3]?parseJxGrammar(got[3]):[], jk=got[4]&&!got[4].keep?parseJxKanji(got[4]):((S.jlpt&&S.jlpt.k)||[]); S.jlpt=(jg.length||jk.length)?{g:jg,k:jk}:null; }
     else if(got[4]&&!got[4].keep&&S.jlpt) S.jlpt.k=parseJxKanji(got[4]);
     if(S.jlpt) S.jlpt.r=(got[5]&&!got[5].keep)?parseJxReading(got[5]):(prevR||[]);
@@ -4410,7 +4410,7 @@ function renderHome(){
         '<button class="mt-add'+(S.bannerAdd?' on':'')+'" data-act="addword" data-tip="'+(S.bannerAdd?'Close':'Add a word')+'" aria-expanded="'+!!S.bannerAdd+'"><span class="mt-add-ico" aria-hidden="true">＋</span><span class="mt-add-txt">'+(S.bannerAdd?'Close':'Add a word')+'</span></button>'+
         '<div class="wb" data-state="'+(S.bannerAdd?'add':'wotd')+'">'+wotdHtml()+'<div class="wb-add">'+bannerAddHtml()+'</div></div>'+
         '<div class="mt-lab"><span lang="ja">単語</span><b>Words</b><small>'+S.words.length+(S.words.length===1?' word':' words')+(newD?', newest: '+esc(newD.en):'')+'</small></div></div>'+
-        libHomeHtml()+'<div id="hchat-slot"></div></div>'+
+        libHomeHtml()+'</div>'+
       '<div class="mt-addslot'+(S.homeAdd?' on':'')+'" id="home-addslot"></div>'+
       '<div class="hd-tiles">'+
         hdTile("rank","var(--"+RI.cv+RI.idx+")",R.k,"段位","Mastery",R.en+', '+(NX?Math.max(1,Math.ceil(RI.hi-RI.score))+'% to next':'top rank'),R.k.length>1)+
@@ -4422,7 +4422,7 @@ function renderHome(){
   var html='<div class="greet-wrap"><div class="greet-date"><span lang="ja">'+jpDate+'</span><span>'+enDate+'</span></div><h2 class="greet"><span lang="ja">'+G[0]+'</span><span>'+esc((window.KC_ME&&window.KC_ME.name)||"Pete")+'</span></h2><p class="greet-sub">'+G[1]+'. Pick up where you left off.</p></div>';
   var dueN=S.words.filter(function(w){return !w.next||w.next<=t;}).length;
   if(S.words.length) html+='<button class="home-review" data-act="home-review"><span class="hr-ico" aria-hidden="true"><span class="fc fc-b"></span><span class="fc fc-f"><i lang="ja">あ</i><i>a</i></span></span><span class="hr-txt"><b><span lang="ja">復習</span> Start reviewing</b><small>'+(dueN?dueN+(dueN===1?' card':' cards')+' due today':'Nothing due, try a random mix')+'</small></span><span class="hr-arrow" aria-hidden="true">›</span></button>';
-  html+='<div id="hchat-slot"></div>';
+  /* Dec 1: アンちゃん removed from Home (Pete doesn't use the chat). Past chats stay in the Journal. */
   var newest=S.words.slice().sort(function(x,y){return y.row-x.row;})[0];
   function mt(o){
     return '<div class="mt'+(o.wide?' wide':'')+(o.wide&&S.bannerAdd?' adding':'')+'" data-go="'+o.go+'" role="link" tabindex="0" aria-label="'+o.en+'" style="--cv:'+o.c+'">'+
@@ -6617,6 +6617,17 @@ function libPosFlush(){
 }
 document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") libPosFlush(); else if(libOwner()) setTimeout(function(){ libPosPull(true); },1200); });
 window.addEventListener("online",function(){ if(LIB.posDirty) libPosFlush(); });
+/* Dec 1: launcher link. #read opens the book read last; #read=<fileId> opens that book at the saved page. */
+async function libDeepLink(){
+  var m=location.hash.match(/^#read(?:=([\w-]+))?$/); if(!m||!S.loaded||!LIB||!libOwner()) return;
+  history.replaceState(null,"",location.pathname+location.search);
+  if(!LIB.books) await libLoad();
+  var id=m[1];
+  if(!id){ var pos=libPos(), lp=null; libAll().forEach(function(b){ var p=pos[b.id]; if(p&&p.n&&p.at&&(!lp||p.at>lp.at)){ id=b.id; lp=p; } }); }
+  var b=id&&libFind(id);
+  if(b&&!b.tooBig){ if(!(LIB.open&&LIB.open.b.id===id)) libOpen(id); } else setTab("library");
+}
+window.addEventListener("hashchange",libDeepLink);
 /* Home: Continue reading card (option A) */
 function libHomeHtml(){
   if(!LIB||!libOwner()) return "";
