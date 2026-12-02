@@ -1865,9 +1865,9 @@ body.lib-open{overflow:hidden}
 .lib-reader.desk .lr-sheet{left:0;right:380px}
 .lib-reader.desk.focus .lr-sheet{right:0}
 .lr-look{flex:0 1 auto;max-height:55%;overflow:auto;border-bottom:1px solid var(--line);overscroll-behavior:contain}
-.lib-reader.desk .lr-look .lr-card{position:static;animation:none;box-shadow:none;border-radius:0;max-width:none;max-height:none;overflow:visible;background:none;padding:14px 16px 16px}
-.lib-reader.desk .lr-look .lc-grab{display:none}
-.lib-reader.desk .lr-look .lc-word{font-size:1.9rem}
+.lib-reader .lr-look .lr-card{position:static;animation:none;box-shadow:none;border-radius:0;max-width:none;max-height:none;overflow:visible;background:none;padding:14px 16px 16px}
+.lib-reader .lr-look .lc-grab{display:none}
+.lib-reader .lr-look .lc-word{font-size:1.9rem}
 .lc-img{display:block;width:100%;max-height:120px;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#fff}
 .lr-pick.ring{border-radius:50%;border-color:#D8382B;background:rgba(216,56,43,.1)}
 .lr-toolsp{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
@@ -2033,7 +2033,6 @@ body.lib-open{overflow:hidden}
 .lib-reader.desk.panel-on:not(.focus) .lr-penfab{right:400px}
 .lib-reader:not(.desk).panel-on>.lr-side{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;height:72%;z-index:12;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -14px 34px -14px rgba(0,0,0,.35);animation:lrSheetUp .4s var(--lr-ease)}
 @keyframes lrSheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.lib-reader:not(.desk) .lr-tab[data-t="find"]{display:none}
 .lib-reader:not(.desk) .lr-tabs{padding-right:52px}
 .lib-reader:not(.desk).panel-on .lr-sidex{display:grid;place-items:center;position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--muted);font-size:1.4rem;cursor:pointer;z-index:1}
 @media (max-width:560px){.lr-back span{display:none}.lr-back{padding:0 4px}.lr-scl,.lr-scr{min-width:0}.lr-scr{display:none}}
@@ -6577,7 +6576,6 @@ async function libOpen(id,cont){
   var bt=libTitle(b.name), bsub=b.parent?libTitle(b.parent.name).t:(bt.s||"Library");
   R.innerHTML='<div class="lr-bar lr-bar2"><button type="button" class="lr-back" data-act="lr-close" aria-label="Close the book" title="Back to the shelf">'+LR2.back+'<span lang="ja">図書館</span></button>'+
     '<div class="lr-mid"><span class="lr-t" title="'+esc(b.name)+'">'+esc(bt.t)+'</span><span class="lr-sub">'+esc(bsub)+' · <span class="lr-pg" id="lr-pg" aria-live="polite"></span></span></div>'+
-    '<button type="button" class="lr-btn" data-act="lr-find" aria-label="Find a word" title="Find a word">'+LR2.find+'</button>'+
     '<button type="button" class="lr-btn" data-act="lr-view" aria-label="Page view and size" title="Page view and size" aria-expanded="false">'+LR2.aa+'</button>'+
     '<button type="button" class="lr-btn lr-pbtn" data-act="lr-panel" aria-label="Study panel" title="Study panel" aria-pressed="false">'+LR2.panel+'</button></div>'+
     '<div class="lr-body" id="lr-body"><div class="lr-msg" id="lr-msg" role="status">'+libLoadHtml("本(ほん)を開(ひら)いています","Opening your book…",true)+'</div></div>'+
@@ -6973,11 +6971,15 @@ function libPanelSet(on){
   var O=LIB.open; if(!O) return; var cur=O.sizes?libCurPage():1;
   O.el.classList.toggle("panel-on",on); libBars(true);
   var pb=O.el.querySelector('[data-act="lr-panel"]'); if(pb) pb.setAttribute("aria-pressed",String(on));
+  libFindBtn();
   if(LIB.card&&LIB.card.el&&LIB.card.el.closest(".lr-side")){ LIB.card.el.remove(); LIB.card=null; }
   if(on){ libPanel(); if(libDesk()&&LIB.ptab==="find"&&!LIB.card) libCardOpen("","",cur,"search"); }
   if(O.el.classList.contains("desk")) setTimeout(function(){ if(LIB.open!==O||!O.sizes) return; libLayout(); libGo(cur); },260);
 }
 /* Dec 2: the Aa menu holds page view, size and full screen */
+function libFindBtn(){ var O=LIB.open; if(!O) return; var fb=O.el.querySelector('.lr-bar2 [data-act="lr-find"]'); if(!fb) return;
+  var on=O.el.classList.contains("desk")?(O.el.classList.contains("panel-on")&&LIB.ptab==="find"):!!(LIB.card&&LIB.card.st==="search");
+  fb.setAttribute("aria-pressed",String(on)); }
 function libViewHtml(){
   var desk=LIB.open&&LIB.open.el.classList.contains("desk"), full=LIB.open&&LIB.open.el.classList.contains("focus");
   return '<div class="lr-vlab">Pages</div><div class="lr-seg" role="group" aria-label="Page view">'+
@@ -7144,7 +7146,9 @@ function libReaderClick(e){
   else if(act==="lr-pen") libTool("pen");
   else if(act==="lr-zoom") libZoom(+a.dataset.d);
   else if(act==="lr-find"&&LIB.open.el.classList.contains("desk")){
-    if(!LIB.open.el.classList.contains("panel-on")||LIB.ptab!=="find"){ LIB.ptab="find"; store("kc-lib-ptab","find"); libPanelSet(true); }
+    /* Dec 2: press Find again to hide it */
+    if(LIB.open.el.classList.contains("panel-on")&&LIB.ptab==="find"){ libPanelSet(false); return; }
+    LIB.ptab="find"; store("kc-lib-ptab","find"); libPanelSet(true);
     setTimeout(function(){ var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); },60); }
   else if(act==="lr-find"){
     if(libDesk()){ if(!LIB.card||LIB.card.st!=="search") libCardOpen("","",libCurPage(),"search"); var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); }
@@ -7163,7 +7167,7 @@ function libReaderClick(e){
   else if(act==="ln-del") libNoteDelete();
   else if(act==="ln-c") libNoteColor(a.dataset.c);
   else if(act==="lr-full") libFull();
-  else if(act==="lp-tab"){ LIB.ptab=a.dataset.t; store("kc-lib-ptab",LIB.ptab); libPanel(); }
+  else if(act==="lp-tab"){ LIB.ptab=a.dataset.t; store("kc-lib-ptab",LIB.ptab); libPanel(); libFindBtn(); }
   else if(act==="lp-hl") libGo(+a.dataset.p);
   else if(act==="lp-gpage") libPageGrammar();
   else if(act==="lp-gopen"){ LIB.gopen[a.dataset.id]=!LIB.gopen[a.dataset.id]; var gr=LIB.open.el.querySelector("#lr-gres"); if(gr) gr.innerHTML=libGramHtml(LIB.gq); }
@@ -7392,7 +7396,7 @@ function libCardOpen(q,sent,page,st,img){
   if((C.st==="type"||C.st==="search")&&!C.idle) setTimeout(function(){ var i=el.querySelector(C.st==="search"?"#lc-s":"#lc-q"); if(i) i.focus({preventScroll:true}); },80);
 }
 function libCardClose(final){
-  if(!LIB.card) return; var el=LIB.card.el; LIB.card=null; if(el) el.remove();
+  if(!LIB.card) return; var el=LIB.card.el; LIB.card=null; if(el) el.remove(); libFindBtn();
   if(LIB.open){ LIB.open.el.querySelectorAll(".lr-pick").forEach(function(x){ x.remove(); }); if(!LIB.note) LIB.open.el.classList.remove("has-sheet"); if(!final&&libDesk()) libCardOpen("","",libCurPage(),"search"); }
 }
 /* search your own Vocab Bank from the reader (Oct 30). No AI. If nothing matches, Look it up asks Auto-fill. */
@@ -7464,7 +7468,7 @@ function libCardRender(){
     h+='<div class="hint">Source: Reading · Tags: '+esc(libBookTag())+' · p. '+C.page+'</div>'+
       '<div class="lc-row"><button type="button" class="btn primary lc-save" data-act="lc-save">Save word</button>'+(C.edit?'':'<button type="button" class="btn small" data-act="lc-edit">Edit</button>')+'</div>';
   }
-  C.el.innerHTML=h; libCardPlace();
+  C.el.innerHTML=h; libCardPlace(); libFindBtn();
 }
 async function libCardFill(){ var C0=LIB.card; if(C0&&C0.img) return libCardVision(); return libCardFillText(); }
 async function libCardFillText(){
@@ -7546,7 +7550,8 @@ async function libCardAct(act,btn){
    book plus your highlights), Grammar (search your points, or ask what grammar this page uses) and Words (added from this
    book). Phones keep the normal reader. ---------- */
 LIB.ptab=recall("kc-lib-ptab")||"find"; LIB.recent=[]; LIB.pgram={}; LIB.gopen={}; LIB.gq="";
-function libDesk(){ var O=LIB.open; return !!(O&&O.el.classList.contains("desk")&&O.el.classList.contains("panel-on")&&!O.el.classList.contains("focus")); }
+/* Dec 2: true when the word card lives in the study panel: the panel is open on the 辞書 Find tab (any screen size) */
+function libDesk(){ var O=LIB.open; return !!(O&&O.el.classList.contains("panel-on")&&!O.el.classList.contains("focus")&&LIB.ptab==="find"); }
 function libSideHtml(){
   return '<button type="button" class="lr-sidex" data-act="lr-panel" aria-label="Close the study panel">×</button><section class="lr-toolsp" aria-label="Study tools"><div class="lr-tabs" role="tablist">'+
     [["find","辞書","Find"],["grammar","文法","Grammar"],["words","単語","Words"],["notes","メモ","Notes"]].map(function(t){ return '<button type="button" role="tab" class="lr-tab" data-act="lp-tab" data-t="'+t[0]+'" aria-selected="'+(LIB.ptab===t[0])+'"><span lang="ja">'+t[1]+'</span>'+t[2]+'</button>'; }).join("")+
@@ -7561,9 +7566,8 @@ function libSetDesk(){
 }
 function libPanel(){
   var tp=LIB.open&&LIB.open.el.querySelector("#lr-tp"); if(!tp) return;
-  if(LIB.ptab==="find"&&!LIB.open.el.classList.contains("desk")) LIB.ptab="words";
   var sd=LIB.open.el.querySelector("#lr-side"); if(sd) sd.dataset.t=LIB.ptab;
-  if(LIB.ptab==="find"){ LIB.open.el.querySelectorAll(".lr-tab").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.t==="find")); }); tp.innerHTML=""; if(libDesk()&&!LIB.card) libCardOpen("","",libCurPage(),"search"); return; }
+  if(LIB.ptab==="find"){ LIB.open.el.querySelectorAll(".lr-tab").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.t==="find")); }); tp.innerHTML=""; if(LIB.card&&!LIB.card.el.closest(".lr-side")) libCardClose(true); if(libDesk()&&!LIB.card) libCardOpen("","",libCurPage(),"search"); return; }
   LIB.open.el.querySelectorAll(".lr-tab").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.t===LIB.ptab)); });
   if(LIB.ptab==="notes"){
     tp.innerHTML='<label for="lr-npad" class="lr-lab">Notes for this book</label><textarea id="lr-npad" lang="ja" placeholder="Anything you want to remember from this book. Saves as you type.">'+esc(LIB.bookNotes||"")+'</textarea>'+
