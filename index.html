@@ -2702,7 +2702,9 @@ async function loadAll(){
       window.KC_LEARNER?getValues("JLPT Kanji!A1:J1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
       window.KC_LEARNER?getValues("JLPT Reading!A1:L1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
       window.KC_LEARNER?getValues("JLPT Quiz!A1:K2000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null)]);
-    applyGot(got); S.fromSnap=false; S.fresh=true; snapSave(got);
+    applyGot(got); S.fromSnap=false; S.fresh=true;
+    /* keep the device copy only when every tab came back (a failed JLPT read would otherwise be saved as a gap) */
+    if(!got.some(function(x){ return x&&x.keep; })) snapSave(got);
   }catch(e){ S.error=e; }
   S.loading=false; renderAll();
 }
