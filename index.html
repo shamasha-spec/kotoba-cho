@@ -6578,6 +6578,7 @@ async function libOpen(id,cont){
   var bt=libTitle(b.name), bsub=b.parent?libTitle(b.parent.name).t:(bt.s||"Library");
   R.innerHTML='<div class="lr-bar lr-bar2"><button type="button" class="lr-back" data-act="lr-close" aria-label="Close the book" title="Back to the shelf">'+LR2.back+'<span lang="ja">図書館</span></button>'+
     '<div class="lr-mid"><span class="lr-t" title="'+esc(b.name)+'">'+esc(bt.t)+'</span><span class="lr-sub">'+esc(bsub)+' · <span class="lr-pg" id="lr-pg" aria-live="polite"></span></span></div>'+
+    '<button type="button" class="lr-btn" data-act="lr-find" aria-label="Find a word" title="Find a word" aria-pressed="false">'+LR2.find+'</button>'+
     '<button type="button" class="lr-btn" data-act="lr-view" aria-label="Page view and size" title="Page view and size" aria-expanded="false">'+LR2.aa+'</button>'+
     '<button type="button" class="lr-btn lr-pbtn" data-act="lr-panel" aria-label="Study panel" title="Study panel" aria-pressed="false">'+LR2.panel+'</button></div>'+
     '<div class="lr-body" id="lr-body"><div class="lr-msg" id="lr-msg" role="status">'+libLoadHtml("本(ほん)を開(ひら)いています","Opening your book…",true)+'</div></div>'+
@@ -6980,7 +6981,7 @@ function libPanelSet(on){
 }
 /* Dec 2: the Aa menu holds page view, size and full screen */
 function libFindBtn(){ var O=LIB.open; if(!O) return; var fb=O.el.querySelector('.lr-bar2 [data-act="lr-find"]'); if(!fb) return;
-  var on=O.el.classList.contains("desk")?(O.el.classList.contains("panel-on")&&LIB.ptab==="find"):!!(LIB.card&&LIB.card.st==="search");
+  var on=O.el.classList.contains("panel-on")&&LIB.ptab==="find";
   fb.setAttribute("aria-pressed",String(on)); }
 function libViewHtml(){
   var desk=LIB.open&&LIB.open.el.classList.contains("desk"), full=LIB.open&&LIB.open.el.classList.contains("focus");
@@ -7147,14 +7148,11 @@ function libReaderClick(e){
   else if(act==="lr-panel") libPanelSet(!LIB.open.el.classList.contains("panel-on"));
   else if(act==="lr-pen") libTool("pen");
   else if(act==="lr-zoom") libZoom(+a.dataset.d);
-  else if(act==="lr-find"&&LIB.open.el.classList.contains("desk")){
-    /* Dec 2: press Find again to hide it */
+  else if(act==="lr-find"){
+    /* Dec 2: the magnifier opens the study panel on 辞書 Find, on every screen. Press it again to hide it. */
     if(LIB.open.el.classList.contains("panel-on")&&LIB.ptab==="find"){ libPanelSet(false); return; }
     LIB.ptab="find"; store("kc-lib-ptab","find"); libPanelSet(true);
     setTimeout(function(){ var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); },60); }
-  else if(act==="lr-find"){
-    if(libDesk()){ if(!LIB.card||LIB.card.st!=="search") libCardOpen("","",libCurPage(),"search"); var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); }
-    else if(LIB.card&&LIB.card.st==="search") libCardClose(); else libCardOpen("","",libCurPage(),"search"); }
   else if(act==="lr-mode") libSetMode(libBook()?"scroll":"book");
   else if(act==="lr-turn") libTurn(+a.dataset.d);
   else if(act==="le-next") libNext();
