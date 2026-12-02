@@ -1962,6 +1962,82 @@ body.lib-open{overflow:hidden}
 .lr-body.book{display:flex;padding:10px 0 calc(118px + env(safe-area-inset-bottom,0px))}
 .lib-reader.desk>.lr-body.book{padding:14px 0 18px}
 .lr-body.book.fit{overflow:hidden;touch-action:none}
+/* ---------- Dec 2: calmer reader ---------- */
+.lib-reader{--lr-ease:cubic-bezier(.22,.9,.24,1)}
+.lr-bar2{min-height:60px;box-sizing:border-box;gap:2px;padding:6px 8px;background:color-mix(in srgb,var(--surface) 94%,transparent);transition:margin .45s var(--lr-ease),opacity .3s var(--lr-ease);z-index:4}
+.lr-back{display:flex;align-items:center;gap:2px;height:44px;padding:0 12px 0 4px;border:0;border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer;flex:none}
+.lr-back:hover{background:var(--paper)}
+.lr-mid{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:0 6px}
+.lr-bar2 .lr-t{flex:none;max-width:100%;padding:0;font-family:var(--serif);font-size:1rem}
+.lr-sub{font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lr-sub .lr-pg{font-size:inherit;padding:0;color:inherit}
+.lr-bar2 .lr-btn{border-radius:22px;color:var(--muted)}
+.lr-bar2 .lr-btn:hover,.lr-bar2 .lr-btn[aria-expanded="true"],.lr-bar2 .lr-btn[aria-pressed="true"]{color:var(--ink);background:var(--paper)}
+.lr-scrub{flex:none;display:flex;align-items:center;gap:14px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--surface) 94%,transparent);border-top:1px solid var(--line);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;transition:margin .45s var(--lr-ease),opacity .3s var(--lr-ease);z-index:4}
+.lr-scrub[hidden]{display:none}
+.lr-scl{min-width:92px}.lr-scr{min-width:92px;text-align:right}
+.lr-scrub input{flex:1;min-width:0;accent-color:var(--ai);height:28px;margin:0;cursor:pointer}
+.lib-reader.bars-off .lr-bar2{margin-top:-60px;opacity:0;pointer-events:none}
+.lib-reader.bars-off .lr-scrub{margin-bottom:calc(-50px - env(safe-area-inset-bottom,0px));opacity:0;pointer-events:none}
+.lib-reader.bars-off .lr-penfab{opacity:0;pointer-events:none;transform:scale(.85)}
+.lib-reader .lr-body,.lib-reader .lr-body.book{padding-bottom:16px}
+.lib-reader .lr-turn{opacity:.55}
+.lr-penfab{position:absolute;right:20px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);cursor:pointer;transition:opacity .3s var(--lr-ease),transform .3s var(--lr-ease)}
+.lr-penfab svg{width:22px;height:22px}
+.lib-reader:not([data-tool="read"]) .lr-penfab,.lib-reader.has-sheet .lr-penfab{opacity:0;pointer-events:none;transform:scale(.85)}
+.lib-reader>.lr-dock.lr-dock2,.lib-reader.desk>.lr-dock.lr-dock2{position:absolute;left:50%;right:auto;top:auto;bottom:calc(78px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:auto;margin:0;padding:6px 6px 6px 14px;border-radius:30px;background:#1C2220;color:#F1F2EE;display:flex;z-index:6;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);animation:lrDockIn .35s var(--lr-ease)}
+.lib-reader>.lr-dock.lr-dock2[hidden]{display:none}
+@keyframes lrDockIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translateX(-50%)}}
+.lr-dock2 .lt-row{display:flex;align-items:center;gap:8px;padding:0!important;border:0!important;order:0!important}
+.lr-dock2 .lt-sw{width:28px;height:28px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.lr-dock2 .lt-sep{width:1px;height:24px;background:rgba(255,255,255,.22);margin:0 2px}
+.lr-dock2 .lt-ib{width:44px;height:44px;border-radius:22px;color:#F1F2EE}
+.lr-dock2 .lt-ib[aria-pressed="true"]{background:#F1F2EE;color:#1C2220}
+.lt-done{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:#F1F2EE;color:#1C2220;font:inherit;font-weight:700;cursor:pointer;margin-left:4px}
+.lr-viewm{position:absolute;top:62px;right:58px;z-index:20;width:250px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.35);display:grid;gap:8px;animation:lrDockIn2 .3s var(--lr-ease)}
+@keyframes lrDockIn2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lr-vlab{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lr-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:12px;background:var(--paper)}
+.lr-seg button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.lr-seg button svg{width:18px;height:18px}
+.lr-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.lr-zrow{display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--paper);padding:2px}
+.lr-zrow span{font-variant-numeric:tabular-nums;font-size:.9rem}
+.lr-vfull{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.lr-vfull[aria-pressed="true"]{background:var(--ai-soft);color:var(--ai);border-color:transparent}
+.lr-full{display:none!important}
+.lc-acts{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.lc-hls{display:flex;gap:8px}
+.lc-acts .lt-sw{width:30px;height:30px;box-shadow:0 0 0 1px var(--line)}
+.lc-acts .lt-sw[aria-pressed="true"]{border-color:var(--surface);box-shadow:0 0 0 2px var(--ink)}
+.lc-ib{width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.lc-ib:hover{background:var(--paper);color:var(--ink)}
+.lc-open{margin-left:auto}
+.lr-card.lc-float{position:absolute;right:auto;bottom:auto;margin:0;max-width:none;max-height:min(70vh,520px);overflow:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.35);animation:lrDockIn2 .3s var(--lr-ease);z-index:8}
+.lr-card.lc-float .lc-grab{display:none}
+.lr-sel-sw{width:26px;height:26px;padding:0!important;border-radius:50%!important;margin:3px 2px;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.lr-box{position:absolute;z-index:9;border:2.5px dashed var(--ai);border-radius:10px;background:color-mix(in srgb,var(--ai) 10%,transparent);pointer-events:none}
+.lr-sidex{display:none}
+.lr-tab span[lang="ja"]{font-family:var(--serif);font-weight:700;margin-right:5px}
+.lr-side[data-t="find"] .lr-tp{display:none}
+.lr-side:not([data-t="find"]) .lr-look{display:none}
+.lr-side[data-t="find"] .lr-look{flex:1 1 auto;max-height:none;border-bottom:0}
+.lib-reader.desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.lib-reader.desk.panel-on:not(.focus){grid-template-columns:minmax(0,1fr) 380px}
+.lib-reader.desk>.lr-body{grid-column:1;grid-row:2;padding-bottom:16px}
+.lib-reader.desk>.lr-scrub{grid-column:1;grid-row:3}
+.lib-reader.desk>.lr-side{grid-row:1/4}
+.lib-reader.desk:not(.panel-on)>.lr-side{display:none}
+.lib-reader.desk .lr-sheet{right:0}
+.lib-reader.desk.panel-on:not(.focus) .lr-sheet{right:380px}
+.lib-reader.desk.panel-on:not(.focus) .lr-penfab{right:400px}
+.lib-reader:not(.desk).panel-on>.lr-side{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;height:72%;z-index:12;background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -14px 34px -14px rgba(0,0,0,.35);animation:lrSheetUp .4s var(--lr-ease)}
+@keyframes lrSheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.lib-reader:not(.desk) .lr-tab[data-t="find"]{display:none}
+.lib-reader:not(.desk) .lr-tabs{padding-right:52px}
+.lib-reader:not(.desk).panel-on .lr-sidex{display:grid;place-items:center;position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;border-radius:22px;background:none;color:var(--muted);font-size:1.4rem;cursor:pointer;z-index:1}
+@media (max-width:560px){.lr-back span{display:none}.lr-back{padding:0 4px}.lr-scl,.lr-scr{min-width:0}.lr-scr{display:none}}
+@media (prefers-reduced-motion: reduce){.lr-bar2,.lr-scrub,.lr-penfab,.lr-dock2,.lr-viewm,.lr-card.lc-float{transition:none;animation:none}}
 .lr-book{position:relative;display:block;margin:auto;flex:none;gap:0;padding:0;min-width:0}
 .lr-book .lr-page{position:absolute;visibility:hidden}
 .lr-book .lr-page.on{visibility:visible}
@@ -1993,6 +2069,11 @@ body.lib-open{overflow:hidden}
 .hd .mt.wide .mt-lab small{display:inline}
 .hd .mt.wide .mt-add{z-index:3;top:14px;right:14px;background:var(--sun-soft);border-color:color-mix(in srgb,var(--sun) 80%,var(--line))}
 .hd .mt.wide .mt-add:hover{background:var(--sun)}
+#kc-upd{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:9999;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:.9rem;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .45s cubic-bezier(.22,.9,.24,1)}
+#kc-upd.on{transform:translate(-50%,0);opacity:1}
+#kc-upd button{min-height:40px;border:0;border-radius:999px;font:inherit;cursor:pointer}
+#kc-upd button:first-of-type{padding:0 16px;background:var(--paper);color:var(--ink);font-weight:700}
+#kc-upd button:last-of-type{width:40px;background:none;color:inherit;font-size:1.2rem}
 /* Dec 2: Home option 3 */
 .hd-head{align-items:flex-end}
 .hd-head .greet{font-size:clamp(2.6rem,3.6vw,3.4rem)}
@@ -2247,6 +2328,7 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
     if((last&&last!==user)||(!last&&role==="learner")){
       ["kc-stats","kc-grammar","kc-rank","kc-krank","kc-tea-done","kc-grank","kc-hl","kc-pen","kc-draft","kc-chat"].forEach(function(k){ localStorage.removeItem(k); });
       Object.keys(localStorage).forEach(function(k){ if(k.indexOf("kc-marks-")===0) localStorage.removeItem(k); });
+      try{ indexedDB.deleteDatabase("kc-snap"); }catch(e){} /* Dec 2: the notebook copy on this device */
     }
     localStorage.setItem("kc-lastuser",user);
   }
@@ -2579,6 +2661,38 @@ function parseJournal(rows){
   });
   return out.reverse();
 }
+/* Dec 2: what loadAll does with the sheet's answer, also used for the copy kept on this device */
+function applyGot(got){
+  var prevR=S.jlpt&&S.jlpt.r, prevQ=S.jlpt&&S.jlpt.q;
+    S.words=parseVocab(got[0]); S.entries=parseJournal(got[1]); S.loaded=true; S.lastSync=new Date(); setTimeout(libDeepLink,300);
+    if(!(got[3]&&got[3].keep)){ var jg=got[3]?parseJxGrammar(got[3]):[], jk=got[4]&&!got[4].keep?parseJxKanji(got[4]):((S.jlpt&&S.jlpt.k)||[]); S.jlpt=(jg.length||jk.length)?{g:jg,k:jk}:null; }
+    else if(got[4]&&!got[4].keep&&S.jlpt) S.jlpt.k=parseJxKanji(got[4]);
+    if(S.jlpt) S.jlpt.r=(got[5]&&!got[5].keep)?parseJxReading(got[5]):(prevR||[]);
+    if(S.jlpt) S.jlpt.q=(got[6]&&!got[6].keep)?parseJxQuiz(got[6]):(prevQ||[]);
+    /* Phase 7: the reviewer's Home covers Review, so the Review tab is hidden for these accounts */
+    document.documentElement.classList.toggle("kc-jlpt",!!S.jlpt); if(S.jlpt&&S.tab==="review") setTab("add",{noAnim:true});
+    if(got[2]) S.sheetG=parseGrammarTab(got[2]); else S.sheetG=S.sheetG||[];
+}
+/* Dec 2: the notebook opens from a copy kept on this device (IndexedDB), then refreshes from the sheet.
+   One copy per account. Only the sheet tabs are kept; progress already has its own local copies. */
+var SNAP={db:null};
+function snapDb(){
+  if(SNAP.db) return SNAP.db;
+  SNAP.db=new Promise(function(res,rej){ try{ var r=indexedDB.open("kc-snap",1); r.onupgradeneeded=function(){ r.result.createObjectStore("s"); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } });
+  return SNAP.db;
+}
+function snapKey(){ return "u:"+((window.KC_ME&&window.KC_ME.user)||"me"); }
+function snapSave(got){
+  snapDb().then(function(d){ var t=d.transaction("s","readwrite"); t.objectStore("s").put({at:Date.now(),got:got},snapKey()); }).catch(function(){});
+}
+function snapLoad(){
+  return snapDb().then(function(d){ return new Promise(function(res){ var r=d.transaction("s").objectStore("s").get(snapKey()); r.onsuccess=function(){ res(r.result||null); }; r.onerror=function(){ res(null); }; }); }).catch(function(){ return null; });
+}
+async function snapApply(){
+  var sn=await snapLoad(); if(!sn||!sn.got||S.fresh) return;
+  try{ applyGot(sn.got); S.fromSnap=true; S.lastSync=new Date(sn.at); renderAll(); }catch(e){}
+}
+function snapClear(){ snapDb().then(function(d){ d.transaction("s","readwrite").objectStore("s").clear(); }).catch(function(){}); }
 async function loadAll(){
   if(!mcp) return;
   S.loading=true; S.error=null; renderStatus();
@@ -2589,15 +2703,7 @@ async function loadAll(){
       window.KC_LEARNER?getValues("JLPT Kanji!A1:J1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
       window.KC_LEARNER?getValues("JLPT Reading!A1:L1000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null),
       window.KC_LEARNER?getValues("JLPT Quiz!A1:K2000").catch(function(e){return S.jlpt?{keep:1}:null;}):Promise.resolve(null)]);
-    var prevR=S.jlpt&&S.jlpt.r, prevQ=S.jlpt&&S.jlpt.q;
-    S.words=parseVocab(got[0]); S.entries=parseJournal(got[1]); S.loaded=true; S.lastSync=new Date(); setTimeout(libDeepLink,300);
-    if(!(got[3]&&got[3].keep)){ var jg=got[3]?parseJxGrammar(got[3]):[], jk=got[4]&&!got[4].keep?parseJxKanji(got[4]):((S.jlpt&&S.jlpt.k)||[]); S.jlpt=(jg.length||jk.length)?{g:jg,k:jk}:null; }
-    else if(got[4]&&!got[4].keep&&S.jlpt) S.jlpt.k=parseJxKanji(got[4]);
-    if(S.jlpt) S.jlpt.r=(got[5]&&!got[5].keep)?parseJxReading(got[5]):(prevR||[]);
-    if(S.jlpt) S.jlpt.q=(got[6]&&!got[6].keep)?parseJxQuiz(got[6]):(prevQ||[]);
-    /* Phase 7: the reviewer's Home covers Review, so the Review tab is hidden for these accounts */
-    document.documentElement.classList.toggle("kc-jlpt",!!S.jlpt); if(S.jlpt&&S.tab==="review") setTab("add",{noAnim:true});
-    if(got[2]) S.sheetG=parseGrammarTab(got[2]); else S.sheetG=S.sheetG||[];
+    applyGot(got); S.fromSnap=false; S.fresh=true; snapSave(got);
   }catch(e){ S.error=e; }
   S.loading=false; renderAll();
 }
@@ -5930,7 +6036,7 @@ gEl.addEventListener("click",async function(e){
 
 /* ---------- wiring ---------- */
 document.querySelector("nav.tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)setTab(b.dataset.tab);});
-$("#status").addEventListener("click",function(e){if(e.target.closest('[data-act="refresh"]'))loadAll();if(e.target.closest('[data-act="signout"]')&&window.kcSignOut)window.kcSignOut();var g=e.target.closest('[data-act="go"]');if(g){setTab(g.dataset.tab);openPill($("#sync-pill"),false);}});
+$("#status").addEventListener("click",function(e){if(e.target.closest('[data-act="refresh"]'))loadAll();if(e.target.closest('[data-act="signout"]')&&window.kcSignOut){snapClear();window.kcSignOut();}var g=e.target.closest('[data-act="go"]');if(g){setTab(g.dataset.tab);openPill($("#sync-pill"),false);}});
 setTab("add");
 placeInd(indRect(S.tab)); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){placeInd(indRect(S.tab));});
 renderStatus();
@@ -6075,6 +6181,7 @@ document.addEventListener("visibilitychange",function(){
   if(!sample){ document.body.classList.add("no-ai"); openAdd(true); }
   loadGrammar();
   if(!mcp){S.noMcp=true;renderAll();return;}
+  snapApply();
   loadAll();
 })();
 /* ---------- Phase 6 (Oct 2026): Library. PDFs from the "Kotoba-chō Library" Drive folder, owner only.
@@ -6316,6 +6423,7 @@ async function libDeepLink(){
   var m=location.hash.match(/^#read(?:=([\w-]+))?$/); if(!m||!S.loaded||!LIB||!libOwner()) return;
   history.replaceState(null,"",location.pathname+location.search);
   if(!LIB.books) await libLoad();
+  for(var w=0;!LIB.books&&LIB.loading&&w<50;w++) await new Promise(function(r){ setTimeout(r,200); }); /* shelf still loading on a cold start */
   var id=m[1];
   if(!id){ var pos=libPos(), lp=null; libAll().forEach(function(b){ var p=pos[b.id]; if(p&&p.n&&p.at&&(!lp||p.at>lp.at)){ id=b.id; lp=p; } }); }
   var b=id&&libFind(id);
@@ -6461,18 +6569,28 @@ function libLive(tok){ return !!(LIB.open&&LIB.open.tok===tok); }
 function libMsg(html){ var m=$("#lr-msg"); if(m) m.innerHTML=html; }
 async function libOpen(id,cont){
   var b=libFind(id); if(!b||b.tooBig||b.series) return;
-  var keepTool=cont?LIB.tool:"read";
+  var keepTool=cont&&(LIB.tool==="pen"||LIB.tool==="erase")?LIB.tool:"read";
   libClose(true);
   var R=document.createElement("div"); R.className="lib-reader"+(cont?" cont":""); R.setAttribute("role","dialog"); R.setAttribute("aria-modal","true"); R.setAttribute("aria-label",b.name);
-  R.innerHTML='<div class="lr-bar"><button class="lr-btn" data-act="lr-close" aria-label="Close book" title="Close book">‹</button><span class="lr-t" title="'+esc(b.name)+'">'+esc(libTitle(b.name).t)+'</span><span class="lr-pg" id="lr-pg" aria-live="polite"></span>'+
-    '<button class="lr-btn lr-mode" data-act="lr-mode" aria-label="'+(libBook()?'Scroll view':'Book view')+'" title="'+(libBook()?'Scroll view':'Book view')+'">'+(libBook()?LR_ICO.scroll:LR_ICO.book)+'</button>'+
-    '<button class="lr-btn lr-jisho" data-act="lr-find" aria-label="Look up a word (辞書)" title="Look up a word"><span lang="ja">辞書</span></button>'+
-    '<button class="lr-btn" data-act="lr-zoom" data-d="-1" aria-label="Zoom out" title="Zoom out">−</button><button class="lr-btn" data-act="lr-zoom" data-d="1" aria-label="Zoom in" title="Zoom in">＋</button><button class="lr-btn lr-full" data-act="lr-full" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button></div>'+
-    '<div class="lr-body" id="lr-body"><div class="lr-msg" id="lr-msg" role="status">'+libLoadHtml("本(ほん)を開(ひら)いています","Opening your book…",true)+'</div></div><div class="lr-dock" id="lr-dock" hidden></div><aside class="lr-side" id="lr-side" aria-label="Study tools">'+libSideHtml()+'</aside>';
+  /* Dec 2: calmer reader. Back to the shelf, the title and page in the middle, then Find, page view (Aa) and the study panel.
+     A page slider sits at the bottom. Tap the page to hide both bars. The pen is the only tool you switch on. */
+  var bt=libTitle(b.name), bsub=b.parent?libTitle(b.parent.name).t:(bt.s||"Library");
+  R.innerHTML='<div class="lr-bar lr-bar2"><button type="button" class="lr-back" data-act="lr-close" aria-label="Close the book" title="Back to the shelf">'+LR2.back+'<span lang="ja">図書館</span></button>'+
+    '<div class="lr-mid"><span class="lr-t" title="'+esc(b.name)+'">'+esc(bt.t)+'</span><span class="lr-sub">'+esc(bsub)+' · <span class="lr-pg" id="lr-pg" aria-live="polite"></span></span></div>'+
+    '<button type="button" class="lr-btn" data-act="lr-find" aria-label="Find a word" title="Find a word">'+LR2.find+'</button>'+
+    '<button type="button" class="lr-btn" data-act="lr-view" aria-label="Page view and size" title="Page view and size" aria-expanded="false">'+LR2.aa+'</button>'+
+    '<button type="button" class="lr-btn lr-pbtn" data-act="lr-panel" aria-label="Study panel" title="Study panel" aria-pressed="false">'+LR2.panel+'</button></div>'+
+    '<div class="lr-body" id="lr-body"><div class="lr-msg" id="lr-msg" role="status">'+libLoadHtml("本(ほん)を開(ひら)いています","Opening your book…",true)+'</div></div>'+
+    '<div class="lr-scrub" id="lr-scrub" hidden><span class="lr-scl" id="lr-scl"></span><input type="range" id="lr-range" min="1" max="1" value="1" aria-label="Go to page"><span class="lr-scr" id="lr-scr"></span></div>'+
+    '<button type="button" class="lr-penfab" data-act="lr-pen" aria-label="Pen: draw on the page" title="Pen">'+LT_ICO.pen+'</button>'+
+    '<div class="lr-dock lr-dock2" id="lr-dock" hidden></div><aside class="lr-side" id="lr-side" aria-label="Study tools">'+libSideHtml()+'</aside>';
   document.body.appendChild(R); document.body.classList.add("lib-open"); R.classList.toggle("desk",jWide());
   var tok={}; LIB.open={b:b,el:R,tok:tok,back:document.activeElement};
   LIB.tool=keepTool; LIB.marks={}; LIB.bookNotes=""; LIB.recent=[]; LIB.pgram={}; LIB.hist=[]; LIB.redo=[]; R.dataset.tool=LIB.tool; libDockPlace();
   R.addEventListener("click",libReaderClick);
+  var rg=R.querySelector("#lr-range");
+  rg.addEventListener("input",function(){ var l=R.querySelector("#lr-scl"); if(l) l.textContent="p. "+rg.value; });
+  rg.addEventListener("change",function(){ libGo(+rg.value); libSavePos(); });
   libZoomBtns();
   setTimeout(function(){ var c=R.querySelector('[data-act="lr-close"]'); if(c) c.focus({preventScroll:true}); },60);
   var marksP=libMarksLoad(b.id);
@@ -6481,7 +6599,8 @@ async function libOpen(id,cont){
     if(!libLive(tok)) return;
     libMsg(libLoadHtml("ページを準備(じゅんび)中(ちゅう)…","Getting the pages ready…",false));
     var lib=await libLoadPdfJs(); if(!libLive(tok)) return;
-    var doc=await lib.getDocument({data:data.slice()}).promise;
+    /* Dec 2: CMaps let pdf.js show Japanese text in PDFs that use the standard (not embedded) Japanese fonts */
+    var doc=await lib.getDocument({data:data.slice(),cMapUrl:PDFJS_BASE+"cmaps/",cMapPacked:true,standardFontDataUrl:PDFJS_BASE+"standard_fonts/"}).promise;
     if(!libLive(tok)){ doc.destroy(); return; }
     LIB.open.doc=doc;
     var th=libThumbs()[b.id]; if(!th||!th.d) libSaveThumb(b,doc);
@@ -6515,6 +6634,14 @@ function libLayout(){
    pages side by side, with the first page alone like a cover. Scroll view is one tap away in the bar and is remembered on
    this device (kc-lib-mode). While a page turns, small copies of the pages are used, then the sharp pages come back. ---------- */
 LIB.mode=recall("kc-lib-mode")||"book";
+var LR2={
+  back:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  find:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  aa:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l5-14 5 14M5 14h6"/><path d="M14 19l3.5-9 3.5 9M15.2 16h4.6"/></svg>',
+  panel:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>',
+  note:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg>'
+};
 var LR_ICO={
   book:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z"/><path d="M12 6.5v13"/></svg>',
   scroll:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="8" rx="1.5"/><rect x="6" y="13.5" width="12" height="8" rx="1.5"/></svg>'
@@ -6524,7 +6651,7 @@ function libSetMode(m){
   var O=LIB.open; if(!O||LIB.turn) return; var cur=libCurPage();
   LIB.mode=m; store("kc-lib-mode",m); libSelHide();
   var b=O.el.querySelector('[data-act="lr-mode"]'); if(b){ var t=m==="book"?"Scroll view":"Book view"; b.innerHTML=m==="book"?LR_ICO.scroll:LR_ICO.book; b.title=t; b.setAttribute("aria-label",t); }
-  if(!O.sizes) return; libLayout(); libGo(cur); libSavePos();
+  if(!O.sizes) return; libLayout(); libGo(cur); libSavePos(); libViewRefresh();
 }
 function libSpreads(n,two){
   var out=[], p;
@@ -6714,6 +6841,7 @@ function libTurn(dir){
   },true);
   document.addEventListener("pointermove",function(e){
     if(!G||e.pointerId!==G.id||window.KC_PINCHING) return;
+    if(LIB.box){ G=null; return; }
     var dx=e.clientX-G.x0, dy=e.clientY-G.y0, O=LIB.open; if(!O||!O.sp){ G=null; return; }
     if(!G.cu){
       if(!G.body.classList.contains("fit")) return;
@@ -6738,8 +6866,9 @@ function libTurn(dir){
       /* a tap on the outer part of the page turns it (Read only, not on text you are selecting) */
       if(e.type!=="pointerup"||LIB.tool!=="read"||performance.now()-g.t0>350||Math.abs(e.clientX-g.x0)+Math.abs(e.clientY-g.y0)>10) return;
       var s=window.getSelection&&window.getSelection(); if(s&&!s.isCollapsed&&String(s).trim()) return;
+      if(e.target.closest&&e.target.closest(".textLayer span,.lr-pin")) return;
       var bw=g.body.getBoundingClientRect(), x=(e.clientX-bw.left)/bw.width;
-      if(x<0.2) libTurn(-1); else if(x>0.8) libTurn(1);
+      if(x<0.2||x>0.8){ LIB.noClick=true; setTimeout(function(){ LIB.noClick=false; },400); libTurn(x<0.2?-1:1); }
       return;
     }
     LIB.noClick=true; setTimeout(function(){ LIB.noClick=false; },400);
@@ -6794,12 +6923,15 @@ function libSelShow(){
   var sel=window.getSelection(), r=sel.getRangeAt(0).getBoundingClientRect(); if(!r.width&&!r.height) return;
   var an=sel.anchorNode, span=an&&(an.nodeType===1?an:an.parentElement), sp=span&&span.closest&&span.closest(".textLayer span");
   var m=document.createElement("div"); m.className="lr-sel"; m.setAttribute("role","toolbar");
-  m.innerHTML='<button type="button" data-a="copy">Copy</button>'+(t.length<=40?'<button type="button" data-a="add">Look up</button>':'');
+  m.innerHTML=Object.keys(LHL_SW).map(function(k){ return '<button type="button" class="lr-sel-sw" data-a="hl" data-c="'+k+'" style="background:'+LHL_SW[k]+'" aria-label="Highlight '+LHL_N[k]+'"></button>'; }).join("")+'<button type="button" data-a="copy">Copy</button>'+(t.length<=40?'<button type="button" data-a="add">Look up</button>':'');
   m.style.left=Math.max(80,Math.min(window.innerWidth-80,r.left+r.width/2))+"px"; m.style.top=Math.max(60,r.top-8)+"px";
   m.addEventListener("mousedown",function(e){ e.preventDefault(); });
   m.addEventListener("click",function(e){
     var a=e.target.closest("[data-a]"); if(!a) return; var q=libSelText()||t;
     if(a.dataset.a==="copy"){ try{ navigator.clipboard.writeText(q); toast("Copied."); }catch(err){ document.execCommand("copy"); } libSelHide(); return; }
+    var pg0=sp&&sp.closest(".lr-page"), rects=pg0?Array.prototype.slice.call(sel.getRangeAt(0).getClientRects()).map(function(x){ return {l:x.left,t:x.top,r:x.right,b:x.bottom}; }):null;
+    if(a.dataset.a==="hl"){ if(pg0) libHlRects(+pg0.dataset.n,rects,a.dataset.c); LIB.hc=a.dataset.c; store("kc-lib-hl",LIB.hc); libSelHide(); try{ window.getSelection().removeAllRanges(); }catch(err){} return; }
+    if(pg0) LIB.pend={n:+pg0.dataset.n,rects:rects};
     libSelHide(); try{ window.getSelection().removeAllRanges(); }catch(err){}
     libCardOpen(q,sp?libSentence(sp,q):"",sp?+sp.closest(".lr-page").dataset.n:libCurPage());
   });
@@ -6824,9 +6956,43 @@ function libCurPage(){
 function libGo(n){ if(LIB.open&&LIB.open.sp) return libBookGo(n); var body=$("#lr-body"), d=body&&body.querySelector('.lr-page[data-n="'+n+'"]'); if(d) body.scrollTop=Math.max(0,d.offsetTop-12); }
 function libSavePos(){
   var O=LIB.open; if(!O||!O.sizes) return;
-  var n=libCurPage(), pg=$("#lr-pg"), sp=O.sp&&O.sp[O.si], lab=sp&&sp[0]&&sp[1]?sp[0]+"–"+sp[1]:String(n); if(pg) pg.textContent=lab+" / "+O.sizes.length;
+  var n=libCurPage(), pg=$("#lr-pg"), sp=O.sp&&O.sp[O.si], lab=sp&&sp[0]&&sp[1]?sp[0]+"–"+sp[1]:String(n); if(pg) pg.textContent="p. "+lab+" of "+O.sizes.length; libScrub(n,lab);
   var all=libPos(); all[O.b.id]={p:n,n:O.sizes.length,at:Date.now()}; store("kc-lib-pos",all); libPosPush();
 }
+/* Dec 2: the page slider at the bottom */
+function libScrub(n,lab){
+  var O=LIB.open; if(!O||!O.sizes) return; var el=O.el.querySelector("#lr-scrub"), N=O.sizes.length; if(!el) return;
+  el.hidden=false; var rg=el.querySelector("#lr-range"); rg.max=N; if(document.activeElement!==rg) rg.value=n;
+  el.querySelector("#lr-scl").textContent="p. "+lab; var left=Math.max(0,N-n);
+  el.querySelector("#lr-scr").textContent=left?left+(left===1?" page left":" pages left"):"Last page";
+}
+/* Dec 2: tap the page to hide or show the bars */
+function libBars(on){ var O=LIB.open; if(!O) return; O.el.classList.toggle("bars-off",on===undefined?!O.el.classList.contains("bars-off"):!on); }
+/* Dec 2: the study panel opens only when you ask for it */
+function libPanelSet(on){
+  var O=LIB.open; if(!O) return; var cur=O.sizes?libCurPage():1;
+  O.el.classList.toggle("panel-on",on); libBars(true);
+  var pb=O.el.querySelector('[data-act="lr-panel"]'); if(pb) pb.setAttribute("aria-pressed",String(on));
+  if(LIB.card&&LIB.card.el&&LIB.card.el.closest(".lr-side")){ LIB.card.el.remove(); LIB.card=null; }
+  if(on){ libPanel(); if(libDesk()&&LIB.ptab==="find"&&!LIB.card) libCardOpen("","",cur,"search"); }
+  if(O.el.classList.contains("desk")) setTimeout(function(){ if(LIB.open!==O||!O.sizes) return; libLayout(); libGo(cur); },260);
+}
+/* Dec 2: the Aa menu holds page view, size and full screen */
+function libViewHtml(){
+  var desk=LIB.open&&LIB.open.el.classList.contains("desk"), full=LIB.open&&LIB.open.el.classList.contains("focus");
+  return '<div class="lr-vlab">Pages</div><div class="lr-seg" role="group" aria-label="Page view">'+
+    '<button type="button" data-act="lr-setmode" data-m="book" aria-pressed="'+libBook()+'">'+LR_ICO.book+'Book</button><button type="button" data-act="lr-setmode" data-m="scroll" aria-pressed="'+!libBook()+'">'+LR_ICO.scroll+'Scroll</button></div>'+
+    '<div class="lr-vlab">Size</div><div class="lr-zrow"><button type="button" class="lr-btn" data-act="lr-zoom" data-d="-1" aria-label="Smaller">−</button><span id="lr-zv">'+Math.round(LIB.zoom*100)+'%</span><button type="button" class="lr-btn" data-act="lr-zoom" data-d="1" aria-label="Bigger">＋</button></div>'+
+    (desk?'<button type="button" class="lr-vfull" data-act="lr-full" aria-pressed="'+!!full+'">'+(full?'Exit full screen':'Full screen')+'</button>':'');
+}
+function libViewOpen(){
+  var O=LIB.open; if(!O) return; libViewClose();
+  var m=document.createElement("div"); m.className="lr-viewm"; m.setAttribute("role","dialog"); m.setAttribute("aria-label","Page view and size");
+  m.innerHTML=libViewHtml(); O.el.appendChild(m); LIB.view=m;
+  var b=O.el.querySelector('[data-act="lr-view"]'); if(b) b.setAttribute("aria-expanded","true");
+}
+function libViewClose(){ if(!LIB.view) return; LIB.view.remove(); LIB.view=null; var b=LIB.open&&LIB.open.el.querySelector('[data-act="lr-view"]'); if(b) b.setAttribute("aria-expanded","false"); }
+function libViewRefresh(){ if(LIB.view) LIB.view.innerHTML=libViewHtml(); }
 function libZoomBtns(){
   if(!LIB.open) return; var z=LIB.zoom;
   LIB.open.el.querySelectorAll('[data-act="lr-zoom"]').forEach(function(b){ b.disabled=(+b.dataset.d<0&&z<=LIB_Z[0]+0.01)||(+b.dataset.d>0&&z>=LIB_Z[LIB_Z.length-1]-0.01); });
@@ -6835,7 +7001,7 @@ function libZoom(dir){
   var O=LIB.open; if(!O||!O.sizes) return;
   var cur=libCurPage(), z=LIB.zoom, nz=dir>0?LIB_Z.find(function(v){ return v>z+0.01; }):LIB_Z.slice().reverse().find(function(v){ return v<z-0.01; });
   if(!nz) return;
-  LIB.zoom=nz; store("kc-lib-zoom",LIB.zoom); libLayout(); libGo(cur); libSavePos(); libZoomBtns();
+  LIB.zoom=nz; store("kc-lib-zoom",LIB.zoom); libLayout(); libGo(cur); libSavePos(); libZoomBtns(); libViewRefresh();
 }
 /* Oct 30: pinch to zoom inside the book. The browser's own pinch zoom is turned off in the reader (it pushed the toolbar
    off screen); instead the pages are re-drawn at the new size, so text stays sharp and the toolbar stays put. */
@@ -6944,25 +7110,42 @@ function libHint(t){
   if(t==="erase") return "Drag across marks to erase them.";
   return "";
 }
+/* Dec 2: the pen bar. Shows only while drawing: pen colours, eraser, undo, redo, Done. */
 function libDock(){
   var O=LIB.open, el=O&&O.el.querySelector("#lr-dock"); if(!el) return;
-  var t=LIB.tool, row="";
-  if(t==="hl") row=Object.keys(LHL_SW).map(function(k){ return '<button type="button" class="lt-sw" data-act="lt-hc" data-c="'+k+'" style="background:'+LHL_SW[k]+'" aria-label="'+LHL_N[k]+'" aria-pressed="'+(LIB.hc===k)+'"></button>'; }).join("");
-  if(t==="pen") row=Object.keys(LPEN_SW).map(function(k){ return '<button type="button" class="lt-sw'+(k==="marker"?' sq':'')+'" data-act="lt-pc" data-c="'+k+'" style="background:'+LPEN_SW[k]+'" aria-label="'+LPEN_N[k]+'" aria-pressed="'+(LIB.pc===k)+'"></button>'; }).join("");
-  if(t==="hl"||t==="pen"||t==="erase") row+='<span class="lt-hist"><button type="button" class="lt-ib" data-act="lt-undo" aria-label="Undo" title="Undo"'+(LIB.hist.length?'':' disabled')+'>'+LT_ICO.undo+'</button><button type="button" class="lt-ib" data-act="lt-redo" aria-label="Redo" title="Redo"'+(LIB.redo.length?'':' disabled')+'>'+LT_ICO.redo+'</button></span>';
-  var h=libHint(t);
+  var t=LIB.tool; O.el.dataset.tool=t;
+  if(t!=="pen"&&t!=="erase"){ el.hidden=true; el.innerHTML=""; return; }
   el.hidden=false;
-  el.innerHTML=(row?'<div class="lt-row">'+row+'</div>':'')+'<div class="lt-tools" role="toolbar" aria-label="Reader tools">'+["read","add","hl","pen","erase"].map(function(k){ return '<button type="button" class="lt-tool" data-act="lt-tool" data-t="'+k+'" aria-pressed="'+(t===k)+'" aria-label="'+LT_NAME[k]+'" title="'+LT_NAME[k]+'">'+LT_ICO[k]+'</button>'; }).join("")+'</div>'+(h?'<div class="lt-hint">'+h+'</div>':'');
-  O.el.dataset.tool=t;
+  el.innerHTML='<div class="lt-row" role="toolbar" aria-label="Pen">'+Object.keys(LPEN_SW).map(function(k){ return '<button type="button" class="lt-sw'+(k==="marker"?' sq':'')+'" data-act="lt-pc" data-c="'+k+'" style="background:'+LPEN_SW[k]+'" aria-label="'+LPEN_N[k]+'" aria-pressed="'+(t==="pen"&&LIB.pc===k)+'"></button>'; }).join("")+
+    '<span class="lt-sep" aria-hidden="true"></span><button type="button" class="lt-ib" data-act="lt-tool" data-t="erase" aria-label="Eraser" title="Eraser" aria-pressed="'+(t==="erase")+'">'+LT_ICO.erase+'</button>'+
+    '<button type="button" class="lt-ib" data-act="lt-undo" aria-label="Undo" title="Undo"'+(LIB.hist.length?'':' disabled')+'>'+LT_ICO.undo+'</button><button type="button" class="lt-ib" data-act="lt-redo" aria-label="Redo" title="Redo"'+(LIB.redo.length?'':' disabled')+'>'+LT_ICO.redo+'</button>'+
+    '<button type="button" class="lt-done" data-act="lt-tool" data-t="read">Done</button></div>';
 }
 function libTool(t){ LIB.tool=t; libSelHide(); if(t!=="read"){ try{ window.getSelection().removeAllRanges(); }catch(e){} } libDock(); }
 function libReaderClick(e){
   if(LIB.noClick){ LIB.noClick=false; return; }
   var a=e.target.closest("[data-act]");
-  if(!a){ if(LIB.tool==="add") libPick(e); return; }
+  if(LIB.view&&!e.target.closest(".lr-viewm")&&!(a&&a.dataset.act==="lr-view")){ libViewClose(); if(!a) return; }
+  if(!a){
+    /* Dec 2: no modes. Tap a word to look it up. Tap anywhere else on the page to hide or show the bars. */
+    if(e.target.closest(".lr-bar,.lr-scrub,.lr-dock,.lr-side,.lr-card,.lr-sheet,.lr-sel,.lr-end,.lr-viewm,input,textarea,select,label")) return;
+    if(LIB.tool!=="read") return;
+    if(libSelText()) return;
+    if(e.target.closest(".textLayer span")&&libPick(e)) return;
+    if(LIB.card&&!LIB.card.idle){ libCardClose(); return; }
+    if(e.target.closest("#lr-body")) libBars();
+    return;
+  }
   var act=a.dataset.act;
   if(act==="lr-close") libClose();
+  else if(act==="lr-view"){ if(LIB.view) libViewClose(); else libViewOpen(); }
+  else if(act==="lr-setmode"){ libSetMode(a.dataset.m); }
+  else if(act==="lr-panel") libPanelSet(!LIB.open.el.classList.contains("panel-on"));
+  else if(act==="lr-pen") libTool("pen");
   else if(act==="lr-zoom") libZoom(+a.dataset.d);
+  else if(act==="lr-find"&&LIB.open.el.classList.contains("desk")){
+    if(!LIB.open.el.classList.contains("panel-on")||LIB.ptab!=="find"){ LIB.ptab="find"; store("kc-lib-ptab","find"); libPanelSet(true); }
+    setTimeout(function(){ var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); },60); }
   else if(act==="lr-find"){
     if(libDesk()){ if(!LIB.card||LIB.card.st!=="search") libCardOpen("","",libCurPage(),"search"); var si=LIB.card&&LIB.card.el.querySelector("#lc-s"); if(si) si.focus({preventScroll:true}); }
     else if(LIB.card&&LIB.card.st==="search") libCardClose(); else libCardOpen("","",libCurPage(),"search"); }
@@ -6972,7 +7155,7 @@ function libReaderClick(e){
   else if(act==="le-list") libClose();
   else if(act==="lt-tool") libTool(a.dataset.t);
   else if(act==="lt-hc"){ LIB.hc=a.dataset.c; store("kc-lib-hl",LIB.hc); libDock(); }
-  else if(act==="lt-pc"){ LIB.pc=a.dataset.c; store("kc-lib-pen",LIB.pc); libDock(); }
+  else if(act==="lt-pc"){ LIB.pc=a.dataset.c; store("kc-lib-pen",LIB.pc); if(LIB.tool!=="pen") libTool("pen"); else libDock(); }
   else if(act==="lt-undo") libUndo();
   else if(act==="lt-redo") libRedo();
   else if(act==="ln-open"){ e.stopPropagation(); libNoteOpen(+a.dataset.p,a.dataset.id); }
@@ -7177,11 +7360,9 @@ function libPick(e){
     if(!node||!span.contains(node)){ node=span.firstChild; off=0; }
     hit=libWordAt(node&&node.nodeType===3?node.nodeValue:span.textContent,off);
   }
-  if(hit&&libReadable(hit.w)){ libMarkPick(page,node,hit); libCardOpen(hit.w,libSentence(span,hit.w),n); return; }
-  /* scrambled text or a picture page: read the word from the picture */
-  var img=sample?libCrop(page,e.clientX,e.clientY):null;
-  if(img){ libMarkTap(page,e.clientX,e.clientY); libCardOpen("","",n,"busy",img); return; }
-  libCardOpen("","",n,"type");
+  if(hit&&libReadable(hit.w)){ LIB.pend={n:n,rects:libMarkPick(page,node,hit)}; libCardOpen(hit.w,libSentence(span,hit.w),n); return true; }
+  /* Dec 2: no word here (punctuation, a scrambled text layer): nothing to look up. Pictures use hold-and-drag. */
+  return false;
 }
 function libMarkPick(page,node,hit){
   page.parentNode.querySelectorAll(".lr-pick").forEach(function(x){ x.remove(); });
@@ -7191,14 +7372,16 @@ function libMarkPick(page,node,hit){
     var m=document.createElement("span"); m.className="lr-pick"; m.setAttribute("aria-hidden","true");
     m.style.left=(rb.left-pb.left-3)+"px"; m.style.top=(rb.top-pb.top-3)+"px"; m.style.width=(rb.width+6)+"px"; m.style.height=(rb.height+6)+"px";
     page.appendChild(m);
-  }catch(err){}
+    return Array.prototype.slice.call(r.getClientRects()).map(function(x){ return {l:x.left,t:x.top,r:x.right,b:x.bottom}; });
+  }catch(err){ return null; }
 }
 function libBankFind(jp,kana){ jp=String(jp||"").trim(); if(!jp) return null; return S.words.find(function(w){ var ps=String(w.jp||"").split("・").map(function(x){return x.trim();}); return ps.indexOf(jp)>-1||(kana&&ps.indexOf(kana)>-1)||(!KANJI_RE.test(jp)&&w.kana===jp); })||null; }
 function libBookTag(){ var b=LIB.open&&LIB.open.b; if(!b) return ""; return (b.parent?libTitle(b.parent.name).t+", ":"")+libTitle(b.name).t; }
 function libCardOpen(q,sent,page,st,img){
   if(!LIB.open) return; libNoteClose();
   var side=libDesk(), host=side?LIB.open.el.querySelector("#lr-look"):LIB.open.el;
-  var C=LIB.card={q:String(q||"").trim(),sent:sent||"",page:page||libCurPage(),st:st||((q||img)?"busy":"type"),w:null,have:null,err:"",edit:false,img:img||null};
+  var C=LIB.card={q:String(q||"").trim(),sent:sent||"",page:page||libCurPage(),st:st||((q||img)?"busy":"type"),w:null,have:null,err:"",edit:false,img:img||null,pick:LIB.pend||null};
+  LIB.pend=null;
   C.idle=side&&C.st==="search"&&!C.q;
   var old=LIB.open.el.querySelector(".lr-card"); if(old&&old.parentNode!==host){ old.remove(); old=null; }
   var el=old; if(!el){ el=document.createElement("div"); el.className="lr-card"; el.setAttribute("role",side?"region":"dialog"); el.setAttribute("aria-label","Word lookup"); host.appendChild(el); }
@@ -7222,6 +7405,33 @@ function libFindHtml(q){
 }
 document.addEventListener("input",function(e){ if(e.target&&e.target.id==="lc-s"&&LIB.card){ LIB.card.q=e.target.value; var r=LIB.card.el.querySelector("#lc-res"); if(r) r.innerHTML=libFindHtml(e.target.value); } });
 function libChip(t){ return '<span class="lc-chip">'+t+'</span>'; }
+/* Dec 2: highlight from a word or a selection. One mark per line of text, sideways or upright (vertical text). */
+function libHlRects(n,rects,c){
+  var page=$("#lr-body")&&$("#lr-body").querySelector('.lr-page[data-n="'+n+'"]'); if(!page||!rects||!rects.length) return null;
+  var pb=page.getBoundingClientRect(), pm=libPM(n,true), last=null;
+  rects.forEach(function(r){
+    var w=r.r-r.l, h=r.b-r.t; if(w<2||h<2) return; var s;
+    if(w>=h) s={id:libRid(),k:"hl",c:c,w:libR4(h*1.05/pb.width),p:[libR4((r.l-pb.left)/pb.width),libR4((r.t+h/2-pb.top)/pb.height),libR4((r.r-pb.left)/pb.width),libR4((r.t+h/2-pb.top)/pb.height)]};
+    else s={id:libRid(),k:"hl",c:c,w:libR4(w*1.05/pb.width),p:[libR4((r.l+w/2-pb.left)/pb.width),libR4((r.t-pb.top)/pb.height),libR4((r.l+w/2-pb.left)/pb.width),libR4((r.b-pb.top)/pb.height)]};
+    pm.hl.push(s); LIB.hist.push({t:"add",n:n,s:s}); last=s;
+  });
+  LIB.redo=[]; libRepaint(n); libMarksSave(); libHlRefresh(); return last;
+}
+function libCardActsHtml(C){
+  if(!C.pick) return "";
+  return '<div class="lc-acts"><span class="lc-hls" role="group" aria-label="Highlight">'+Object.keys(LHL_SW).map(function(k){ return '<button type="button" class="lt-sw" data-act="lc-hl" data-c="'+k+'" style="background:'+LHL_SW[k]+'" aria-label="Highlight '+LHL_N[k]+'" aria-pressed="'+(C.hl===k)+'"></button>'; }).join("")+'</span>'+
+    '<button type="button" class="lc-ib" data-act="lc-note" aria-label="Add a note" title="Add a note">'+LR2.note+'</button><button type="button" class="lc-ib" data-act="lc-copy" aria-label="Copy" title="Copy">'+LR2.copy+'</button></div>';
+}
+/* wide screens with the panel closed: the card sits next to the word you tapped */
+function libCardPlace(){
+  var C=LIB.card, O=LIB.open; if(!C||!C.el||!O) return;
+  var float=O.el.classList.contains("desk")&&!C.el.closest(".lr-side");
+  C.el.classList.toggle("lc-float",float);
+  if(!float){ C.el.style.left=C.el.style.top=""; return; }
+  var rb=O.el.getBoundingClientRect(), w=Math.min(400,rb.width-32), x=rb.width-w-20, y=76;
+  if(C.pick&&C.pick.rects&&C.pick.rects.length){ var r=C.pick.rects[0]; x=Math.max(16,Math.min(rb.width-w-16,r.l-rb.left-24)); y=r.b-rb.top+14; if(y+320>rb.height) y=Math.max(70,r.t-rb.top-14-Math.min(360,C.el.offsetHeight||300)); }
+  C.el.style.left=x+"px"; C.el.style.top=y+"px"; C.el.style.width=w+"px";
+}
 function libCardRender(){
   var C=LIB.card; if(!C||!C.el) return; var h='<span class="lc-grab" aria-hidden="true"></span>', X='<button type="button" class="lc-x" data-act="lc-close" aria-label="Close" title="Close">×</button>';
   if(C.st==="search"){
@@ -7239,10 +7449,10 @@ function libCardRender(){
     h+='<div class="lc-head"><span class="lc-word" lang="ja">'+rubyWord(w.jp,w.kana)+'</span>'+sayBtn(w.kana||w.jp,"Play the word")+'<span class="stamp st-'+w.mastery+'" lang="ja" title="'+w.mastery+'">'+STAMP[w.mastery]+'</span>'+X+'</div>'+
       '<div class="lc-mean">'+(w.romaji?'<span>'+esc(w.romaji)+'</span> · ':'')+esc(w.en)+'</div><div class="lc-tag have">In your Vocab Bank</div><p class="hint" style="margin:0">'+recText(w)+'</p>'+
       (w.exJp?'<div class="lc-ex"><span class="gp-lbl">Your example</span><span lang="ja" class="lc-exjp">'+rubyText(w.exJp)+'</span><span class="hint">'+esc(w.exEn||"")+'</span></div>':'')+
-      (C.from==="search"?'<div class="lc-row"><button type="button" class="linkbtn" data-act="lc-back">‹ Back to search</button></div>':'');
+      libCardActsHtml(C)+'<div class="lc-row">'+(C.from==="search"?'<button type="button" class="linkbtn" data-act="lc-back">‹ Back to search</button>':'')+'<button type="button" class="btn small primary lc-open" data-act="lc-open">Open in Words</button></div>';
   } else if(C.st==="saved"){
     h+='<div class="lc-head"><span class="lc-word" lang="ja">'+rubyWord(C.w.jp,C.w.kana)+'</span>'+X+'</div><div class="msg ok" style="display:block;margin:0">Saved to your Vocab Bank.</div>'+
-      '<div class="lc-row"><button type="button" class="btn small primary" data-act="lc-close">Keep reading</button></div>';
+      libCardActsHtml(C)+'<div class="lc-row"><button type="button" class="btn small primary" data-act="lc-close">Keep reading</button></div>';
   } else {
     var W=C.w;
     h+='<div class="lc-head">'+(C.edit?'<b>Edit</b>':'<span class="lc-word" lang="ja">'+rubyWord(W.jp,W.kana)+'</span>'+sayBtn(W.kana||W.jp,"Play the word")+'<span class="lc-tag">New to your bank</span>')+X+'</div>';
@@ -7250,10 +7460,11 @@ function libCardRender(){
     else h+='<div class="lc-mean">'+(W.romaji?'<span>'+esc(W.romaji)+'</span> · ':'')+esc(W.en)+'</div>'+
       '<div class="lc-chips">'+(W.type?libChip(esc(W.type)):'')+(W.group&&W.group!=="N/A"?libChip(esc(W.group)):'')+(W.te?libChip('<span lang="ja">て-form '+esc(W.te)+'</span>'):'')+'</div>';
     if(W.exJp) h+='<div class="lc-ex"><span class="gp-lbl">'+(C.sent?'Example, from this page':'Example')+'</span><span lang="ja" class="lc-exjp">'+rubyText(W.exFuri||W.exJp)+'</span><span class="hint">'+esc(W.exEn||"")+'</span></div>';
+    if(!C.edit) h+=libCardActsHtml(C);
     h+='<div class="hint">Source: Reading · Tags: '+esc(libBookTag())+' · p. '+C.page+'</div>'+
       '<div class="lc-row"><button type="button" class="btn primary lc-save" data-act="lc-save">Save word</button>'+(C.edit?'':'<button type="button" class="btn small" data-act="lc-edit">Edit</button>')+'</div>';
   }
-  C.el.innerHTML=h;
+  C.el.innerHTML=h; libCardPlace();
 }
 async function libCardFill(){ var C0=LIB.card; if(C0&&C0.img) return libCardVision(); return libCardFillText(); }
 async function libCardFillText(){
@@ -7287,6 +7498,17 @@ function libCardEditRead(){
 async function libCardAct(act,btn){
   var C=LIB.card; if(!C) return;
   if(act==="lc-close") libCardClose();
+  else if(act==="lc-hl"&&C.pick){
+    if(C.hlId){ var pm0=libPM(C.pick.n); if(pm0){ pm0.hl.forEach(function(h){ if(C.hlIds&&C.hlIds.indexOf(h.id)>-1) h.c=btn.dataset.c; }); libRepaint(C.pick.n); libMarksSave(); libHlRefresh(); } }
+    else { var before=(libPM(C.pick.n,true).hl||[]).length, s0=libHlRects(C.pick.n,C.pick.rects,btn.dataset.c); if(s0){ C.hlId=s0.id; C.hlIds=libPM(C.pick.n).hl.slice(before).map(function(h){ return h.id; }); } }
+    C.hl=btn.dataset.c; LIB.hc=btn.dataset.c; store("kc-lib-hl",LIB.hc); libCardRender();
+  }
+  else if(act==="lc-note"&&C.pick){
+    var id=C.hlId; if(!id){ var s1=libHlRects(C.pick.n,C.pick.rects,LIB.hc||"y"); id=s1&&s1.id; }
+    if(id){ var nn=C.pick.n; libCardClose(true); libNoteOpen(nn,id); }
+  }
+  else if(act==="lc-copy"){ var tx=C.q||(C.have&&C.have.jp)||(C.w&&C.w.jp)||""; try{ navigator.clipboard.writeText(tx); toast("Copied."); }catch(err){} }
+  else if(act==="lc-open"&&C.have){ var wj=C.have.jp; libClose(); setTab("words"); var qi=$("#q"); if(qi){ qi.value=stripFuri(wj).split("・")[0]; qi.dispatchEvent(new Event("input",{bubbles:true})); } window.scrollTo(0,0); }
   else if(act==="lc-type"){ C.st="type"; libCardRender(); var i=C.el.querySelector("#lc-q"); if(i) i.focus({preventScroll:true}); }
   else if(act==="lc-look"){ var v=(C.el.querySelector("#lc-q")||{}).value; v=String(v||"").trim(); if(!v) return; C.q=v; C.sent=""; var have=libBankFind(v); if(have){ C.have=have; C.st="have"; libCardRender(); } else libCardFill(); }
   else if(act==="lc-retry") libCardFill();
@@ -7323,19 +7545,14 @@ async function libCardAct(act,btn){
    toolbar on top (and a full screen button), and on the right a lookup panel above a tools panel: Notes (a notepad for this
    book plus your highlights), Grammar (search your points, or ask what grammar this page uses) and Words (added from this
    book). Phones keep the normal reader. ---------- */
-LIB.ptab=recall("kc-lib-ptab")||"notes"; LIB.recent=[]; LIB.pgram={}; LIB.gopen={}; LIB.gq="";
-function libDesk(){ var O=LIB.open; return !!(O&&O.el.classList.contains("desk")&&!O.el.classList.contains("focus")); }
+LIB.ptab=recall("kc-lib-ptab")||"find"; LIB.recent=[]; LIB.pgram={}; LIB.gopen={}; LIB.gq="";
+function libDesk(){ var O=LIB.open; return !!(O&&O.el.classList.contains("desk")&&O.el.classList.contains("panel-on")&&!O.el.classList.contains("focus")); }
 function libSideHtml(){
-  return '<section class="lr-look" id="lr-look" aria-label="Word lookup"></section>'+
-    '<section class="lr-toolsp" aria-label="Study tools"><div class="lr-tabs" role="tablist">'+
-    [["notes","Notes"],["grammar","Grammar"],["words","Words"]].map(function(t){ return '<button type="button" role="tab" class="lr-tab" data-act="lp-tab" data-t="'+t[0]+'" aria-selected="'+(LIB.ptab===t[0])+'">'+t[1]+'</button>'; }).join("")+
-    '</div><div class="lr-tp" id="lr-tp" role="tabpanel"></div></section>';
+  return '<button type="button" class="lr-sidex" data-act="lr-panel" aria-label="Close the study panel">×</button><section class="lr-toolsp" aria-label="Study tools"><div class="lr-tabs" role="tablist">'+
+    [["find","辞書","Find"],["grammar","文法","Grammar"],["words","単語","Words"],["notes","メモ","Notes"]].map(function(t){ return '<button type="button" role="tab" class="lr-tab" data-act="lp-tab" data-t="'+t[0]+'" aria-selected="'+(LIB.ptab===t[0])+'"><span lang="ja">'+t[1]+'</span>'+t[2]+'</button>'; }).join("")+
+    '</div><section class="lr-look" id="lr-look" aria-label="Find a word"></section><div class="lr-tp" id="lr-tp" role="tabpanel"></div></section>';
 }
-function libDockPlace(){
-  var O=LIB.open; if(!O) return; var dock=O.el.querySelector("#lr-dock"), bar=O.el.querySelector(".lr-bar"), pg=bar&&bar.querySelector("#lr-pg"); if(!dock||!bar) return;
-  if(O.el.classList.contains("desk")){ if(dock.parentNode!==bar) bar.insertBefore(dock,pg); }
-  else if(dock.parentNode!==O.el){ var body=O.el.querySelector("#lr-body"); O.el.insertBefore(dock,body?body.nextSibling:null); }
-}
+function libDockPlace(){ /* Dec 2: the pen bar always floats over the page */ }
 function libSetDesk(){
   var O=LIB.open; if(!O) return; var was=O.el.classList.contains("desk"), now=jWide();
   O.el.classList.toggle("desk",now); libDockPlace();
@@ -7344,6 +7561,9 @@ function libSetDesk(){
 }
 function libPanel(){
   var tp=LIB.open&&LIB.open.el.querySelector("#lr-tp"); if(!tp) return;
+  if(LIB.ptab==="find"&&!LIB.open.el.classList.contains("desk")) LIB.ptab="words";
+  var sd=LIB.open.el.querySelector("#lr-side"); if(sd) sd.dataset.t=LIB.ptab;
+  if(LIB.ptab==="find"){ LIB.open.el.querySelectorAll(".lr-tab").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.t==="find")); }); tp.innerHTML=""; if(libDesk()&&!LIB.card) libCardOpen("","",libCurPage(),"search"); return; }
   LIB.open.el.querySelectorAll(".lr-tab").forEach(function(b){ b.setAttribute("aria-selected",String(b.dataset.t===LIB.ptab)); });
   if(LIB.ptab==="notes"){
     tp.innerHTML='<label for="lr-npad" class="lr-lab">Notes for this book</label><textarea id="lr-npad" lang="ja" placeholder="Anything you want to remember from this book. Saves as you type.">'+esc(LIB.bookNotes||"")+'</textarea>'+
@@ -7399,7 +7619,7 @@ async function libPageGrammar(){
 }
 function libHlRefresh(){ var el=LIB.open&&LIB.open.el.querySelector("#lr-hls"); if(el) el.innerHTML=libHlListHtml(); }
 function libRecentHtml(){
-  if(!LIB.recent.length) return '<p class="hint" style="margin:6px 0 0">Tap a word on the page with 語, or search your words above.</p>';
+  if(!LIB.recent.length) return '<p class="hint" style="margin:6px 0 0">Tap a word on the page, or search your words above. On picture pages, hold and drag a box around the words.</p>';
   return '<div class="lr-lab" style="margin-top:6px">Looked up in this book</div>'+LIB.recent.map(function(w,i){ return '<div class="lc-hit"><button type="button" class="lc-hb" data-act="lc-rec" data-i="'+i+'"><b lang="ja">'+rubyWord(w.jp,w.kana)+'</b><span>'+esc(w.en)+'</span></button></div>'; }).join("");
 }
 function libRemember(w){ if(!w||!w.jp) return; LIB.recent=[w].concat(LIB.recent.filter(function(x){ return x.jp!==w.jp; })).slice(0,8); }
@@ -7410,6 +7630,7 @@ function libFull(){
   if(LIB.card&&LIB.card.el){ LIB.card.el.remove(); LIB.card=null; O.el.classList.remove("has-sheet"); }
   setTimeout(function(){ if(LIB.open!==O) return; libLayout(); libGo(cur); if(!on&&libDesk()) libCardOpen("","",cur,"search"); },120);
   var fb=O.el.querySelector('[data-act="lr-full"]'); if(fb){ fb.setAttribute("aria-pressed",String(on)); fb.title=on?"Exit full screen":"Full screen"; fb.setAttribute("aria-label",fb.title); }
+  libViewRefresh();
 }
 document.addEventListener("fullscreenchange",function(){ var O=LIB.open; if(O&&!document.fullscreenElement&&O.el.classList.contains("focus")) libFull(); });
 window.addEventListener("resize",function(){ if(LIB.open) libSetDesk(); });
@@ -7427,6 +7648,42 @@ function libCrop(page,cx,cy){
   g.strokeStyle="rgba(224,40,30,.9)"; g.lineWidth=Math.max(2.5,r*0.22); g.beginPath(); g.arc(mx,my,r,0,Math.PI*2); g.stroke();
   var url=out.toDataURL("image/jpeg",0.85); out.width=0; return url;
 }
+/* Dec 2: on picture pages (no text to tap), hold for a moment, then drag a box around the words. Claude reads the box.
+   Works for upright (vertical) text in speech bubbles too. A plain tap still just shows or hides the bars. */
+function libCropBox(page,r){
+  var cv=page.querySelector("canvas:not(.lr-ink)"); if(!cv||!cv.width) return null;
+  var pr=page.getBoundingClientRect(), sx=cv.width/pr.width, sy=cv.height/pr.height;
+  var x0=Math.max(0,r.l-pr.left-6), y0=Math.max(0,r.t-pr.top-6), w=Math.min(pr.width-x0,r.r-r.l+12), h=Math.min(pr.height-y0,r.b-r.t+12); if(w<8||h<8) return null;
+  var sc=Math.min(2,900/Math.max(w*sx,h*sy)), out=document.createElement("canvas"); out.width=Math.max(1,Math.round(w*sx*sc)); out.height=Math.max(1,Math.round(h*sy*sc));
+  var g=out.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,out.width,out.height); g.drawImage(cv,x0*sx,y0*sy,w*sx,h*sy,0,0,out.width,out.height);
+  var url=out.toDataURL("image/jpeg",0.88); out.width=0; return url;
+}
+(function(){
+  var H=null;
+  function pictureAt(e){ var pg=e.target.closest&&e.target.closest(".lib-reader .lr-page"); if(!pg||!LIB.open||LIB.tool!=="read"||!pg.querySelector("canvas:not(.lr-ink)")) return null; return pg.querySelector(".textLayer span")?null:pg; }
+  document.addEventListener("pointerdown",function(e){
+    var pg=pictureAt(e); if(!pg||!e.isPrimary||(e.button&&e.button!==0)) return;
+    H={id:e.pointerId,x:e.clientX,y:e.clientY,pg:pg,t:setTimeout(function(){ if(!H) return; LIB.box={pg:pg,x0:H.x,y0:H.y,el:null}; var b=document.createElement("div"); b.className="lr-box"; LIB.open.el.appendChild(b); LIB.box.el=b; draw(H.x,H.y); if(navigator.vibrate) try{ navigator.vibrate(12); }catch(err){} },380)};
+  },true);
+  function draw(x,y){ var B=LIB.box; if(!B) return; var rb=LIB.open.el.getBoundingClientRect(), l=Math.min(B.x0,x), t=Math.min(B.y0,y); B.r={l:l,t:t,r:Math.max(B.x0,x),b:Math.max(B.y0,y)}; B.el.style.left=(l-rb.left)+"px"; B.el.style.top=(t-rb.top)+"px"; B.el.style.width=(B.r.r-l)+"px"; B.el.style.height=(B.r.b-t)+"px"; }
+  document.addEventListener("pointermove",function(e){
+    if(!H||e.pointerId!==H.id) return;
+    if(!LIB.box){ if(Math.abs(e.clientX-H.x)+Math.abs(e.clientY-H.y)>10){ clearTimeout(H.t); H=null; } return; }
+    e.preventDefault(); draw(e.clientX,e.clientY);
+  },true);
+  document.addEventListener("touchmove",function(e){ if(LIB.box) e.preventDefault(); },{passive:false});
+  function end(e){
+    if(!H||e.pointerId!==H.id) return; clearTimeout(H.t); H=null; var B=LIB.box; if(!B) return; LIB.box=null;
+    LIB.noClick=true; setTimeout(function(){ LIB.noClick=false; },400);
+    var r=B.r; B.el.remove();
+    if(!r||r.r-r.l<14||r.b-r.t<14||e.type==="pointercancel"){ toast("Drag a box around the words to read them."); return; }
+    var img=sample?libCropBox(B.pg,r):null;
+    if(!img){ libCardOpen("","",+B.pg.dataset.n,"type"); return; }
+    LIB.pend={n:+B.pg.dataset.n,rects:[r]}; libCardOpen("","",+B.pg.dataset.n,"busy",img); if(LIB.card) LIB.card.box=true;
+  }
+  document.addEventListener("pointerup",end,true);
+  document.addEventListener("pointercancel",end,true);
+})();
 function libMarkTap(page,cx,cy){
   page.parentNode.querySelectorAll(".lr-pick").forEach(function(x){ x.remove(); });
   var pb=page.getBoundingClientRect(), m=document.createElement("span"); m.className="lr-pick ring"; m.setAttribute("aria-hidden","true");
@@ -7438,7 +7695,7 @@ async function libCardVision(){
   if(!sample){ C.st="type"; C.q=""; libCardRender(); return; }
   C.st="busy"; libCardRender();
   try{
-    var d=await sample.json('This image is a strip from a Japanese book page. A red ring marks where a beginner learner (finished Genki 1) tapped. Find the Japanese word at the red ring. Small furigana above kanji shows the reading; never return the furigana itself as the word. '+
+    var d=await sample.json((C.box?'This image is the part of a Japanese book page (often a picture or a speech bubble, maybe written top to bottom) that a beginner learner (finished Genki 1) boxed. Find the main Japanese word in it; if it holds a short phrase, pick the key word. Small furigana beside or above kanji shows the reading; never return the furigana itself as the word. ':'This image is a strip from a Japanese book page. A red ring marks where a beginner learner (finished Genki 1) tapped. Find the Japanese word at the red ring. Small furigana above kanji shows the reading; never return the furigana itself as the word. ')+
       'Return only JSON with keys: surface (the word exactly as printed at the ring), jp (its dictionary form as normally written, kanji where usual), kana (reading in hiragana, katakana for loanwords), romaji (Hepburn, long vowels doubled), en (short English meaning; verbs start with "to"), '+
       'type (one of "Verb","Noun","i-Adjective","na-Adjective","Adverb","Expression"), group (verbs: "Group 1 (u-verb)","Group 2 (ru-verb)" or "Group 3 (irregular)"; adjectives "N/A"; otherwise ""), te (te-form for verbs, otherwise ""), '+
       'exJp (the sentence or clause around the word as printed, under 40 characters, no furigana), exFuri (exJp with the hiragana reading in half-width parentheses right after every kanji part), exEn (natural English translation of exJp). If there is no Japanese word at the ring, return {"none":true}. No em dashes.',{feature:"autofill",image:C.img.split(",")[1]});
@@ -7569,6 +7826,12 @@ document.addEventListener("keydown",function(e){ if(e.target&&e.target.id==="lc-
   if(window.visualViewport) visualViewport.addEventListener("resize",function(){ add("zoom now "+visualViewport.scale.toFixed(2)); });
 })();
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+/* Dec 2: the app opens from the saved copy. When a newer index.html was saved in the background, offer a refresh. */
+navigator.serviceWorker.addEventListener("message",function(e){ if(!e.data||e.data.kc!=="update"||document.getElementById("kc-upd")) return;
+  var d=document.createElement("div"); d.id="kc-upd"; d.setAttribute("role","status");
+  d.innerHTML='<span>New version ready</span><button type="button">Refresh</button><button type="button" aria-label="Later">×</button>';
+  d.children[1].onclick=function(){ location.reload(); }; d.children[2].onclick=function(){ d.remove(); };
+  document.body.appendChild(d); requestAnimationFrame(function(){ d.classList.add("on"); }); });}</script>
 </body>
 </html>
