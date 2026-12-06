@@ -1665,6 +1665,19 @@ body.kc-locked{overflow:hidden}
 @media (min-width:1100px){body[data-tab="library"] main.wrap{max-width:1240px}}
 .lib-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
 .lib-top p{margin:0;color:var(--muted);font-size:.9rem}
+/* Dec 5: journal on the Library shelf */
+.kc-jlib .tab[data-tab="journal"]{display:none!important}
+.j-lib{display:none;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;margin-right:auto;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
+.kc-jlib .j-lib{display:inline-flex}.j-lib:hover{background:var(--surface);color:var(--ink)}
+.lib-cover.lib-jcover{background:#E8DDC4;color:#1C2220;border:1px solid #D5C7A6;box-sizing:border-box;justify-content:flex-start;align-items:stretch;padding:14px 10px 12px 26px}
+.lib-cover.lib-jcover::before{width:13px;background:linear-gradient(90deg,#7A5C38,#8A6B45 70%,#9A7B55)}
+.lj-stitch{position:absolute;left:17px;top:8px;bottom:8px;border-left:2px dashed rgba(138,107,69,.5);z-index:2}
+.lj-label{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px 8px;background:#FBF7EC;border:1px solid #D5C7A6;border-radius:3px}
+.lj-label b{font-family:var(--serif);font-size:1.5rem;font-weight:800;line-height:1.5}
+.lj-label b rt{font-size:.42em}
+.lj-label small{font-size:.58rem;letter-spacing:.18em;color:#6B655A}
+.lj-stamp{position:relative;z-index:2;margin-top:auto;width:30px;height:30px;border-radius:4px;background:#B5473A;color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:.95rem}
+.lj-name{position:absolute;right:12px;bottom:14px;z-index:2;font-size:.72rem;font-weight:700;color:#8A6B45}
 .lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:22px 16px}
 .lib-book{display:flex;flex-direction:column;gap:7px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
 .lib-book[disabled]{opacity:.55;cursor:default}
@@ -2504,7 +2517,7 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
   </section>
 
   <section id="v-journal" role="tabpanel" hidden>
-    <div class="h2row"><h2 class="sr-only">Journal</h2><span id="j-snd"></span></div>
+    <div class="h2row"><button type="button" class="j-lib" data-act="j-lib" aria-label="Back to the Library">‹ <span lang="ja">図書館</span></button><h2 class="sr-only">Journal</h2><span id="j-snd"></span></div>
     <p class="lede">Write one sentence at a time, or write freely and split it into sentences. Add furigana and get a check before you save it to your Journal tab.</p>
     <p class="demo-ai"><b>AI</b><span>Add furigana puts hiragana readings after kanji. Check sentence corrects your Japanese and explains the grammar. Chats with アンちゃん can be saved here as entries. All three use AI and are off in this demo.</span></p>
     <div class="j-cols" id="j-cols"><div class="j-comp">
@@ -2755,12 +2768,14 @@ function setTab(t,opts){
   S.nav=S.nav||[]; if(!opts.fromBack&&S.prevTab&&S.prevTab!==t){ S.nav.push(S.prevTab); if(S.nav.length>30) S.nav.shift(); }
   if(t!=="journal"&&S.play) playStop();
   S.tab=t; store("kc-tab",t); document.body.setAttribute("data-tab",t);
-  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===t));});
+  /* Dec 5: the Journal tab is hidden for the owner. The journal opens from the Library, so Library stays lit while it's open. */
+  var jlib=libOwner(); document.documentElement.classList.toggle("kc-jlib",jlib); var lit=(t==="journal"&&jlib)?"library":t;
+  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===lit));});
   var order=["add","words","review","journal","grammar","library"], from=order.indexOf(S.prevTab), to=order.indexOf(t);
   order.forEach(function(k){$("#v-"+k).hidden=(k!==t);});
   if(!opts.noAnim && S.prevTab && from!==to){var sec=$("#v-"+t); sec.classList.remove("slide-l","slide-r"); void sec.offsetWidth; sec.classList.add(to>from?"slide-l":"slide-r");}
   S.prevTab=t;
-  if(!opts.keepInd) placeInd(indRect(t), from>-1?"transform .3s "+EASE_IND+", width .3s "+EASE_IND:"none");
+  if(!opts.keepInd) placeInd(indRect(lit), from>-1?"transform .3s "+EASE_IND+", width .3s "+EASE_IND:"none");
   if(!opts.noRender) renderTab(t);
   updateDock();
 }
@@ -5924,7 +5939,7 @@ gEl.addEventListener("click",async function(e){
 /* ---------- swipe between tabs (follows the finger) ---------- */
 (function(){
   var TABS=window.KC_LEARNER?["add","words","review"]:["add","words","review","journal","grammar"];
-  if(libOwner()) TABS.push("library");
+  if(libOwner()){ TABS.push("library"); TABS=TABS.filter(function(k){ return k!=="journal"; }); } /* Dec 5: the journal lives in the Library */
   var BLOCK="select,.card,.dock,.ladder,.sheet,.theme-pick,.shelf,.mt-row,.gq-track";
   var mainEl=$("main"), nav=$("nav.tabs");
   var g=null, raf=0, EASE="cubic-bezier(.22,.8,.24,1)";
@@ -6263,19 +6278,28 @@ function libBookHtml(b,p){
     (has?'<span class="lib-bar"><i style="width:'+pct+'%"></i></span><span class="lib-meta">p. '+p.p+' of '+p.n+'</span>'
         :'<span class="lib-meta">'+(b.tooBig?'Over '+(LIB.max||30)+' MB. Split it to open.':libMb(b.size)+' · Not opened yet')+'</span>')+'</button>';
 }
+/* Dec 5: your journal is the first book on the shelf, a kraft notebook so it looks like yours */
+function libJournalHtml(){
+  var n=S.entries.length, E=S.entries[0], t=E?esc(stripFuri((E.title||"").split(/\s*[(（](?![\u3040-\u30ffー]+[)）])/)[0])):"";
+  return '<button type="button" class="lib-book lib-jbook" data-act="lib-journal" aria-label="Open your journal">'+
+    '<span class="lib-cover lib-jcover" aria-hidden="true"><span class="lj-stitch"></span><span class="lj-label"><b lang="ja">'+rubyText("日記(にっき)")+'</b><small>MY JOURNAL</small></span>'+
+    '<span class="lj-stamp" lang="ja">記</span><span class="lj-name">'+esc((window.KC_ME&&window.KC_ME.name)||"Pete")+'</span></span>'+
+    '<span class="lib-name"><span lang="ja">'+rubyText("日記(にっき)")+'</span> Journal</span>'+
+    '<span class="lib-meta">'+(n?n+(n===1?' entry':' entries')+(t?' · newest: <span lang="ja">'+t+'</span>':''):'Write your first entry')+'</span></button>';
+}
 function renderLibrary(){
   var el=$("#library"); if(!el||!LIB) return;
   if(!libOwner()){ el.innerHTML=""; return; }
   libLoad();
   var B=LIB.books, pos=libPos();
   var nOff=Object.keys(LOFF.ids).length;
-  var h='<div class="lib-top"><p>'+(!navigator.onLine||LIB.offline?'<b class="lib-offl">Offline</b> · saved books open. ':'')+(B?B.length+(B.length===1?' book':' books')+' in your Drive folder':'Your PDFs from Google Drive')+
+  var h='<div class="lib-top"><p>'+(!navigator.onLine||LIB.offline?'<b class="lib-offl">Offline</b> · saved books open. ':'')+(B?'Your journal and '+B.length+(B.length===1?' book':' books')+' from your Drive folder':'Your journal and your PDFs from Google Drive')+
     (nOff?'<br><span class="lib-saved">'+nOff+' saved on this device · '+libMb(libOffBytes())+' · <button type="button" class="linkbtn" data-act="lib-rmall">'+(LOFF.rm==="all"?'Tap again to remove all':'Remove')+'</button></span>':'')+'</p>'+
     '<button class="iconbtn'+(LIB.loading?' spin':'')+'" data-act="lib-refresh" aria-label="Refresh the shelf" title="Refresh the shelf"'+(LIB.loading?' disabled':'')+'>'+ICO_REFRESH+'</button></div>';
   if(LIB.err) h+='<div class="msg err">'+LIB.err+'</div><div style="height:14px"></div>';
-  if(!B) h+=LIB.loading?'<p class="lib-meta">Opening your shelf…</p>':'';
-  else if(!B.length) h+='<div class="lib-empty"><b>Your shelf is empty</b>Put a PDF in the <i>Kotoba-chō Library</i> folder in your Google Drive, then tap refresh.</div>';
-  else h+='<div class="lib-grid">'+B.map(function(b){ return libBookHtml(b,pos[b.id]); }).join("")+'</div>';
+  h+='<div class="lib-grid">'+libJournalHtml()+(B?B.map(function(b){ return libBookHtml(b,pos[b.id]); }).join(""):"")+'</div>';
+  if(!B&&LIB.loading) h+='<p class="lib-meta" style="margin-top:14px">Opening your shelf…</p>';
+  else if(B&&!B.length) h+='<div class="lib-empty" style="margin-top:18px"><b>No PDFs yet</b>Put a PDF in the <i>Kotoba-chō Library</i> folder in your Google Drive, then tap refresh.</div>';
   stLoad(); h=stShelfHtml()+h;
   el.innerHTML=h;
 }
@@ -6286,7 +6310,9 @@ $("#library").addEventListener("click",function(e){
   else if(a.dataset.act==="lib-open") libOpen(a.dataset.id);
   else if(a.dataset.act==="lib-series") libSeries(a.dataset.id);
   else if(a.dataset.act==="st-open") stOpen(a.dataset.id);
+  else if(a.dataset.act==="lib-journal"){ hopEl(a); setTimeout(function(){ setTab("journal"); window.scrollTo(0,0); },160); }
 });
+$("#v-journal").addEventListener("click",function(e){ if(e.target.closest('[data-act="j-lib"]')){ setTab("library"); window.scrollTo(0,0); } });
 /* the chapter list for a series. It stays open under the reader, so closing a chapter brings you back here. */
 function libSeriesHtml(b){
   var pos=libPos();
