@@ -1667,6 +1667,12 @@ body.kc-locked{overflow:hidden}
 .lib-top p{margin:0;color:var(--muted);font-size:.9rem}
 /* Dec 5: journal book view (owner): top bar, contents on the left, the entry as a page on the right */
 .j-bar-mid,.j-bar-write{display:none}
+@keyframes jbInL{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes jbInR{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes jbBump{0%,100%{transform:none}40%{transform:translateX(var(--bx,0))}}
+.jb-in-l{animation:jbInL .42s cubic-bezier(.22,.9,.24,1)}.jb-in-r{animation:jbInR .42s cubic-bezier(.22,.9,.24,1)}
+.j-cols.jb-bump .entry[data-open]{animation:jbBump .35s ease}
+@media (prefers-reduced-motion: reduce){.jb-in-l,.jb-in-r,.j-cols.jb-bump .entry[data-open]{animation:none}}
 .jp-book{display:none}.kc-jlib .jp-book{display:inline}.kc-jlib .jp-old{display:none}
 .kc-jlib #v-journal .lede,.kc-jlib #v-journal .demo-ai{display:none}
 .kc-jlib #v-journal .h2row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
@@ -3664,6 +3670,38 @@ function jMode(){
   if(jWide()&&!reading&&!S.composerOpen&&!S.jClosed&&S.tab==="journal"){ if(!S.draft) S.draft=newDraft(); S.composerOpen=true; renderComposer(); }
   jList(); jBar();
 }
+/* Dec 5: turn to the next (older) or previous (newer) entry, like a page. dir +1 = older, -1 = newer. */
+function jbTurn(dir){
+  if(!S.entries.length) return;
+  var k=Object.keys(S.openEntry)[0], en=k&&entryByKey(k), i=en?S.entries.indexOf(en):-1, to=i<0?S.entries[0]:S.entries[i+dir];
+  var c=$("#j-cols");
+  if(!to){ if(c){ c.style.setProperty("--bx",(dir>0?-14:14)+"px"); c.classList.remove("jb-bump"); void c.offsetWidth; c.classList.add("jb-bump"); setTimeout(function(){ c.classList.remove("jb-bump"); },380); } toast(dir>0?"That's your first entry.":"That's your newest entry."); return; }
+  if(S.play) playStop();
+  S.composerOpen=false; S.openEntry={}; S.openEntry[entryKey(to)]=true; renderEntries(); renderComposer(); jBar();
+  var pg=document.querySelector('#entries .entry[data-open]');
+  if(pg){ pg.classList.remove("jb-in-l","jb-in-r"); void pg.offsetWidth; pg.classList.add(dir>0?"jb-in-l":"jb-in-r"); setTimeout(function(){ pg.classList.remove("jb-in-l","jb-in-r"); },460);
+    if(!jWide()) pg.scrollIntoView({block:"start",behavior:"smooth"}); else window.scrollTo({top:0,behavior:"smooth"}); }
+}
+(function(){
+  var sw=null, el=$("#v-journal");
+  el.addEventListener("touchstart",function(e){
+    sw=null; if(!libOwner()||e.touches.length!==1||S.tool==="pen"||S.tool==="erase") return;
+    if(e.target.closest("input,textarea,select,#composer,.dock,canvas,.hlt mark,.j-list,.j-look")) return;
+    var t=e.touches[0]; if(t.clientX<16||t.clientX>window.innerWidth-16) return;
+    sw={x:t.clientX,y:t.clientY,t:Date.now()};
+  },{passive:true});
+  el.addEventListener("touchend",function(e){
+    if(!sw) return; var t=e.changedTouches[0], dx=t.clientX-sw.x, dy=t.clientY-sw.y, fast=Date.now()-sw.t<700; sw=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||!fast) return;
+    if(S.tool==="highlight"&&window.getSelection&&String(window.getSelection())) return;
+    jbTurn(dx<0?1:-1);
+  },{passive:true});
+  document.addEventListener("keydown",function(e){
+    if(S.tab!=="journal"||!libOwner()||e.altKey||e.ctrlKey||e.metaKey) return;
+    var a=document.activeElement; if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable) return;
+    if(e.key==="ArrowRight"){ e.preventDefault(); jbTurn(1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); jbTurn(-1); }
+  });
+})();
 /* Dec 5: the book view's top bar: 日記 My journal, and which entry is open */
 function jBar(){
   var el=$("#j-bar-sub"); if(!el) return;
@@ -5965,7 +6003,7 @@ gEl.addEventListener("click",async function(e){
 (function(){
   var es=null, LIMIT=96;
   entriesEl.addEventListener("touchstart",function(e){
-    es=null; if(e.touches.length!==1||S.tool==="pen"||S.tool==="erase"||jfOn()) return;
+    es=null; if(e.touches.length!==1||S.tool==="pen"||S.tool==="erase"||jfOn()||libOwner()) return;
     var row=e.target.closest(".entry-row"); if(!row||e.target.closest(".quizbtn")) return;
     var t=e.touches[0]; es={row:row,slide:row.querySelector(".entry-slide"),act:row.querySelector(".swipe-act"),x0:t.clientX,y0:t.clientY,dx:0,lock:null};
   },{passive:true});
@@ -6037,6 +6075,7 @@ gEl.addEventListener("click",async function(e){
     if(S.tool==="highlight"&&el.closest&&el.closest(".hlt")) return false;
     if(S.tab==="review"&&S.deck) return false;
     if(jfOn()&&el.closest&&el.closest("#j-cols")) return false;
+    if(S.tab==="journal"&&libOwner()) return false; /* Dec 5: in the journal, a swipe turns the entry instead (jbTurn) */
     return true;
   }
   document.addEventListener("touchstart",function(e){
