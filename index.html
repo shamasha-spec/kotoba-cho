@@ -633,8 +633,9 @@ body.tools-on .dock{display:block;animation:dockIn .22s cubic-bezier(.22,.8,.24,
 .j-nw-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:inherit;font:inherit;font-size:.9rem;cursor:pointer}
 .j-nw-chip i{font-style:normal;font-size:.8rem;color:var(--ai)}
 .j-nw-chip.has{cursor:default;color:var(--muted)}.j-nw-chip.has i{color:var(--matcha)}
+.j-side{display:contents}
 .j-look{margin-top:16px;padding:0}
-@media (min-width:1100px){.j-cols>.j-look{margin-top:0;margin-bottom:24px}}
+@media (min-width:1100px){.j-cols .j-look{margin-top:0;margin-bottom:24px}}
 .j-look>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:14px 16px;font-weight:600}
 .j-look>summary::-webkit-details-marker{display:none}
 .j-look>summary .hint{font-weight:400}
@@ -848,8 +849,8 @@ body.j-noen .entry-head .t-en{display:none}
   body.j-focus #v-journal:has(.j-cols.reading) .jf-back{display:inline-flex}
   body.j-focus .j-cols.reading.jf-out .entry[data-open]{opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
   body.j-focus .j-cols.reading.jf-out .jf-tabs{opacity:0;transform:translateX(56px)}
-  .j-cols.jf-in>.j-comp,.j-cols.jf-in>.j-look,.j-cols.jf-in>.j-list,.j-cols.jf-in>.j-past{animation:jfPage .45s cubic-bezier(.22,.9,.24,1) both}
-  .j-cols.jf-in>.j-look{animation-delay:.05s}.j-cols.jf-in>.j-list{animation-delay:.1s}
+  .j-cols.jf-in>.j-comp,.j-cols.jf-in .j-look,.j-cols.jf-in .j-list,.j-cols.jf-in>.j-past{animation:jfPage .45s cubic-bezier(.22,.9,.24,1) both}
+  .j-cols.jf-in .j-look{animation-delay:.05s}.j-cols.jf-in .j-list{animation-delay:.1s}
   .focusbtn{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:.85rem;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s,opacity .25s}
   .focusbtn:hover{border-color:var(--ink)}
   .focusbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -888,13 +889,13 @@ body.j-noen .entry-head .t-en{display:none}
   body.j-focus .j-cols.reading .sheetlink{display:flex;width:max-content;margin:28px auto 0;background:none;border-color:transparent;color:var(--muted);font-size:.8rem}
   body.j-focus .j-cols.reading .sheetlink:hover{color:var(--ai);border-color:var(--line)}
   /* slide-out panels and edge tabs: one easing for everything, the app's ease-out */
-  body.j-focus .j-cols.reading>.j-look,body.j-focus .j-cols.reading>.j-list{display:block;position:fixed;right:0;top:80px;width:360px;max-height:calc(100vh - 110px);overflow:auto;margin:0;z-index:160;border-radius:16px 0 0 16px;border-right:0;box-shadow:-18px 0 40px -22px rgba(40,30,15,.35);transform:translateX(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .3s ease,visibility 0s .45s}
-  body.j-focus .j-cols.reading.jf-look>.j-look,body.j-focus .j-cols.reading.jf-list>.j-list{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .25s ease,visibility 0s}
-  body.j-focus .j-cols.reading>.j-look>summary{pointer-events:none}
+  body.j-focus .j-cols.reading .j-look,body.j-focus .j-cols.reading .j-list{display:block;position:fixed;right:0;top:80px;width:360px;max-height:calc(100vh - 110px);overflow:auto;margin:0;z-index:160;border-radius:16px 0 0 16px;border-right:0;box-shadow:-18px 0 40px -22px rgba(40,30,15,.35);transform:translateX(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .3s ease,visibility 0s .45s}
+  body.j-focus .j-cols.reading.jf-look .j-look,body.j-focus .j-cols.reading.jf-list .j-list{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .25s ease,visibility 0s}
+  body.j-focus .j-cols.reading .j-look>summary{pointer-events:none}
   body.j-focus .j-cols.reading .jf-tabs{display:flex;flex-direction:column;gap:8px;position:fixed;right:0;top:38vh;z-index:161;transition:transform .45s cubic-bezier(.22,.9,.24,1),opacity .3s ease}
   body.j-focus .j-cols.reading.jf-look .jf-tabs,body.j-focus .j-cols.reading.jf-list .jf-tabs{transform:translateX(-360px)}
   body.j-focus .j-cols.reading:not(.jf-ready) .jf-tabs{transform:translateX(56px);opacity:0;pointer-events:none}
-  body.j-focus .j-cols.reading:not(.jf-ready)>.j-look,body.j-focus .j-cols.reading:not(.jf-ready)>.j-list{transition:none}
+  body.j-focus .j-cols.reading:not(.jf-ready) .j-look,body.j-focus .j-cols.reading:not(.jf-ready) .j-list{transition:none}
   .jf-tab span{display:block;line-height:1.25}
   .jf-tab{box-sizing:border-box;width:40px;display:block;text-align:center;padding:14px 0;border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;background:var(--surface);color:var(--muted);font:inherit;font-family:var(--serif);font-size:1rem;cursor:pointer;box-shadow:-6px 6px 14px -10px rgba(40,30,15,.3);transform:translateX(4px);transition:transform .3s cubic-bezier(.22,.9,.24,1),background .25s,color .25s,border-color .25s}
   .jf-tab:hover{transform:none;color:var(--ink)}
@@ -1686,10 +1687,12 @@ body.kc-locked{overflow:hidden}
   .kc-jlib .j-bar-mid{flex-direction:row;justify-content:center;gap:8px;align-items:baseline}
   .kc-jlib .j-bar-mid b:not([lang]){display:inline;font-size:1rem}
   .kc-jlib #j-bar-sub::before{content:"· "}
-  html.kc-jlib .j-cols{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"list comp" "look comp";gap:0 32px}
-  html.kc-jlib .j-cols.reading{grid-template-areas:"list past" "look past"}
-  html.kc-jlib .j-cols>.j-list{position:sticky;top:12px;max-height:calc(100vh - 220px);overflow:auto;margin-bottom:16px}
-  html.kc-jlib .j-cols>.j-look{margin-bottom:24px}
+  html.kc-jlib .j-cols{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"list comp";grid-template-rows:auto;gap:0 32px}
+  html.kc-jlib .j-cols.reading{grid-template-areas:"list past"}
+  /* Dec 5: contents and Look up stay in view while the page scrolls */
+  html.kc-jlib .j-side{display:flex;flex-direction:column;gap:14px;grid-area:list;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px)}
+  html.kc-jlib .j-side .j-list{order:-1;flex:0 1 auto;min-height:0;overflow:auto;margin:0}
+  html.kc-jlib .j-side .j-look{flex:none;margin:0}
   html.kc-jlib .jl-h .btn{display:none}
   html.kc-jlib .jl-row.on{background:color-mix(in srgb,var(--ai) 10%,transparent)}
   html.kc-jlib body .j-cols.reading .entry[data-open] .entry-row{margin:0 0 6px;border:0;border-radius:0}
@@ -2575,9 +2578,11 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
     <div id="composer"></div>
     <div id="j-newwords"></div>
     </div>
+    <div class="j-side">
     <details class="panel j-look" id="j-look"><summary><span>Look up a word</span><span class="hint">in your Vocab Bank</span></summary>
       <div class="j-look-in"><input type="search" id="j-lq" lang="ja" autocomplete="off" placeholder="Kanji, kana, romaji or English" aria-label="Look up a word"><div id="j-lres"></div></div></details>
     <div class="panel j-list" id="j-list"></div>
+    </div>
     <div class="j-past"><h2 class="j-past-h"><span class="jp-old">Past entries</span><span class="jp-book"><span lang="ja">目次</span> Contents</span></h2>
     <div id="entries"></div>
     </div><div class="jf-tabs" id="jf-tabs"><button type="button" class="jf-tab" data-jf="look" aria-label="Look up a word" title="Look up a word"><span lang="ja">辞<br>書</span></button><button type="button" class="jf-tab" data-jf="list" aria-label="Past entries" title="Past entries"><span lang="ja">日<br>記</span></button></div></div>
