@@ -1721,6 +1721,48 @@ body.kc-locked{overflow:hidden}
 }
 /* Dec 5: journal on the Library shelf */
 .kc-jlib .tab[data-tab="journal"]{display:none!important}
+/* Dec 5 (option 7): Grammar lives under Review */
+.tab[data-tab="grammar"]{display:none!important}
+.j-lib.g-back{display:inline-flex}
+.rv-sw{display:flex;gap:4px;padding:5px;border-radius:17px;background:color-mix(in srgb,var(--line) 55%,var(--paper));margin:0 0 12px}
+.rv-sw button{flex:1;display:flex;align-items:baseline;justify-content:center;gap:9px;min-height:52px;border:0;border-radius:13px;background:transparent;color:var(--muted);font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.rv-sw button b{font-family:var(--serif);font-size:1.2rem}.rv-sw button span{font-size:.95rem}.rv-sw button small{font-size:.74rem;color:var(--muted)}
+.rv-sw button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rv-sw button[aria-pressed="true"] span{font-weight:700}
+.rv-sw button b,.rv-sw button span{white-space:nowrap}
+@media (max-width:520px){.rv-sw button small{display:none}}
+.rv7-r .startbox>summary{padding-top:12px;padding-bottom:12px;flex-wrap:nowrap}.rv7-r .startbox>summary .sb-en{flex:1;min-width:0}
+.rv7-r .startbox>summary .sb-jp{font-size:1.05rem}
+.rv7-r .startbox>summary .sb-en{font-size:.88rem}
+.rv-rank{display:flex;align-items:center;gap:14px;width:100%;padding:6px 4px;margin:0 0 14px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rv-rank:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.rr-seal{width:40px;height:40px;flex:none;border-radius:10px;background:var(--rc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:.95rem;line-height:1}
+.rr-t{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rr-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.rr-top rt{font-size:.5em}.rr-en{color:var(--muted)}.rr-nx{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.rr-bar{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--line) 85%,var(--paper));overflow:hidden}
+.rr-bar i{display:block;height:100%;border-radius:3px;background:var(--rc);transition:width 1.1s cubic-bezier(.22,.9,.24,1) .15s}
+.rv-level{margin:0 0 16px}
+.rv-grid{display:grid;gap:14px}
+@media (min-width:900px){.rv-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}}
+.rv7-l .qstart{margin:0}
+.qs-row.q4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.qs-row.q4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rv7-r{display:flex;flex-direction:column;gap:12px}
+.rv7-r>details.panel{margin:0}
+.rv-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;color:var(--ink)}
+.rv-card-h{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;font-size:.9rem}
+.rv-card .k{font-family:var(--serif);font-size:1.05rem;white-space:nowrap}.rv-card .k rt,.rv-sw rt{font-family:var(--sans);font-size:.5em;font-weight:500}
+.rv-stub .k{color:var(--warn)}.rv-strong .k,.rv-line[data-f="got"] .k{color:var(--matcha)}
+.rv-act{margin-left:auto;border:0;background:none;color:var(--warn);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 0}
+.rv-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.95rem}
+.rv-row small{margin-left:auto;color:var(--muted);font-size:.76rem;white-space:nowrap}
+.rv-more,.rv-none{margin:0;padding-top:8px;font-size:.82rem;color:var(--muted)}
+.rv-line{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 18px;font:inherit;font-size:.9rem;text-align:left}
+button.rv-line{cursor:pointer}button.rv-line:hover{border-color:var(--ai)}
+.rv-line small{margin-left:auto;color:var(--muted);font-size:.76rem}
+.rv-chev{margin-left:auto;color:var(--muted)}
+
 .j-lib{display:none;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;margin-right:auto;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
 .kc-jlib .j-lib{display:inline-flex}.j-lib:hover{background:var(--surface);color:var(--ink)}
 .lib-cover.lib-jcover{background:#E8DDC4;color:#1C2220;border:1px solid #D5C7A6;box-sizing:border-box;justify-content:flex-start;align-items:stretch;padding:14px 10px 12px 26px}
@@ -2558,13 +2600,14 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
   <!-- REVIEW -->
   <section id="v-review" role="tabpanel" hidden>
     <h2 class="sr-only">Review</h2>
-    <p class="lede">Flashcards from your own words. Each answer updates Mastery and the next review date in your sheet.</p>
+    <p class="lede">Words and grammar in one place. Each word you review updates Mastery and the next review date in your sheet.</p>
     <div id="review"></div>
   </section>
 
   <!-- JOURNAL -->
   <section id="v-grammar" role="tabpanel" hidden>
     <h2 class="sr-only">Grammar</h2>
+    <button type="button" class="j-lib g-back" id="g-back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Review</span></button>
     <p class="lede">Genki I and II patterns, lesson by lesson. Mark what needs work, add your own examples, and try them in your journal.</p>
     <p class="demo-ai"><b>AI</b><span>Transmute drills: AI writes five short situations for the points you need to work on, then checks your answers. Check it reviews an example you write. Both are off in this demo.</span></p>
     <div id="grammar"></div>
@@ -2825,7 +2868,7 @@ function setTab(t,opts){
   if(t!=="journal"&&S.play) playStop();
   S.tab=t; store("kc-tab",t); document.body.setAttribute("data-tab",t);
   /* Dec 5: the Journal tab is hidden for the owner. The journal opens from the Library, so Library stays lit while it's open. */
-  var jlib=libOwner(); document.documentElement.classList.toggle("kc-jlib",jlib); var lit=(t==="journal"&&jlib)?"library":t;
+  var jlib=libOwner(); document.documentElement.classList.toggle("kc-jlib",jlib); var lit=(t==="journal"&&jlib)?"library":t==="grammar"?"review":t;
   document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===lit));});
   var order=["add","words","review","journal","grammar","library"], from=order.indexOf(S.prevTab), to=order.indexOf(t);
   order.forEach(function(k){$("#v-"+k).hidden=(k!==t);});
@@ -3441,6 +3484,83 @@ function quickStartHtml(d){
     b(due?"due":"all",due?"今日":"混",due?"Start review":"Random mix",due||d.all.length,true).replace('</small>',' · '+size+' per session</small>')+
     '<div class="qs-row">'+b("fresh","新","New words",d.fresh.length)+b("tricky","渋","Tea stains",d.tricky.length)+(last?b(last,"続","Last 20 added",d[last].length):b("all","混","Random mix",d.all.length))+'</div></div>';
 }
+/* Dec 5 (option 7): Review holds both Words and Grammar. A 単語 / 文法 switch on top, a slim rank bar,
+   decks on the left, stubborn / strong / notes / settings on the right. The Grammar tab is hidden; its page still opens from here. */
+S.rvSide=recall("kc-rvside")==="g"?"g":"w"; S.rvRankOpen=false;
+function rvSide(){ return window.KC_LEARNER?"w":S.rvSide; }
+function rvSwitchHtml(d){
+  if(window.KC_LEARNER) return "";
+  var rf=allPoints().filter(function(p){return gStatus(p.id)==="rf"&&!gScore(p).mastered;}).length, w=rvSide()==="w";
+  function b(k,jp,en,n,on){ return '<button type="button" data-act="rv-side" data-s="'+k+'" aria-pressed="'+on+'"><b lang="ja">'+jp+'</b><span>'+en+'</span><small>'+n+'</small></button>'; }
+  return '<div class="rv-sw" role="group" aria-label="What to review">'+b("w",rubyText("単語(たんご)"),"Words",d.due.length+" due",w)+b("g",rubyText("文法(ぶんぽう)"),"Grammar",rf?rf+" to reinforce":"",!w)+'</div>';
+}
+function rvBar(seal,col,name,en,pct,nx,open){
+  return '<button type="button" class="rv-rank" data-act="rv-rank" aria-expanded="'+!!open+'" style="--rc:'+col+'"><span class="rr-seal" lang="ja" aria-hidden="true">'+seal+'</span><span class="rr-t"><span class="rr-top"><b lang="ja">'+name+'</b><span class="rr-en">'+en+'</span><span class="rr-nx">'+nx+'</span></span><span class="rr-bar"><i data-w="'+pct+'" style="width:'+pct+'%"></i></span></span></button>';
+}
+function rvWordRankHtml(){
+  if(!S.words.length) return "";
+  var RI=rankInfo(), R=RI.L[RI.idx], NX=RI.L[RI.idx+1], inRank=RI.idx>=5?100:Math.round((RI.score-RI.lo)/(RI.hi-RI.lo)*100);
+  rankUpCheck(RI);
+  var bar=rvBar(R.k,"var(--"+RI.pre+"-"+RI.idx+")",'<ruby>'+R.k+'<rt>'+R.r+'</rt></ruby>',R.en,inRank,NX?inRank+'% to <span lang="ja">'+NX.k+'</span>':'Top rank',S.rvRankOpen);
+  return bar+(S.rvRankOpen?levelHtml().replace('<details class="panel level"','<details open class="panel level rv-level"'):'');
+}
+function rvGRankHtml(){
+  var R=gRank(), M=METALS[R.idx], N=METALS[R.idx+1];
+  var bar=rvBar(M.k,M.c,'<ruby>'+M.k+'<rt>'+M.r+'</rt></ruby>',M.en,R.inRank,N?R.inRank+'% to <span lang="ja">'+N.k+'</span>':'Top rank',S.rvRankOpen);
+  if(!S.rvRankOpen) return bar;
+  var rk=rankHtml(), cut=rk.indexOf('<div class="gd-start">');
+  return bar+(cut>-1?rk.slice(0,cut):rk).replace('<details class="panel grank"','<details open class="panel grank rv-level"');
+}
+function rvRankAnim(){
+  if(!S.animLevel) return;
+  requestAnimationFrame(function(){ document.querySelectorAll("#review .rr-bar i").forEach(function(i){ var w=i.dataset.w; i.style.transition="none"; i.style.width="0%"; void i.offsetWidth; i.style.transition=""; i.style.width=w+"%"; }); });
+  if(!S.rvRankOpen) S.animLevel=false;
+}
+function rvCard(cls,k,title,act,rows,foot){
+  return '<div class="rv-card '+cls+'"><div class="rv-card-h"><b class="k" lang="ja">'+rubyText(k)+'</b><b>'+title+'</b>'+(act||'')+'</div>'+rows+(foot||'')+'</div>';
+}
+function rvLine(k,txt,act,extra){
+  return '<button type="button" class="rv-card rv-line" data-act="'+act+'"'+(extra||'')+'><b class="k" lang="ja">'+rubyText(k)+'</b><span>'+txt+'</span><span class="rv-chev" aria-hidden="true">›</span></button>';
+}
+function rvWordSideHtml(d){
+  if(!S.words.length) return "";
+  var stains=S.words.filter(isStain).length, top=d.tricky.slice(0,3);
+  var strong=S.words.filter(function(w){var r=rec(w); return r.good+r.miss>=3&&r.streak>=3;}).length;
+  var rows=top.length?top.map(function(w){var r=rec(w); return '<div class="rv-row"><span lang="ja">'+rubyWord(w.jp,w.kana)+'</span><small>missed '+r.miss+'×</small></div>';}).join("")+(stains>3?'<div class="rv-more">and '+(stains-3)+' more</div>':''):'<p class="rv-none">Nothing stubborn. Words you miss land here.</p>';
+  return rvCard("rv-stub","手強(てごわ)い",stains+" stubborn",stains?'<button type="button" class="rv-act" data-act="qstart" data-k="tricky">Practise ›</button>':'',rows)+
+    '<div class="rv-card rv-line rv-strong"><b class="k" lang="ja">'+rubyText("強(つよ)い")+'</b><span>'+strong+(strong===1?' word':' words')+' strong</span><small>right 3+ times in a row</small></div>'+
+    (window.KC_LEARNER?'':rvLine("文法(ぶんぽう)ノート","Grammar notes by lesson","rv-gnotes"));
+}
+function rvGrammarHtml(){
+  var q=qStats(), pts=allPoints(), sc={}; pts.forEach(function(p){sc[p.id]=gScore(p);});
+  var rf=pts.filter(function(p){return gStatus(p.id)==="rf"&&!sc[p.id].mastered;}).length, tarn=pts.filter(function(p){return sc[p.id].tarn;}).length;
+  var strong=pts.filter(function(p){return sc[p.id].mastered;}).length, ai=!!sample;
+  var main=ai?"tr":"mx", mn=+S.qs.mx.size||10;
+  var hero='<button class="qs main" data-act="rv-g" data-t="'+main+'"><span class="qs-jp" lang="ja">今日</span><b>'+(rf||tarn?(rf+tarn)+((rf+tarn)===1?' point':' points')+' to reinforce':'Today’s grammar')+'</b><small>'+(ai?'Transmute: 5 points, '+(tarn?'tarnished first':'reinforce first'):'Mix: forms and particles · '+mn+' questions')+'</small></button>';
+  function tile(t){ var X=t==="tr"?["錬成","れんせい","Transmute"]:QT_NAME[t], ok=t==="tr"?q.tr.ok:t==="mx"?q.fm.ok+q.pt.ok:q[t].ok, M=METALS[qLevel(ok).idx], off=t==="tr"&&!ai;
+    return '<button class="qs" data-act="rv-g" data-t="'+t+'"'+(off?' disabled':'')+'><span class="qs-jp" lang="ja">'+X[0]+'</span><b>'+X[2]+'</b><small>'+(off?'Needs your API key':'<span lang="ja">'+M.k+'</span> '+M.en+' · '+ok+' right')+'</small></button>'; }
+  var left='<div class="qstart">'+hero+'<div class="qs-row q4">'+["fm","pt","tr","mx"].map(tile).join("")+'</div></div>';
+  var weak=[]; Object.keys(q.fm.weak).forEach(function(k){weak.push([q.fm.weak[k],qKeyLabel(k)]);}); Object.keys(q.pt.weak).forEach(function(k){weak.push([q.pt.weak[k],QPL[k]||k]);});
+  weak.sort(function(a,b){return b[0]-a[0];});
+  var tn=pts.filter(function(p){return sc[p.id].tarn;}).map(function(p){return [0,stripFuri(p.p),1];});
+  var list=tn.concat(weak), n=list.length;
+  var rows=n?list.slice(0,3).map(function(x){return '<div class="rv-row"><span lang="ja">'+rubyText(x[1])+'</span><small>'+(x[2]?'tarnished':'keeps slipping')+'</small></div>';}).join("")+(n>3?'<div class="rv-more">and '+(n-3)+' more</div>':''):'<p class="rv-none">Nothing stubborn. Points you miss in quizzes land here.</p>';
+  var right=rvCard("rv-stub","手強(てごわ)い",n+" stubborn",weak.length?'<button type="button" class="rv-act" data-act="rv-g" data-t="mx">Practise ›</button>':(tn.length&&ai?'<button type="button" class="rv-act" data-act="rv-g" data-t="tr">Practise ›</button>':''),rows)+
+    rvLine("強(つよ)い",strong+' of '+pts.length+' points strong',"rv-gnotes",' data-f="got"')+
+    rvLine("文法(ぶんぽう)ノート","Grammar notes by lesson","rv-gnotes")+
+    rvLine("設定(せってい)","Quiz settings","rv-gnotes",' data-set="1"');
+  return rvGRankHtml()+'<div class="rv-grid"><div class="rv7-l">'+left+'</div><div class="rv7-r">'+right+'</div></div>';
+}
+function rvOpenGrammar(f,set){
+  if(f){S.gfilter=f;} else S.gfilter="all";
+  if(set){ var t=["tr","fm","pt","mx"].indexOf(S.qsel)>-1?S.qsel:"fm"; S.qopen=t; }
+  setTab("grammar"); window.scrollTo({top:0,behavior:"smooth"});
+}
+function rvStartG(t){
+  setTab("grammar",{noRender:true});
+  if(t==="tr"){ S.qsel="tr"; store("kc-qsel","tr"); drillStart(); }
+  else { S.qsel=t; store("kc-qsel",t); quizStart(t); }
+}
 function renderReview(){
   var el=$("#review");
   if(!S.loaded){el.innerHTML='<p class="empty">'+(S.noMcp?"Connect your notebook to review your words.":"Loading your words…")+'</p>';return;}
@@ -3448,15 +3568,19 @@ function renderReview(){
     var d=decks();
     var voiceNote=!TTS?"This browser can’t play audio.":(!voiceJa?"No Japanese voice found on this device. Add one in your device’s speech or accessibility settings.":"");
     S.animLevel=S.animLevel!==false;
-    var rvW=jWide(); el.classList.toggle("rv-wide",rvW);
-    el.innerHTML=(rvW?'<div class="rv-cols"><div class="rv-l">':'')+quickStartHtml(d)+levelHtml()+(rvW?journalDecksHtml().replace('<details class="panel startbox jbox"','<details open class="panel startbox jbox"')+'</div><div class="rv-r">':'')+'<details class="panel startbox"'+(S.startOpen||rvW?' open':'')+'><summary><span class="sb-jp" lang="ja"><ruby>復習<rt>ふくしゅう</rt></ruby>しよう！</span><span class="sb-en">More decks and settings</span></summary><div class="deckopts" role="radiogroup" aria-label="Deck">'+
+    el.classList.remove("rv-wide");
+    var side=rvSide();
+    if(side==="g"){ el.innerHTML=rvSwitchHtml(d)+rvGrammarHtml(); rvRankAnim(); return; }
+    var setBox='<details class="panel startbox"'+(S.startOpen?' open':'')+'><summary><span class="sb-jp" lang="ja"><ruby>復習<rt>ふくしゅう</rt></ruby>しよう！</span><span class="sb-en">More decks and settings</span></summary><div class="deckopts" role="radiogroup" aria-label="Deck">'+
       Object.keys(DECK_LABEL).map(function(k){return '<label class="opt"><input type="radio" name="deck" value="'+k+'"'+(S.deckChoice===k?" checked":"")+'><span>'+DECK_LABEL[k]+'</span><span>'+d[k].length+'</span></label>';}).join("")+
       '</div><div class="settings">'+SETTINGS.filter(function(x){return TTS||(x[0]!=="voice"&&x[0]!=="rate");}).map(function(x){
         var opts=x[2]; if(x[0]==="front"&&!TTS) opts=opts.filter(function(o){return o[0]!=="listen";});
         return segHtml(x[0],x[1],opts);}).join("")+
       (voiceNote?'<p class="hint">'+voiceNote+'</p>':'')+
-      '</div><div class="row" style="margin-top:18px"><button class="btn primary startbtn" data-act="start">Start review</button><span class="hint">Space flips, 1 is Again, 2 is Got it, P plays audio</span></div><div class="msg" id="deck-msg"></div></details>'+(rvW?'</div></div>':journalDecksHtml());
-    if(S.animLevel){S.animLevel=false; requestAnimationFrame(function(){animateLevel(S.levelOpen);});}
+      '</div><div class="row" style="margin-top:18px"><button class="btn primary startbtn" data-act="start">Start review</button><span class="hint">Space flips, 1 is Again, 2 is Got it, P plays audio</span></div><div class="msg" id="deck-msg"></div></details>';
+    el.innerHTML=rvSwitchHtml(d)+rvWordRankHtml()+'<div class="rv-grid"><div class="rv7-l">'+quickStartHtml(d)+'</div><div class="rv7-r">'+rvWordSideHtml(d)+setBox+journalDecksHtml()+'</div></div>';
+    rvRankAnim();
+    if(S.rvRankOpen&&S.animLevel){S.animLevel=false; requestAnimationFrame(function(){animateLevel(true);});}
     return;
   }
   var D=S.deck;
@@ -3610,10 +3734,15 @@ function grade(ok){
   D.i++; D.flipped=false; renderReview();
 }
 $("#review").addEventListener("toggle",function(e){ if(e.target.classList&&e.target.classList.contains("level")){S.levelOpen=e.target.open;store("kc-levelopen",S.levelOpen); if(S.levelOpen) animateLevel(true);} if(e.target.classList&&e.target.classList.contains("jbox")){S.jboxOpen=e.target.open;store("kc-jboxopen",S.jboxOpen);} else if(e.target.classList&&e.target.classList.contains("startbox")){S.startOpen=e.target.open;store("kc-startopen",S.startOpen);} },true);
+$("#g-back").addEventListener("click",function(){ setTab("review"); });
 $("#review").addEventListener("click",function(e){
   var a=e.target.closest("[data-act]"); if(!a) return;
   var act=a.dataset.act;
   if(act==="tea-medal"){ e.preventDefault(); teaMedalPop(); return; }
+  if(act==="rv-side"){ S.rvSide=a.dataset.s==="g"?"g":"w"; store("kc-rvside",S.rvSide); S.rvRankOpen=false; S.animLevel=true; renderReview(); return; }
+  if(act==="rv-rank"){ S.rvRankOpen=!S.rvRankOpen; S.animLevel=true; renderReview(); return; }
+  if(act==="rv-g"){ rvStartG(a.dataset.t); return; }
+  if(act==="rv-gnotes"){ rvOpenGrammar(a.dataset.f,a.dataset.set); return; }
   if(act==="start") startReview();
   else if(act==="scrub") startReview("tricky");
   else if(act==="quiz") startEntryReview(a.dataset.key);
@@ -4591,9 +4720,9 @@ function renderHome(){
   el.querySelectorAll(".pl").forEach(function(c){c.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")hopEl(c);});});
 }
 function goReview(which){
-  if(which==="rank"){S.levelOpen=true;store("kc-levelopen",true);} else {S.startOpen=true;store("kc-startopen",true);}
+  if(which==="rank"){S.rvSide="w";S.rvRankOpen=true;S.animLevel=true;} else {S.startOpen=true;store("kc-startopen",true);}
   setTab("review");
-  requestAnimationFrame(function(){var t=document.querySelector(which==="rank"?"#review .level":"#review .startbox:not(.jbox)"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"});});
+  requestAnimationFrame(function(){var t=document.querySelector(which==="rank"?"#review .rv-rank":"#review .startbox:not(.jbox)"); if(t) t.scrollIntoView({behavior:"smooth",block:"start"});});
 }
 document.addEventListener("pointerdown",function(e){S.lastPtr=e.pointerType;S.lastPtrAt=Date.now();},true);
 $("#home-tiles").addEventListener("click",function(e){
@@ -6034,7 +6163,7 @@ gEl.addEventListener("click",async function(e){
 
 /* ---------- swipe between tabs (follows the finger) ---------- */
 (function(){
-  var TABS=window.KC_LEARNER?["add","words","review"]:["add","words","review","journal","grammar"];
+  var TABS=window.KC_LEARNER?["add","words","review"]:["add","words","review","journal"]; /* Dec 5: Grammar lives under Review */
   if(libOwner()){ TABS.push("library"); TABS=TABS.filter(function(k){ return k!=="journal"; }); } /* Dec 5: the journal lives in the Library */
   var BLOCK="select,.card,.dock,.ladder,.sheet,.theme-pick,.shelf,.mt-row,.gq-track";
   var mainEl=$("main"), nav=$("nav.tabs");
@@ -6046,7 +6175,7 @@ gEl.addEventListener("click",async function(e){
     mainEl.classList.remove("swiping"); g=null;
   }
   function neighbour(dir){ // dir: +1 next, -1 previous
-    var j=TABS.indexOf(S.tab)+dir; return (j>=0&&j<TABS.length)?TABS[j]:null;
+    var i=TABS.indexOf(S.tab); if(i<0) return null; var j=i+dir; return (j>=0&&j<TABS.length)?TABS[j]:null;
   }
   function prepNeighbour(dir){
     if(g.nb){ g.nb.hidden=true; g.nb.style.position=""; g.nb.style.transform=""; }
