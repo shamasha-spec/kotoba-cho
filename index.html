@@ -1665,6 +1665,51 @@ body.kc-locked{overflow:hidden}
 @media (min-width:1100px){body[data-tab="library"] main.wrap{max-width:1240px}}
 .lib-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px}
 .lib-top p{margin:0;color:var(--muted);font-size:.9rem}
+/* Dec 5: journal book view (owner): top bar, contents on the left, the entry as a page on the right */
+.j-bar-mid,.j-bar-write{display:none}
+.jp-book{display:none}.kc-jlib .jp-book{display:inline}.kc-jlib .jp-old{display:none}
+.kc-jlib #v-journal .lede,.kc-jlib #v-journal .demo-ai{display:none}
+.kc-jlib #v-journal .h2row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.kc-jlib .j-bar-mid{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;line-height:1.3}
+.kc-jlib .j-bar-mid b[lang="ja"]{font-family:var(--serif);font-size:1.05rem}
+.kc-jlib .j-bar-mid b:not([lang]){display:none}
+.kc-jlib #j-bar-sub{font-size:.78rem;color:var(--muted)}
+.kc-jlib .j-bar-write{display:inline-flex}
+.kc-jlib [data-jset="focus"],.kc-jlib .focusbtn{display:none!important}
+@media (min-width:1100px){
+  .kc-jlib .j-bar-mid{flex-direction:row;justify-content:center;gap:8px;align-items:baseline}
+  .kc-jlib .j-bar-mid b:not([lang]){display:inline;font-size:1rem}
+  .kc-jlib #j-bar-sub::before{content:"· "}
+  html.kc-jlib .j-cols{grid-template-columns:280px minmax(0,1fr);grid-template-areas:"list comp" "look comp";gap:0 32px}
+  html.kc-jlib .j-cols.reading{grid-template-areas:"list past" "look past"}
+  html.kc-jlib .j-cols>.j-list{position:sticky;top:12px;max-height:calc(100vh - 220px);overflow:auto;margin-bottom:16px}
+  html.kc-jlib .j-cols>.j-look{margin-bottom:24px}
+  html.kc-jlib .jl-h .btn{display:none}
+  html.kc-jlib .jl-row.on{background:color-mix(in srgb,var(--ai) 10%,transparent)}
+  html.kc-jlib body .j-cols.reading .entry[data-open] .entry-row{margin:0 0 6px;border:0;border-radius:0}
+  html.kc-jlib body .j-cols.reading .entry[data-open] .entry-slide{padding:0;background:none}
+  html.kc-jlib .j-cols.reading .j-past{justify-self:center;width:100%;max-width:720px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:40px 56px 48px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 16px 36px -22px rgba(0,0,0,.3)}
+  html.kc-jlib .j-cols.reading .focusbtn{background:none;border-color:transparent;color:var(--muted);padding:6px 9px;opacity:.7}
+  html.kc-jlib .j-cols.reading .focusbtn span{display:none}
+  html.kc-jlib .j-cols.reading .focusbtn:hover{opacity:1;color:var(--ink);border-color:var(--line)}
+  html.kc-jlib .j-cols.reading .entry[data-open]{animation:jfPage .5s cubic-bezier(.22,.9,.24,1)}
+  html.kc-jlib .j-cols.reading .entry-slide{flex-wrap:wrap;justify-content:center;gap:4px 6px;background:none}
+  html.kc-jlib .j-cols.reading .entry-slide .entry-head{flex:1 0 100%}
+  html.kc-jlib .j-cols.reading .entry-head{flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 0 4px}
+  html.kc-jlib .j-cols.reading .entry-head b{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1.6;letter-spacing:.04em}
+  html.kc-jlib .j-cols.reading .entry-head span{font-size:.8rem;letter-spacing:.06em}
+  html.kc-jlib .j-cols.reading .playbtn,html.kc-jlib .j-cols.reading .quizbtn{background:none;border-color:transparent;opacity:.75;transition:opacity .25s,background .25s,border-color .25s}
+  html.kc-jlib .j-cols.reading .playbtn:hover,html.kc-jlib .j-cols.reading .quizbtn:hover{opacity:1;border-color:var(--line)}
+  html.kc-jlib .j-cols.reading .entry-row{margin-bottom:6px}
+  html.kc-jlib .j-cols.reading .entry-row::after{content:"";display:block;width:36px;height:1px;margin:14px auto 0;background:var(--muted);opacity:.45}
+  html.kc-jlib .j-cols.reading .entry-body>.hint{text-align:center;font-size:.8rem;margin:10px 0 18px}
+  html.kc-jlib .j-cols.reading .jline{border-top:0;padding:4px 0}
+  html.kc-jlib .j-cols.reading .jline .jp{font-family:var(--serif);font-size:1.4rem;line-height:2.4;padding-right:44px}
+  html.kc-jlib .j-cols.reading .jsay{opacity:0;transition:opacity .25s}
+  html.kc-jlib .j-cols.reading .jline:hover .jsay,html.kc-jlib .j-cols.reading .jline.playing .jsay,html.kc-jlib .j-cols.reading .jsay:focus-within{opacity:1}
+  html.kc-jlib .j-cols.reading .sheetlink{display:flex;width:max-content;margin:28px auto 0;background:none;border-color:transparent;color:var(--muted);font-size:.8rem}
+  html.kc-jlib .j-cols.reading .sheetlink:hover{color:var(--ai);border-color:var(--line)}
+}
 /* Dec 5: journal on the Library shelf */
 .kc-jlib .tab[data-tab="journal"]{display:none!important}
 .j-lib{display:none;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;margin-right:auto;border:0;border-radius:20px;background:none;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer}
@@ -2517,7 +2562,7 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
   </section>
 
   <section id="v-journal" role="tabpanel" hidden>
-    <div class="h2row"><button type="button" class="j-lib" data-act="j-lib" aria-label="Back to the Library">‹ <span lang="ja">図書館</span></button><h2 class="sr-only">Journal</h2><span id="j-snd"></span></div>
+    <div class="h2row"><button type="button" class="j-lib" data-act="j-lib" aria-label="Back to the Library">‹ <span lang="ja">図書館</span></button><div class="j-bar-mid"><b lang="ja"><ruby>日記<rt>にっき</rt></ruby></b> <b>My journal</b><span id="j-bar-sub"></span></div><button type="button" class="btn small primary j-bar-write" data-act="jb-write">✎ Write</button><h2 class="sr-only">Journal</h2><span id="j-snd"></span></div>
     <p class="lede">Write one sentence at a time, or write freely and split it into sentences. Add furigana and get a check before you save it to your Journal tab.</p>
     <p class="demo-ai"><b>AI</b><span>Add furigana puts hiragana readings after kanji. Check sentence corrects your Japanese and explains the grammar. Chats with アンちゃん can be saved here as entries. All three use AI and are off in this demo.</span></p>
     <div class="j-cols" id="j-cols"><div class="j-comp">
@@ -2527,7 +2572,7 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
     <details class="panel j-look" id="j-look"><summary><span>Look up a word</span><span class="hint">in your Vocab Bank</span></summary>
       <div class="j-look-in"><input type="search" id="j-lq" lang="ja" autocomplete="off" placeholder="Kanji, kana, romaji or English" aria-label="Look up a word"><div id="j-lres"></div></div></details>
     <div class="panel j-list" id="j-list"></div>
-    <div class="j-past"><h2 class="j-past-h">Past entries</h2>
+    <div class="j-past"><h2 class="j-past-h"><span class="jp-old">Past entries</span><span class="jp-book"><span lang="ja">目次</span> Contents</span></h2>
     <div id="entries"></div>
     </div><div class="jf-tabs" id="jf-tabs"><button type="button" class="jf-tab" data-jf="look" aria-label="Look up a word" title="Look up a word"><span lang="ja">辞<br>書</span></button><button type="button" class="jf-tab" data-jf="list" aria-label="Past entries" title="Past entries"><span lang="ja">日<br>記</span></button></div></div>
   </section>
@@ -3061,7 +3106,7 @@ window.addEventListener("resize",function(){ if(SND.el) sndClose(); });
 /* Journal settings (Oct 2026): Focus mode centres the open entry on wide screens and turns lookup and the entries list into
    tabs on the right edge. Hide English removes the English lines and Explanation notes from past entries. Saved on this device. */
 S.js=recall("kc-jset")||{focus:false,noen:false};
-function jsetApply(){ var was=jfOn(), rl=was?null:jfRects(); document.body.classList.toggle("j-focus",!!S.js.focus); document.body.classList.toggle("j-noen",!!S.js.noen); jfSet(null); jfMorph(was,rl); }
+function jsetApply(){ var was=jfOn(), rl=was?null:jfRects(); document.body.classList.toggle("j-focus",!!S.js.focus&&!libOwner()); document.body.classList.toggle("j-noen",!!S.js.noen); jfSet(null); jfMorph(was,rl); }
 /* Entering Focus mode: the side cards fade out from where they were, and only then do the 辞書/日記 tabs slide in. */
 function jfRects(){
   if(!jWide()) return null; var out=[];
@@ -3588,7 +3633,7 @@ function renderComposer(){
     if(S.draft){
       var n=S.draft.lines.filter(function(l){return l.jp.trim();}).length;
       el.innerHTML='<div class="draftbar"><div><b lang="ja">'+(S.draft.title?rubyText(S.draft.title):"Untitled draft")+'</b><div class="hint">Unsaved draft on this device, '+n+(n===1?" sentence":" sentences")+'</div></div><button class="btn primary small" data-act="open">Continue</button></div>';
-    } else el.innerHTML='<button class="btn primary" data-act="new">Write a new entry</button>';
+    } else el.innerHTML=libOwner()?'':'<button class="btn primary" data-act="new">Write a new entry</button>'; /* Dec 5: the book view's ✎ Write does this */
     jNewWords(); return;
   }
   var d=S.draft;
@@ -3614,12 +3659,20 @@ function renderComposer(){
 function jWide(){ return !!(window.matchMedia&&matchMedia("(min-width:1100px)").matches); }
 function jMode(){
   var c=$("#j-cols"); if(!c) return; var reading=anyOpen(), was=jfOn(), rl=was?null:jfRects(); c.classList.toggle("reading",reading); jfMorph(was,rl);
+  /* Dec 5, book view: the journal opens on your newest entry. The composer opens only with ✎ Write. */
+  if(libOwner()&&jWide()&&!reading&&!S.composerOpen&&S.tab==="journal"&&S.entries.length){ S.openEntry={}; S.openEntry[entryKey(S.entries[0])]=true; renderEntries(); return; }
   if(jWide()&&!reading&&!S.composerOpen&&!S.jClosed&&S.tab==="journal"){ if(!S.draft) S.draft=newDraft(); S.composerOpen=true; renderComposer(); }
-  jList();
+  jList(); jBar();
+}
+/* Dec 5: the book view's top bar: 日記 My journal, and which entry is open */
+function jBar(){
+  var el=$("#j-bar-sub"); if(!el) return;
+  var k=Object.keys(S.openEntry)[0], en=k&&entryByKey(k), i=en?S.entries.indexOf(en):-1, n=S.entries.length;
+  el.textContent=i>-1?"Entry "+(n-i)+" of "+n:(S.composerOpen?"New entry":n+(n===1?" entry":" entries"));
 }
 function jList(){
   var el=$("#j-list"); if(!el) return;
-  el.innerHTML='<div class="jl-h"><b>Past entries</b><button class="btn small primary" data-act="jl-write">✎ Write</button></div>'+
+  el.innerHTML='<div class="jl-h">'+(libOwner()?'<b><span lang="ja">目次</span> Contents</b>':'<b>Past entries</b><button class="btn small primary" data-act="jl-write">✎ Write</button>')+'</div>'+
     (S.entries.length?S.entries.map(function(en){ var k=entryKey(en); return '<button class="jl-row'+(S.openEntry[k]?' on':'')+'" data-k="'+k+'"><span class="jl-t" lang="ja">'+rubyText(en.title||"Untitled")+'</span><small>'+esc(en.date)+' · '+en.lines.length+'</small></button>'; }).join(""):'<p class="hint" style="margin:8px 16px 14px">No entries yet.</p>');
 }
 function jNewWords(){
@@ -6312,7 +6365,10 @@ $("#library").addEventListener("click",function(e){
   else if(a.dataset.act==="st-open") stOpen(a.dataset.id);
   else if(a.dataset.act==="lib-journal"){ hopEl(a); setTimeout(function(){ setTab("journal"); window.scrollTo(0,0); },160); }
 });
-$("#v-journal").addEventListener("click",function(e){ if(e.target.closest('[data-act="j-lib"]')){ setTab("library"); window.scrollTo(0,0); } });
+$("#v-journal").addEventListener("click",function(e){
+  if(e.target.closest('[data-act="j-lib"]')){ setTab("library"); window.scrollTo(0,0); return; }
+  if(e.target.closest('[data-act="jb-write"]')){ if(S.play) playStop(); S.openEntry={}; S.jClosed=false; if(!S.draft) S.draft=newDraft(); S.composerOpen=true; renderEntries(); renderComposer(); jBar(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
 /* the chapter list for a series. It stays open under the reader, so closing a chapter brings you back here. */
 function libSeriesHtml(b){
   var pos=libPos();
