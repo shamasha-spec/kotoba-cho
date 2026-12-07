@@ -1721,6 +1721,85 @@ body.kc-locked{overflow:hidden}
 }
 /* Dec 5: journal on the Library shelf */
 .kc-jlib .tab[data-tab="journal"]{display:none!important}
+
+/* Dec 7: grammar side clean-up + 活用表 Verb charts */
+.rv-qt{min-height:64px}
+.rv-foot{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding:12px 0 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:.88rem;text-align:left;cursor:pointer}
+.rv-stub .rv-foot .k{color:var(--matcha);font-size:.95rem}.rv-foot .rv-chev{margin-left:auto}
+.rv-links{display:flex;gap:20px;padding:0 6px}
+.rv-links button{border:0;background:none;padding:6px 0;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer}
+.rv-links button:hover{color:var(--ai)}
+.rc-entry{margin-top:12px}.rc-entry .k{color:var(--ai)}
+.rc-sub{font-size:.8rem;color:var(--muted)}
+.rc-entry-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.rc-entry-row button{min-height:72px;border:1px solid var(--line);border-radius:14px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;color:var(--ink);cursor:pointer}
+.rc-entry-row button:hover{border-color:var(--ai)}
+.rc-entry-row b{font-family:var(--serif);font-size:1.15rem;color:var(--ai)}.rc-entry-row span{font-size:.72rem;color:var(--muted)}
+.rc-top{display:flex;align-items:center;gap:14px;margin:0 0 12px;flex-wrap:wrap}
+.j-lib.rc-back{display:inline-flex;margin-right:0}
+@media (max-width:600px){.rc-ex{display:none}}
+.rc-title{display:flex;align-items:baseline;gap:10px;margin:0;font-size:1rem}
+.rc-title b{font-family:var(--serif);font-size:1.35rem;color:var(--ai)}
+.rc-tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--line) 55%,var(--paper));margin-bottom:14px}
+.rc-tabs button{flex:1;min-height:48px;border:0;border-radius:11px;background:transparent;color:var(--muted);display:flex;align-items:baseline;justify-content:center;gap:6px;font:inherit;cursor:pointer}
+.rc-tabs button b{font-family:var(--serif);font-size:1.05rem}.rc-tabs button span{font-size:.85rem}
+.rc-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rc-tabs button[aria-selected="true"] span{font-weight:700}
+@media (max-width:600px){.rc-tabs button span{display:none}.rc-tabs button b{font-size:1.1rem}}
+@media (min-width:601px){.rc-tabs .rc-kd{display:none}.rc-tabs button span{font-size:.95rem}}
+.rc-grid2{display:grid;gap:14px}
+@media (min-width:900px){.rc-grid2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}.rc-try-col{order:2;position:sticky;top:72px}.rc-chart{order:1}}
+.rc-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rc-grp{font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:14px 4px 6px}
+.rc-chart>.rc-grp:first-child{padding-top:0}
+.rc-row+.rc-row{border-top:1px solid var(--line)}
+.rc-row.on{background:color-mix(in srgb,var(--ai) 5%,var(--surface))}
+.rc-head{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rc-end{font-family:var(--serif);font-size:1.1rem;min-width:7em}
+.rc-arr{color:var(--muted)}
+.rc-to{font-family:var(--serif);font-size:1.1rem;color:var(--hl,#C0562F);min-width:4.5em}
+.rc-ex{font-size:.85rem;color:var(--muted)}
+.rc-warn{font-size:.75rem;font-weight:700;color:var(--warn)}
+.rc-car{margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.rc-row.on .rc-car{transform:rotate(-135deg)}
+.rc-body{padding:4px 16px 14px}
+.rc-lab{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.rc-mine{display:grid;gap:8px}
+@media (min-width:600px){.rc-mine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc-pair{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 6px 0 4px;border-radius:12px;background:var(--paper)}
+.rc-try{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;border-radius:10px}
+.rc-try:hover{background:color-mix(in srgb,var(--ai) 7%,transparent)}
+.rc-none{margin:0;font-size:.85rem;color:var(--muted)}
+.rc-gridcard{padding:12px 14px 4px}
+.rc-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+@media (max-width:600px){.rc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.rc-cell{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:84px;justify-content:center;border:1px solid transparent;border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.rc-cell b{font-family:var(--serif);font-size:1.05rem}.rc-cell span{font-size:.7rem;color:var(--muted)}
+.rc-cell .rc-to{min-width:0;font-size:.95rem}
+.rc-cell.on{border-color:var(--ai);background:color-mix(in srgb,var(--ai) 7%,var(--surface))}
+.rc-note{margin:10px 2px;font-size:.85rem;color:var(--muted)}
+.rc-gridcard .rc-body{padding:0 2px 12px}
+.rc-rem>div{display:flex;gap:12px;flex-wrap:wrap;padding:11px 16px;font-size:.9rem}
+.rc-rem>div+div{border-top:1px solid var(--line)}
+.rc-rem b{min-width:11em}
+.rc-trybox{padding:16px 18px}
+.rc-trybox input{width:100%;box-sizing:border-box;margin:8px 0 6px;min-height:50px;padding:0 14px;border:2px solid var(--ai);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:1.15rem}
+.rc-tag{font-size:.78rem;color:var(--muted);margin:2px 0 4px}
+.rc-steps{list-style:none;margin:4px 0 10px;padding:0}
+.rc-steps li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rc-n{width:24px;height:24px;flex:none;border-radius:12px;background:var(--paper);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rc-res{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,#C0562F 10%,var(--surface))}
+.rc-res b{font-family:var(--serif);font-size:1.9rem}
+.rc-res .say,.rc-sb .say,.rc-pair .say{margin-left:auto}
+.rc-hl{color:#C0562F}
+.rc-side{margin-top:14px}
+.rc-sideh{display:flex;align-items:baseline;gap:8px;font-size:.9rem;padding-bottom:4px}
+.rc-sideh span{font-size:.85rem;color:var(--muted)}
+.rc-sb{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--line)}
+.rc-sbf{width:6.5em;font-size:.8rem;color:var(--muted)}
+.rc-sb.on .rc-sbf{color:var(--ai);font-weight:700}
+.rc-sb b{font-size:1.02rem;font-weight:500}.rc-sb.on b{font-weight:700}
+.rc-muted{color:var(--muted);font-size:.85rem}
 /* Dec 5 (option 7): Grammar lives under Review */
 .tab[data-tab="grammar"]{display:none!important}
 .j-lib.g-back{display:inline-flex}
@@ -3537,20 +3616,140 @@ function rvGrammarHtml(){
   var strong=pts.filter(function(p){return sc[p.id].mastered;}).length, ai=!!sample;
   var main=ai?"tr":"mx", mn=+S.qs.mx.size||10;
   var hero='<button class="qs main" data-act="rv-g" data-t="'+main+'"><span class="qs-jp" lang="ja">今日</span><b>'+(rf||tarn?(rf+tarn)+((rf+tarn)===1?' point':' points')+' to reinforce':'Today’s grammar')+'</b><small>'+(ai?'Transmute: 5 points, '+(tarn?'tarnished first':'reinforce first'):'Mix: forms and particles · '+mn+' questions')+'</small></button>';
-  function tile(t){ var X=t==="tr"?["錬成","れんせい","Transmute"]:QT_NAME[t], ok=t==="tr"?q.tr.ok:t==="mx"?q.fm.ok+q.pt.ok:q[t].ok, M=METALS[qLevel(ok).idx], off=t==="tr"&&!ai;
-    return '<button class="qs" data-act="rv-g" data-t="'+t+'"'+(off?' disabled':'')+'><span class="qs-jp" lang="ja">'+X[0]+'</span><b>'+X[2]+'</b><small>'+(off?'Needs your API key':'<span lang="ja">'+M.k+'</span> '+M.en+' · '+ok+' right')+'</small></button>'; }
-  var left='<div class="qstart">'+hero+'<div class="qs-row q4">'+["fm","pt","tr","mx"].map(tile).join("")+'</div></div>';
+  function tile(t){ var X=t==="tr"?["錬成","れんせい","Transmute"]:QT_NAME[t], off=t==="tr"&&!ai;
+    return '<button class="qs rv-qt" data-act="rv-g" data-t="'+t+'"'+(off?' disabled title="Needs your API key"':'')+'><span class="qs-jp" lang="ja"><ruby>'+X[0]+'<rt>'+X[1]+'</rt></ruby></span><b>'+X[2]+'</b></button>'; }
+  var left='<div class="qstart">'+hero+'<div class="qs-row q4">'+["fm","pt","tr","mx"].map(tile).join("")+'</div></div>'+rvChartsCard();
   var weak=[]; Object.keys(q.fm.weak).forEach(function(k){weak.push([q.fm.weak[k],qKeyLabel(k)]);}); Object.keys(q.pt.weak).forEach(function(k){weak.push([q.pt.weak[k],QPL[k]||k]);});
   weak.sort(function(a,b){return b[0]-a[0];});
   var tn=pts.filter(function(p){return sc[p.id].tarn;}).map(function(p){return [0,stripFuri(p.p),1];});
   var list=tn.concat(weak), n=list.length;
   var rows=n?list.slice(0,3).map(function(x){return '<div class="rv-row"><span lang="ja">'+rubyText(x[1])+'</span><small>'+(x[2]?'tarnished':'keeps slipping')+'</small></div>';}).join("")+(n>3?'<div class="rv-more">and '+(n-3)+' more</div>':''):'<p class="rv-none">Nothing stubborn. Points you miss in quizzes land here.</p>';
-  var right=rvCard("rv-stub","手強(てごわ)い",n+" stubborn",weak.length?'<button type="button" class="rv-act" data-act="rv-g" data-t="mx">Practise ›</button>':(tn.length&&ai?'<button type="button" class="rv-act" data-act="rv-g" data-t="tr">Practise ›</button>':''),rows)+
-    rvLine("強(つよ)い",strong+' of '+pts.length+' points strong',"rv-gnotes",' data-f="got"')+
-    rvLine("文法(ぶんぽう)ノート","Grammar notes by lesson","rv-gnotes")+
-    rvLine("設定(せってい)","Quiz settings","rv-gnotes",' data-set="1"');
+  var right=rvCard("rv-stub","手強(てごわ)い",n+" stubborn",weak.length?'<button type="button" class="rv-act" data-act="rv-g" data-t="mx">Practise ›</button>':(tn.length&&ai?'<button type="button" class="rv-act" data-act="rv-g" data-t="tr">Practise ›</button>':''),rows,
+      '<button type="button" class="rv-foot" data-act="rv-gnotes" data-f="got"><b class="k" lang="ja">'+rubyText("強(つよ)い")+'</b><span>'+strong+' of '+pts.length+' points strong</span><span class="rv-chev" aria-hidden="true">›</span></button>')+
+    '<div class="rv-links"><button type="button" data-act="rv-gnotes" lang="ja">'+rubyText("文法(ぶんぽう)ノート")+' ›</button><button type="button" data-act="rv-gnotes" data-set="1">Quiz settings ›</button></div>';
   return rvGRankHtml()+'<div class="rv-grid"><div class="rv7-l">'+left+'</div><div class="rv7-r">'+right+'</div></div>';
 }
+/* Dec 7: 活用表 Verb charts (て, ない, た, potential). Rules by ending, your own verbs under each, Try a verb, Side by side.
+   Built on vForm() from the Forms quiz. Nothing is saved to the sheet. */
+S.rvChart=null; S.rvRow=null; S.rvTry="";
+var QE={"う":"え","く":"け","ぐ":"げ","す":"せ","つ":"て","ぬ":"ね","ぶ":"べ","む":"め","る":"れ"};
+var RC_FORMS=[["te","て","て-form"],["nai","ない","ない-form"],["ta","た","た-form"],["pot","可能(かのう)","Potential"]];
+function rcForm(b,W,f){
+  if(f!=="pot") return vForm(b,W,f);
+  if(W.cls==="irr"){ if(/する$/.test(b)) return b.slice(0,-2)+"できる"; if(/くる$/.test(b)) return b.slice(0,-2)+"こられる"; return b.slice(0,-1)+"られる"; }
+  if(W.aru) return "";
+  if(W.cls==="ru") return b.slice(0,-1)+"られる";
+  return b.slice(0,-1)+QE[b.slice(-1)]+"る";
+}
+/* ruby on the kanji part only: 飲(の)んで, not the whole word */
+function rcRuby(jp,kana){
+  if(!kana||jp===kana||!KANJI_RE.test(jp)) return esc(jp);
+  var i=0; while(i<jp.length&&i<kana.length&&jp[jp.length-1-i]===kana[kana.length-1-i]&&!KANJI_RE.test(jp[jp.length-1-i])) i++;
+  var j=0; while(j<jp.length-i&&j<kana.length-i&&jp[j]===kana[j]&&!KANJI_RE.test(jp[j])) j++;
+  return esc(jp.slice(0,j))+'<ruby>'+esc(jp.slice(j,jp.length-i))+'<rt>'+esc(kana.slice(j,kana.length-i))+'</rt></ruby>'+esc(jp.slice(jp.length-i));
+}
+function rcShow(W,f,hl){
+  var jp=rcForm(W.jp,W,f), kn=rcForm(W.kana,W,f); if(!jp) return '';
+  var cut=W.cls==="irr"?(/(する|くる)$/.test(W.kana)?2:1):1;
+  if(!hl||(W.aru&&f==="nai")||(W.cls==="irr"&&/くる$/.test(W.kana)&&W.jp!==W.kana)) return rcRuby(jp,kn);
+  var keep=W.jp.length-cut, keepK=W.kana.length-cut;
+  return rcRuby(W.jp.slice(0,keep),W.kana.slice(0,keepK))+'<span class="rc-hl">'+esc(jp.slice(keep))+'</span>';
+}
+function rcSay(W,f){ var k=rcForm(W.kana,W,f); return k?sayBtn(k,"Play "+k):''; }
+var rcVerbCache=null, rcVerbN=-1;
+function rcVerbs(){
+  if(rcVerbCache&&rcVerbN===S.words.length) return rcVerbCache;
+  var seen={}, out=[];
+  S.words.forEach(function(w){ var c=qClass(w); if(c!=="u"&&c!=="ru"&&c!=="irr") return; var W=qWord(w.jp,w.kana,c,w.en); if(W&&!seen[W.jp]){ seen[W.jp]=1; W.mine=true; out.push(W); } });
+  QBUILT.forEach(function(x){ if(x[2]!=="u"&&x[2]!=="ru"&&x[2]!=="irr") return; var W=qWord(x[0],x[1],x[2],x[3]); if(W&&!seen[W.jp]){ seen[W.jp]=1; out.push(W); } });
+  rcVerbCache=out; rcVerbN=S.words.length; return out;
+}
+/* which row a verb belongs to, per form */
+function rcRowOf(W,f){
+  if(W.cls==="ru") return "ru";
+  if(W.cls==="irr") return /くる$/.test(W.kana)?"kuru":"suru";
+  if(W.iku&&(f==="te"||f==="ta")) return "iku";
+  if(W.aru&&(f==="nai"||f==="pot")) return "aru";
+  var l=W.kana.slice(-1);
+  if(f==="te"||f==="ta") return /[うつる]/.test(l)?"utsuru":/[むぶぬ]/.test(l)?"mubunu":l;
+  return l;
+}
+function rcRows(f){
+  var tt=f==="ta"?"た":"て", dd=f==="ta"?"だ":"で";
+  if(f==="te"||f==="ta") return {grid:false,u:[["utsuru","う・つ・る","っ"+tt,"会(あ)う"],["mubunu","む・ぶ・ぬ","ん"+dd,"飲(の)む"],["く","く","い"+tt,"書(か)く"],["ぐ","ぐ","い"+dd,"泳(およ)ぐ"],["す","す","し"+tt,"話(はな)す"]],
+    ru:["〜る","〜"+tt,"食(た)べる"],irr:[["suru","する","し"+tt],["kuru","くる","き"+tt],["iku","行(い)く","行(い)っ"+tt,"Exception"]]};
+  var M=f==="nai"?QA:QE, suf=f==="nai"?"ない":"る";
+  return {grid:true,u:"うつるむぶぬくぐす".split("").map(function(l){return [l,l,M[l]+suf];}),
+    ru:["〜る",f==="nai"?"〜ない":"〜られる","食(た)べる"],
+    irr:f==="nai"?[["suru","する","しない"],["kuru","くる","こない"],["aru","ある","ない","Exception"]]:[["suru","する","できる"],["kuru","くる","こられる"]],
+    note:f==="nai"?"Change the last sound to the あ row, then add ない. う becomes わ: 会(あ)う → 会(あ)わない.":"Change the last sound to the え row, then add る. 書(か)く → 書(か)ける."};
+}
+function rcMine(f,key){
+  var vs=rcVerbs().filter(function(W){ return rcRowOf(W,f)===key&&rcForm(W.jp,W,f); });
+  var mine=vs.filter(function(W){return W.mine;}), list=(mine.length?mine:vs).slice(0,8);
+  if(!list.length) return '<p class="rc-none">No verbs here yet.</p>';
+  return '<span class="rc-lab">'+(mine.length?'From your Words':'Genki examples')+'</span><div class="rc-mine">'+list.map(function(W){
+    return '<div class="rc-pair"><button type="button" class="rc-try" data-act="rc-try" data-v="'+esc(W.jp)+'" title="Try this verb"><span lang="ja">'+rcRuby(W.jp,W.kana)+'</span><span class="rc-arr" aria-hidden="true">→</span><b lang="ja">'+rcShow(W,f)+'</b></button>'+rcSay(W,f)+'</div>'; }).join("")+'</div>';
+}
+function rcRow(f,key,end,to,ex,warn){
+  var open=S.rvRow===key;
+  return '<div class="rc-row'+(open?' on':'')+'"><button type="button" class="rc-head" data-act="rc-row" data-k="'+esc(key)+'" aria-expanded="'+open+'"><b class="rc-end" lang="ja">'+rubyText(end)+'</b><span class="rc-arr" aria-hidden="true">→</span><b class="rc-to" lang="ja">'+rubyText(to)+'</b>'+(ex?'<span class="rc-ex" lang="ja">'+ex+'</span>':'')+(warn?'<span class="rc-warn">'+warn+'</span>':'')+'<span class="rc-car" aria-hidden="true"></span></button>'+(open?'<div class="rc-body">'+rcMine(f,key)+'</div>':'')+'</div>';
+}
+function rcExample(f,ex){ if(!ex) return ""; var m=ex.match(/^(.+)\((.+)\)(.*)$/), jp=m?m[1]+m[3]:ex; var W=rcVerbs().filter(function(x){return x.jp===jp;})[0]; if(!W) return rubyText(ex); return rcRuby(W.jp,W.kana)+' → '+rcShow(W,f); }
+function rcChartHtml(f){
+  var R=rcRows(f), h='<div class="rc-grp">る-verbs</div><div class="rc-card">'+rcRow(f,"ru",R.ru[0],R.ru[1],rcExample(f,R.ru[2]))+'</div><div class="rc-grp">う-verbs</div>';
+  if(!R.grid) h+='<div class="rc-card">'+R.u.map(function(r){return rcRow(f,r[0],r[1],r[2],rcExample(f,r[3]));}).join("")+'</div>';
+  else {
+    h+='<div class="rc-card rc-gridcard"><div class="rc-grid">'+R.u.map(function(r){ var on=S.rvRow===r[0]; return '<button type="button" class="rc-cell'+(on?' on':'')+'" data-act="rc-row" data-k="'+r[0]+'" aria-expanded="'+on+'"><b lang="ja">'+r[1]+'</b><span aria-hidden="true">↓</span><b class="rc-to" lang="ja">'+r[2]+'</b></button>'; }).join("")+'</div><p class="rc-note" lang="ja">'+rubyText(R.note)+'</p>'+(R.u.some(function(r){return r[0]===S.rvRow;})?'<div class="rc-body">'+rcMine(f,S.rvRow)+'</div>':'')+'</div>';
+  }
+  h+='<div class="rc-grp">Irregular</div><div class="rc-card">'+R.irr.map(function(r){return rcRow(f,r[0],r[1],r[2],"",r[3]);}).join("")+'</div>';
+  if(f==="pot") h+='<div class="rc-grp">Remember</div><div class="rc-card rc-rem"><div><b>を often becomes が</b><span lang="ja">'+rubyText("日本語(にほんご)が話(はな)せます。")+'</span></div><div><b>They act like る-verbs</b><span lang="ja">'+rubyText("話(はな)せる → 話(はな)せない・話(はな)せて")+'</span></div><div><b>ある has no potential</b><span>Use another verb.</span></div></div>';
+  return h;
+}
+/* Try a verb: find it in your words or the Genki list, or guess from the ending */
+function rcFind(t){
+  t=String(t||"").trim(); if(!t) return null;
+  var V=rcVerbs(), hit=V.filter(function(W){return W.jp===t||W.kana===t;})[0]; if(hit) return {W:hit};
+  if(!/^[぀-ゟ㐀-鿿々]+$/.test(t)) return {err:"Type a verb in Japanese, like 飲(の)む or のむ."};
+  var kana=KANJI_RE.test(t)?null:t, last=t.slice(-1);
+  if(/(する|来る|くる)$/.test(t)){ var W=qWord(t,kana||t,"irr",""); if(W) return {W:W,guess:true}; }
+  if(!QA[last]) return {err:"That doesn’t end like a verb. Verbs end in an う sound, like む, く or る."};
+  if(last==="る"&&!kana) return {err:"Add it to your Words first so I know the reading. With る, I can’t tell a る-verb from an う-verb by spelling alone."};
+  var ruLike=last==="る"&&/[いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ]$/.test(t.slice(0,-1));
+  var W2=qWord(t,t,ruLike?"ru":"u",""); return W2?{W:W2,guess:true,ruGuess:ruLike}:{err:"I couldn’t read that verb."};
+}
+function rcSteps(W,f){
+  var l=W.kana.slice(-1), tt=f==="ta"?"た":"て";
+  if(W.cls==="irr"){ var k=/くる$/.test(W.kana); return [k?"くる is irregular":"する is irregular",(k?"くる":"する")+" → "+rcForm(k?"くる":"する",{cls:"irr"},f)]; }
+  if(W.cls==="ru") return ["る-verb","Drop る, add "+{te:"て",ta:"た",nai:"ない",pot:"られる"}[f]];
+  if(f==="te"||f==="ta"){ if(W.iku) return ["行(い)く is the exception","行(い)く → 行(い)っ"+tt]; var e=QT[l]; if(f==="ta") e=e.replace(/て$/,"た").replace(/で$/,"だ"); return ["Ends in "+l,l+" → drop it, add "+e]; }
+  if(W.aru) return f==="nai"?["ある is the exception","ある → ない"]:["ある has no potential form"];
+  return ["Ends in "+l,f==="nai"?"Change "+l+" to "+QA[l]+", add ない":"Change "+l+" to "+QE[l]+", add る"];
+}
+function rcTryOut(f){
+  var r=rcFind(S.rvTry);
+  if(!r) return '<p class="rc-none">Type a verb, or tap one in the chart.</p>';
+  if(r.err) return '<p class="rc-none" lang="ja">'+rubyText(r.err)+'</p>';
+  var W=r.W, res=rcForm(W.jp,W,f);
+  var tag=(W.cls==="ru"?"る-verb":W.cls==="u"?"う-verb":"irregular")+(W.mine?" · from your Words":r.guess?" · my guess":" · Genki example");
+  var steps=rcSteps(W,f).map(function(t,i){return '<li><span class="rc-n">'+(i+1)+'</span><span lang="ja">'+rubyText(t)+'</span></li>';}).join("");
+  var side=RC_FORMS.map(function(F){ var on=F[0]===f, show=rcShow(W,F[0],true); return '<div class="rc-sb'+(on?' on':'')+'"><span class="rc-sbf" lang="ja">'+rubyText(F[2])+'</span><b lang="ja">'+(show||'<span class="rc-muted">none</span>')+'</b>'+rcSay(W,F[0])+'</div>'; }).join("");
+  return '<div class="rc-tag">'+tag+(r.ruGuess?'. Some verbs ending in える or いる are う-verbs, like 帰(かえ)る.':'')+'</div><ol class="rc-steps">'+steps+'</ol>'+
+    (res?'<div class="rc-res"><b lang="ja">'+rcShow(W,f,true)+'</b>'+rcSay(W,f)+'</div>':'')+
+    '<div class="rc-side"><div class="rc-sideh"><b>Side by side</b><span lang="ja">'+rcRuby(W.jp,W.kana)+'</span></div>'+side+'</div>';
+}
+function rcHtml(){
+  var f=S.rvChart;
+  if(!S.rvTry){ var mine=rcVerbs().filter(function(W){return W.mine;})[0]; S.rvTry=mine?mine.jp:"飲む"; }
+  var tabs='<div class="rc-tabs" role="tablist">'+RC_FORMS.map(function(F){ var on=F[0]===f; return '<button type="button" role="tab" aria-selected="'+on+'" data-act="rc-form" data-f="'+F[0]+'"><b lang="ja"'+(F[0]!=="pot"?' class="rc-kd"':'')+'>'+rubyText(F[1])+'</b><span lang="ja">'+F[2]+'</span></button>'; }).join("")+'</div>';
+  return '<div class="rc-top"><button type="button" class="j-lib rc-back" data-act="rc-close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Review</span></button><h2 class="rc-title"><b lang="ja">'+rubyText("活用表(かつようひょう)")+'</b><span>Verb charts</span></h2></div>'+tabs+
+    '<div class="rc-grid2"><div class="rc-try-col"><div class="rc-card rc-trybox"><label for="rc-in"><b>Try a verb</b></label><input id="rc-in" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="飲む or のむ" value="'+esc(S.rvTry)+'"><div id="rc-out">'+rcTryOut(f)+'</div></div></div><div class="rc-chart">'+rcChartHtml(f)+'</div></div>';
+}
+function rvChartsCard(){
+  return '<div class="rv-card rc-entry"><div class="rv-card-h"><b class="k" lang="ja">'+rubyText("活用表(かつようひょう)")+'</b><b>Verb charts</b><span class="rc-sub">Rules, your verbs, try any verb</span></div><div class="rc-entry-row">'+
+    RC_FORMS.map(function(F){ return '<button type="button" data-act="rc-open" data-f="'+F[0]+'"><b lang="ja">'+rubyText(F[1])+'</b><span lang="ja">'+F[2]+'</span></button>'; }).join("")+'</div></div>';
+}
+function rcOpen(f){ S.rvChart=f; S.rvRow=null; renderReview(); window.scrollTo({top:0,behavior:"smooth"}); }
 function rvOpenGrammar(f,set){
   if(f){S.gfilter=f;} else S.gfilter="all";
   if(set){ var t=["tr","fm","pt","mx"].indexOf(S.qsel)>-1?S.qsel:"fm"; S.qopen=t; }
@@ -3570,6 +3769,7 @@ function renderReview(){
     S.animLevel=S.animLevel!==false;
     el.classList.remove("rv-wide");
     var side=rvSide();
+    if(side==="g"&&S.rvChart){ el.innerHTML=rcHtml(); return; }
     if(side==="g"){ el.innerHTML=rvSwitchHtml(d)+rvGrammarHtml(); rvRankAnim(); return; }
     var setBox='<details class="panel startbox"'+(S.startOpen?' open':'')+'><summary><span class="sb-jp" lang="ja"><ruby>復習<rt>ふくしゅう</rt></ruby>しよう！</span><span class="sb-en">More decks and settings</span></summary><div class="deckopts" role="radiogroup" aria-label="Deck">'+
       Object.keys(DECK_LABEL).map(function(k){return '<label class="opt"><input type="radio" name="deck" value="'+k+'"'+(S.deckChoice===k?" checked":"")+'><span>'+DECK_LABEL[k]+'</span><span>'+d[k].length+'</span></label>';}).join("")+
@@ -3735,13 +3935,19 @@ function grade(ok){
 }
 $("#review").addEventListener("toggle",function(e){ if(e.target.classList&&e.target.classList.contains("level")){S.levelOpen=e.target.open;store("kc-levelopen",S.levelOpen); if(S.levelOpen) animateLevel(true);} if(e.target.classList&&e.target.classList.contains("jbox")){S.jboxOpen=e.target.open;store("kc-jboxopen",S.jboxOpen);} else if(e.target.classList&&e.target.classList.contains("startbox")){S.startOpen=e.target.open;store("kc-startopen",S.startOpen);} },true);
 $("#g-back").addEventListener("click",function(){ setTab("review"); });
+$("#review").addEventListener("input",function(e){ if(e.target.id!=="rc-in") return; S.rvTry=e.target.value; var o=$("#rc-out"); if(o) o.innerHTML=rcTryOut(S.rvChart); });
 $("#review").addEventListener("click",function(e){
   var a=e.target.closest("[data-act]"); if(!a) return;
   var act=a.dataset.act;
   if(act==="tea-medal"){ e.preventDefault(); teaMedalPop(); return; }
-  if(act==="rv-side"){ S.rvSide=a.dataset.s==="g"?"g":"w"; store("kc-rvside",S.rvSide); S.rvRankOpen=false; S.animLevel=true; renderReview(); return; }
+  if(act==="rv-side"){ S.rvChart=null; S.rvSide=a.dataset.s==="g"?"g":"w"; store("kc-rvside",S.rvSide); S.rvRankOpen=false; S.animLevel=true; renderReview(); return; }
   if(act==="rv-rank"){ S.rvRankOpen=!S.rvRankOpen; S.animLevel=true; renderReview(); return; }
   if(act==="rv-g"){ rvStartG(a.dataset.t); return; }
+  if(act==="rc-open"){ rcOpen(a.dataset.f); return; }
+  if(act==="rc-close"){ S.rvChart=null; S.rvRow=null; renderReview(); window.scrollTo({top:0}); return; }
+  if(act==="rc-form"){ S.rvChart=a.dataset.f; S.rvRow=null; renderReview(); return; }
+  if(act==="rc-row"){ S.rvRow=S.rvRow===a.dataset.k?null:a.dataset.k; renderReview(); return; }
+  if(act==="rc-try"){ S.rvTry=a.dataset.v; var inp=$("#rc-in"); if(inp) inp.value=S.rvTry; var o=$("#rc-out"); if(o) o.innerHTML=rcTryOut(S.rvChart); var tb=document.querySelector(".rc-trybox"); if(tb&&tb.getBoundingClientRect().top<70) tb.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   if(act==="rv-gnotes"){ rvOpenGrammar(a.dataset.f,a.dataset.set); return; }
   if(act==="start") startReview();
   else if(act==="scrub") startReview("tricky");
