@@ -66,7 +66,7 @@ a{color:var(--ai)}
 
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
 header.top{padding-top:22px;padding-bottom:12px;background:var(--surface);position:relative;overflow:hidden}
-header.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--wave-o,.55);
+header.top::before,html.kc-nav-top nav.tabs::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--wave-o,.55);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%232C4870' stroke-opacity='.10' stroke-width='1'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0'/%3E%3Cpath d='M-24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M-8 12a8 8 0 0 1 16 0M24 12a24 24 0 0 1 48 0M32 12a16 16 0 0 1 32 0M40 12a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
   -webkit-mask-image:linear-gradient(100deg,transparent 0%,#000 55%);mask-image:linear-gradient(100deg,transparent 0%,#000 55%)}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--ai) 0 28%,var(--rk-5) 28% 31%,transparent 31%);opacity:.9}
@@ -1755,7 +1755,17 @@ html.kc-nav-top .tabs-brand,html.kc-nav-top .tabs-dot{display:flex;position:abso
 html.kc-nav-top .tabs-brand{left:20px;transform:translate(-10px,-50%)}
 html.kc-nav-top .tabs-dot{display:grid;right:20px;width:38px;height:38px;place-items:center;transform:translate(10px,-50%)}
 html.kc-nav-top.kc-slim .tabs-brand,html.kc-nav-top.kc-slim .tabs-dot{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
-@media (max-width:1180px){html.kc-nav-top .tabs-brand b{display:none}}
+/* Dec 8 (later): laptop and tablet landscape have ONE bar. The big header is hidden, the logo and 言葉帳 sit on the left,
+   the sync pill (moved here by JS) on the right. Nothing scrolls behind the bar, so nothing can be cut off. */
+html.kc-nav-top header.top{display:none}
+html.kc-nav-top .tabs-brand{opacity:1;pointer-events:auto;transform:translate(0,calc(-50% + 2px));z-index:2}
+html.kc-nav-top .tabs-brand .logo{width:21px;height:27px}
+html.kc-nav-top .tabs-dot{display:none}
+html.kc-nav-top nav.tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--ai) 0 28%,var(--rk-5) 28% 31%,transparent 31%);opacity:.9;z-index:2}
+html.kc-nav-top nav.tabs .pills{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:38px;height:38px;z-index:20}
+html.kc-nav-top nav.tabs .pills>.pill{--face:38px}
+html.kc-nav-top nav.tabs .pills.both-open{top:50%}
+@media (max-width:1000px){html.kc-nav-top .tabs-brand b{display:none}}
 /* tablet landscape: rail on the left */
 html.kc-nav-rail body{padding-left:96px}
 html.kc-nav-rail nav.tabs{position:fixed;left:0;top:0;bottom:0;width:96px;z-index:30;border-bottom:0;border-right:1px solid var(--line);box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
@@ -3157,6 +3167,8 @@ function navSession(){ document.documentElement.classList.toggle("kc-insession",
     var m=(w<900||(coarse&&w<h))?"bottom":"top"; /* Dec 8: tablet landscape uses the top bar too (rail retired) */
     if(m===mode) return; mode=m;
     root.classList.remove("kc-nav-top","kc-nav-rail","kc-nav-bottom"); root.classList.add("kc-nav-"+m);
+    var pls=document.querySelector(".pills"), nv=document.querySelector("nav.tabs");
+    if(pls&&nv){ if(!pls._home) pls._home={p:pls.parentNode,n:pls.nextSibling}; if(m==="top") nv.appendChild(pls); else if(pls.parentNode!==pls._home.p) pls._home.p.insertBefore(pls,pls._home.n); }
     requestAnimationFrame(function(){ if(typeof S!=="undefined"&&S.tab) placeInd(indRect(S.tab)); if(window.kcNavRemeasure) window.kcNavRemeasure(); });
   }
   pick(); window.addEventListener("resize",pick); window.addEventListener("orientationchange",function(){ setTimeout(pick,200); });
