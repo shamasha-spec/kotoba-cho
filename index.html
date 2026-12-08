@@ -1725,15 +1725,22 @@ body.kc-locked{overflow:hidden}
 
 
 
-/* Dec 8: phone and tablet portrait. Logo and title shrink into a thin bar on the left, sync dot to the right. */
-.kc-mini{display:none}
-html.kc-nav-bottom .kc-mini{display:block;position:fixed;left:0;right:0;top:0;z-index:5;box-sizing:border-box;height:calc(52px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);opacity:var(--mf,0);pointer-events:none}
+/* Dec 8: phone and tablet portrait. Logo and title shrink into a thin glass bar on the left, sync dot to the right,
+   and the blue and red line rides up under the bar. */
+.kc-mini,.kc-hline,.kc-bclone{display:none}
+html.kc-nav-bottom .kc-mini{display:block;position:fixed;left:0;right:0;top:0;z-index:5;box-sizing:border-box;height:calc(52px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--surface) 62%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 -1px 0 rgba(255,255,255,.08),0 8px 24px -18px rgba(0,0,0,.5);opacity:var(--mf,0);pointer-events:none}
+html.kc-nav-bottom.kc-morphing header.top .brand-mark{visibility:hidden}
+html.kc-nav-bottom.kc-morphing .kc-bclone{display:flex;position:fixed;z-index:8;margin:0;transform-origin:0 0;will-change:transform;cursor:pointer;pointer-events:none}
+html.kc-nav-bottom.kc-morphing.kc-morph .kc-bclone{pointer-events:auto}
+html.kc-nav-bottom.kc-morphing header.top .pills{transform-origin:100% 0;will-change:transform;z-index:9}
+html.kc-nav-bottom.kc-morphing .kc-hline{display:block;position:fixed;left:0;right:0;height:3px;z-index:7;background:linear-gradient(90deg,var(--ai) 0 28%,var(--rk-5) 28% 31%,transparent 31%);opacity:.9;will-change:transform;pointer-events:none}
+html.kc-nav-bottom.kc-morphing header.top::after{display:none}
 html.kc-nav-bottom header.top{overflow:visible;z-index:6}
-html.kc-nav-bottom header.top .brand-mark{transform-origin:0 0;will-change:transform;position:relative;z-index:7}
-html.kc-nav-bottom header.top .pills{transform-origin:100% 0;will-change:transform}
-html.kc-nav-bottom.kc-morph header.top .brand-mark{cursor:pointer}
-html.kc-nav-bottom header.top::before{opacity:calc(var(--wave-o,.55) * (1 - var(--hf,0)))}html.kc-nav-bottom header.top::after{opacity:calc(.9 * (1 - var(--hf,0)))}
-html.kc-nav-bottom body.lib-open .kc-mini{display:none}
+html.kc-nav-bottom header.top::before{opacity:calc(var(--wave-o,.55) * (1 - var(--hf,0)))}
+html.kc-nav-bottom body.lib-open .kc-mini,html.kc-nav-bottom body.lib-open .kc-hline,html.kc-nav-bottom body.lib-open .kc-bclone{display:none}
+/* the section bar as glass too */
+html.kc-nav-bottom nav.tabs{background:color-mix(in srgb,var(--surface) 58%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 34px -14px rgba(0,0,0,.45)}
+html.kc-nav-bottom nav.tabs .tab[aria-selected="true"]{background:color-mix(in srgb,var(--ai) 82%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 /* Dec 8: section bar by screen (kc-nav-top / kc-nav-rail / kc-nav-bottom, set in JS) */
 .tab-ic{display:none}
 .tabs-brand,.tabs-dot{display:none}
@@ -3036,41 +3043,49 @@ function navSession(){ document.documentElement.classList.toggle("kc-insession",
   pick(); window.addEventListener("resize",pick); window.addEventListener("orientationchange",function(){ setTimeout(pick,200); });
   var hd=document.querySelector("header.top");
   /* Dec 8: phone and tablet portrait. As you scroll, the logo and title shrink and slide into a thin bar at the top left,
-     and the sync dot slides to the top right. One element moves, nothing is duplicated, so nothing overlaps.
-     Tied to the scroll position. */
+     the sync dot slides to the top right, and the blue and red line rides up to sit under the bar.
+     The moving pieces are position:fixed and placed only by this code, so the browser's own scrolling never fights it
+     (that fight is what made the logo jump). */
   var mini=document.createElement("div"); mini.className="kc-mini"; mini.setAttribute("aria-hidden","true"); document.body.appendChild(mini);
-  var bm=hd&&hd.querySelector(".brand-mark"), pl=hd&&hd.querySelector(".pills"), sp=document.getElementById("sync-pill"), sub=hd&&hd.querySelector(".subtitle");
-  var G=null, tick=false;
+  var line=document.createElement("div"); line.className="kc-hline"; line.setAttribute("aria-hidden","true"); document.body.appendChild(line);
+  var bm=hd&&hd.querySelector(".brand-mark"), pl=hd&&hd.querySelector(".pills"), sub=hd&&hd.querySelector(".subtitle");
+  var clone=null;
+  if(bm){ clone=bm.cloneNode(true); clone.className="brand brand-mark kc-bclone"; clone.removeAttribute("id"); clone.setAttribute("role","button"); clone.setAttribute("aria-label","言葉帳, back to top"); clone.tabIndex=-1; document.body.appendChild(clone);
+    clone.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); }); }
+  var G=null, on=false;
+  function unfix(){ if(pl){ pl.style.position=""; pl.style.top=""; pl.style.right=""; pl.style.left=""; pl.style.transform=""; } }
   function measure(){
-    if(!bm||!pl) return;
-    bm.style.transform=""; pl.style.transform="";
-    var y=window.scrollY, a=bm.getBoundingClientRect(), b=(sp||pl).getBoundingClientRect(), c=pl.getBoundingClientRect();
-    G={aT:a.top+y,aL:a.left,aH:a.height||1,bT:b.top+y,bR:window.innerWidth-b.right,bH:b.height||1,cR:window.innerWidth-c.right,hh:hd.offsetHeight||1,safe:parseFloat(getComputedStyle(mini).paddingTop)||0};
+    if(!bm||!pl||mode!=="bottom") return;
+    unfix(); var y=window.scrollY, a=bm.getBoundingClientRect(), c=pl.getBoundingClientRect();
+    G={aT:a.top+y,aL:a.left,aW:a.width,aH:a.height||1,cT:c.top+y,cR:window.innerWidth-c.right,cH:c.height||44,lT:hd.getBoundingClientRect().bottom+y-3,safe:parseFloat(getComputedStyle(mini).paddingTop)||0};
+    clone.style.top=G.aT+"px"; clone.style.left=G.aL+"px"; clone.style.width=G.aW+"px";
+    pl.style.position="fixed"; pl.style.top=G.cT+"px"; pl.style.right=G.cR+"px"; pl.style.left="auto";
+    line.style.top=G.lT+"px";
   }
-  function clearMorph(){ if(bm) bm.style.transform=""; if(pl) pl.style.transform=""; if(sub) sub.style.opacity=""; hd&&hd.style.removeProperty("--hf"); root.classList.remove("kc-morph"); }
+  function setOn(v){ if(v===on) return; on=v; root.classList.toggle("kc-morphing",v); if(!v){ unfix(); if(sub) sub.style.opacity=""; } }
   function slim(){
-    tick=false; if(!hd) return;
+    if(!hd) return;
     var y=window.scrollY;
     root.classList.toggle("kc-slim",y>(hd.offsetHeight||1)*0.6);
-    if(mode!=="bottom"||!bm){ clearMorph(); return; }
-    if(!G) measure(); if(!G) return;
-    var f=Math.max(0,Math.min(1,y/(G.hh*0.9))), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2, bar=52;
-    root.classList.toggle("kc-morph",y>0);
-    /* logo and title: from where they sit to the bar's left, 30px tall */
-    var s1=1+(30/G.aH-1)*e, tTop=G.safe+(bar-30)/2, top=G.aT+(tTop-G.aT)*e, left=G.aL+(14-G.aL)*e;
-    bm.style.transform="translate("+(left-G.aL).toFixed(1)+"px,"+(top-(G.aT-y)).toFixed(1)+"px) scale("+s1.toFixed(3)+")";
-    /* sync dot: to the bar's right, 36px */
-    var s2=1+(36/G.bH-1)*e, dTop=G.safe+(bar-36)/2, dt=G.bT+(dTop-G.bT)*e, dr=G.bR+(14-G.bR)*e;
-    pl.style.transform="translate("+(-(dr-G.bR)).toFixed(1)+"px,"+(dt-(G.bT-y)).toFixed(1)+"px) scale("+s2.toFixed(3)+")";
+    if(mode!=="bottom"||!bm){ setOn(false); G=null; return; }
+    if(!G){ setOn(true); measure(); } if(!G) return;
+    var f=Math.max(0,Math.min(1,y/(G.lT*0.8))), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2, bar=52, k=1-e;
+    root.classList.toggle("kc-morph",y>2);
+    var s1=1+(30/G.aH-1)*e, top=G.aT*k+(G.safe+(bar-30)/2)*e, left=G.aL*k+14*e;
+    clone.style.transform="translate3d("+(left-G.aL).toFixed(2)+"px,"+(top-G.aT).toFixed(2)+"px,0) scale("+s1.toFixed(4)+")";
+    var s2=1+(36/G.cH-1)*e, dt=G.cT*k+(G.safe+(bar-36)/2)*e, dr=G.cR*k+14*e;
+    pl.style.transform="translate3d("+(G.cR-dr).toFixed(2)+"px,"+(dt-G.cT).toFixed(2)+"px,0) scale("+s2.toFixed(4)+")";
+    var lt=Math.max(G.lT-y,G.safe+bar-3);
+    line.style.transform="translate3d(0,"+(lt-G.lT).toFixed(2)+"px,0)";
     if(sub) sub.style.opacity=Math.max(0,1-f*3.5).toFixed(3);
     hd.style.setProperty("--hf",f.toFixed(3));
-    mini.style.setProperty("--mf",Math.max(0,Math.min(1,(f-0.45)/0.55)).toFixed(3));
+    mini.style.setProperty("--mf",Math.max(0,Math.min(1,(y-(G.lT-G.safe-bar-30))/30)).toFixed(3));
   }
-  function remeasure(){ G=null; requestAnimationFrame(slim); }
-  window.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(slim); } },{passive:true});
-  window.addEventListener("resize",remeasure); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(remeasure);
+  function remeasure(){ G=null; slim(); }
+  window.addEventListener("scroll",slim,{passive:true});
+  window.addEventListener("resize",function(){ requestAnimationFrame(remeasure); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(remeasure);
   window.kcNavRemeasure=remeasure; setTimeout(remeasure,600); slim();
-  if(bm) bm.addEventListener("click",function(){ if(root.classList.contains("kc-morph")) window.scrollTo({top:0,behavior:"smooth"}); });
   document.addEventListener("focusin",function(e){ var t=e.target; if(t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|button|submit)$/.test(t.type)))) root.classList.add("kc-typing"); });
   document.addEventListener("focusout",function(){ setTimeout(function(){ var t=document.activeElement; if(!t||!(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.isContentEditable)) root.classList.remove("kc-typing"); },50); });
   var tb=document.getElementById("tabs-brand"); if(tb) tb.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
