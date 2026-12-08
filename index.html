@@ -1787,6 +1787,13 @@ html.kc-nav-bottom .toast,html.kc-nav-bottom #kc-upd{bottom:calc(96px + env(safe
 html.kc-nav-bottom body.tools-on nav.tabs,html.kc-nav-bottom.kc-insession nav.tabs,html.kc-nav-bottom.kc-typing nav.tabs,html.kc-nav-bottom body.lib-open nav.tabs{transform:translate(-50%,calc(100% + 30px));opacity:0;pointer-events:none}
 html.kc-nav-bottom body.tools-on .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion:reduce){html.kc-nav-bottom nav.tabs,html.kc-nav-top .tabs-brand,html.kc-nav-top .tabs-dot{transition:none}}
+
+/* Dec 8: laptop and tablet landscape. The tab bar tightens once you scroll: the Japanese line folds away and the bar gets shorter. */
+html.kc-nav-top nav.tabs .tab{transition:padding .45s cubic-bezier(.22,.9,.24,1),color .2s}
+html.kc-nav-top nav.tabs .tab small{display:block;max-height:1.4em;overflow:hidden;transition:max-height .45s cubic-bezier(.22,.9,.24,1),opacity .25s}
+html.kc-nav-top.kc-slim nav.tabs .tab{padding-top:9px;padding-bottom:7px}
+html.kc-nav-top.kc-slim nav.tabs .tab small{max-height:0;opacity:0}
+@media (prefers-reduced-motion:reduce){html.kc-nav-top nav.tabs .tab,html.kc-nav-top nav.tabs .tab small{transition:none}}
 /* Dec 8: smaller bottom bar, Japanese labels with furigana */
 .tab-jp{display:none}
 html.kc-nav-bottom nav.tabs{width:min(400px,calc(100% - 32px));border-radius:30px}
@@ -3049,7 +3056,7 @@ function navSession(){ document.documentElement.classList.toggle("kc-insession",
   var root=document.documentElement, mode="";
   function pick(){
     var w=window.innerWidth, h=window.innerHeight, coarse=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
-    var m=(coarse&&w>h&&w>=900)?"rail":(w<900||coarse)?"bottom":"top";
+    var m=(w<900||(coarse&&w<h))?"bottom":"top"; /* Dec 8: tablet landscape uses the top bar too (rail retired) */
     if(m===mode) return; mode=m;
     root.classList.remove("kc-nav-top","kc-nav-rail","kc-nav-bottom"); root.classList.add("kc-nav-"+m);
     requestAnimationFrame(function(){ if(typeof S!=="undefined"&&S.tab) placeInd(indRect(S.tab)); if(window.kcNavRemeasure) window.kcNavRemeasure(); });
@@ -3080,7 +3087,7 @@ function navSession(){ document.documentElement.classList.toggle("kc-insession",
   function slim(){
     if(!hd) return;
     var y=window.scrollY;
-    root.classList.toggle("kc-slim",y>(hd.offsetHeight||1)*0.6);
+    var hh0=hd.offsetHeight||1, was=root.classList.contains("kc-slim"); root.classList.toggle("kc-slim",was?y>hh0*0.4:y>hh0*0.6);
     if(mode!=="bottom"||!bm){ setOn(false); G=null; return; }
     if(!G){ setOn(true); measure(); } if(!G) return;
     var f=Math.max(0,Math.min(1,y/(G.lT*0.8))), e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2, bar=52, k=1-e;
