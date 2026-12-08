@@ -1948,6 +1948,104 @@ html.kc-nav-bottom .toast,html.kc-nav-bottom #kc-upd{bottom:calc(84px + env(safe
 .rc-sb.on .rc-sbf{color:var(--ai);font-weight:700}
 .rc-sb b{font-size:1.02rem;font-weight:500}.rc-sb.on b{font-weight:700}
 .rc-muted{color:var(--muted);font-size:.85rem}
+/* Dec 8: charts in green → pink (ending tile → result tile), matching the printed frequency chart. Uses theme colours, so dark mode follows. */
+.rc-rows{display:grid;gap:6px}
+.rc-rows .rc-row+.rc-row{border-top:0}
+.rc-row{border-radius:14px}
+.rc-row.on{background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.rc-rows .rc-head{padding:0 10px 0 0;gap:8px;min-height:56px}
+.rc-tl,.rc-tr{display:flex;align-items:center;justify-content:space-between;gap:8px;width:13em;flex:none;min-height:52px;box-sizing:border-box;padding:4px 14px;border-radius:10px;border:2px solid transparent}
+.rc-tl{background:var(--matcha-soft)}.rc-tr{background:var(--warn-soft)}
+.rc-exc .rc-tl{border-color:var(--matcha)}.rc-exc .rc-tr{border-color:var(--warn)}
+.rc-head .rc-end,.rc-head .rc-to{min-width:0;font-size:1.2rem}
+.rc-to,.rc-hl{color:var(--warn)}
+.rc-tl .rc-ex,.rc-tr .rc-ex{font-size:.8rem;color:var(--ink);opacity:.75}
+.rc-head>.rc-arr,.rc-res>.rc-arr{width:32px;height:32px;flex:none;border-radius:16px;background:color-mix(in srgb,var(--line) 70%,var(--paper));display:grid;place-items:center;font-weight:700}
+.rc-chips{display:none}
+@media (min-width:1000px){.rc-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}}
+.rc-chip{border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px 10px;font-size:.8rem;white-space:nowrap}
+.rc-row.on .rc-body{padding:8px 10px 12px}
+@media (max-width:600px){.rc-tl,.rc-tr{width:auto;flex:1;min-width:0}}
+.rc-colchart{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.rc-cols{display:grid;grid-template-columns:13em 32px 13em;gap:6px}
+@media (max-width:600px){.rc-cols{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);width:100%}}
+.rc-colg,.rc-colp{display:grid;gap:5px}
+.rc-cg,.rc-cp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;border:0;border-radius:10px;font:inherit;color:var(--ink);cursor:pointer;box-sizing:border-box}
+.rc-cg{background:var(--matcha-soft)}.rc-cp{background:var(--warn-soft)}
+.rc-cg b,.rc-cp b{font-family:var(--serif);font-size:1.15rem}.rc-cp b{color:var(--warn)}
+.rc-cg .rc-ex,.rc-cp .rc-ex{font-size:.8rem;opacity:.75}
+.rc-cg.on,.rc-cp.on{box-shadow:0 0 0 3px var(--ai)}
+.rc-colbar{border-radius:16px;background:color-mix(in srgb,var(--line) 70%,var(--paper));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted)}
+.rc-colbar span{writing-mode:vertical-rl;font-size:.72rem}
+.rc-colside{flex:1;min-width:200px}.rc-colside .rc-body{padding:0}.rc-colside .rc-mine{grid-template-columns:1fr}
+.rc-chart>.rc-note{margin:0 2px 8px}
+.rc-res{gap:8px;padding:0;background:none}
+.rc-res .rc-tl,.rc-res .rc-tr{flex:1;width:auto;justify-content:center;min-height:72px;border-radius:12px}
+.rc-res b{font-size:1.7rem}
+.rc-sb.on b{background:var(--warn-soft);border-radius:8px;padding:2px 10px}
+.rc-res b{white-space:nowrap}
+@media (max-width:600px){.rc-res b{font-size:1.35rem}.rc-res .rc-tl,.rc-res .rc-tr{min-height:60px;padding:4px 8px}}
+.rc-mini{display:flex;align-items:center;gap:4px}
+.rc-mini i{font-style:normal;border-radius:6px;padding:1px 7px;font-size:.95rem}
+.rc-mini .g{background:var(--matcha-soft)}.rc-mini .p{background:var(--warn-soft);font-weight:700;color:var(--warn)}
+.rc-entry-row .rc-mini span{color:var(--muted);font-size:.8rem}
+@media (max-width:600px){.rc-mini .g,.rc-mini>span{display:none}}
+.fq-ebtn{width:100%;margin-top:8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.fq-ebtn:hover{border-color:var(--ai)}
+.fq-ek{font-family:var(--serif);font-size:1.1rem;color:var(--ai);margin-right:6px}
+.fq-chip{border-radius:6px;padding:2px 10px;font-size:.95rem}
+.fq-chip.g,.fq-formula .g{background:var(--matcha-soft)}.fq-chip.p,.fq-formula .p{background:var(--warn-soft)}.fq-chip.n,.fq-formula .n{background:color-mix(in srgb,var(--line) 70%,var(--paper));font-weight:700}
+.fq-esub{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.rc-title small.rc-sub{font-weight:400}
+.fq-formula{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.fq-formula span{padding:4px 12px;border-radius:999px;font-size:.82rem;font-weight:700}
+.fq-formula .o{border:2px dashed var(--muted);padding:2px 10px;color:var(--muted)}.fq-formula .v{background:var(--ink);color:var(--paper)}
+.fq-grid2{display:grid;gap:16px}
+@media (min-width:1100px){.fq-grid2{grid-template-columns:minmax(0,1fr) 360px;align-items:start}.fq-side{position:sticky;top:72px}}
+.fq-side{display:grid;gap:12px}
+.fq-chart{display:flex;gap:8px;align-items:flex-start;justify-content:center}
+.fq-grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fq-gl{height:20px;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.fq-grp.g .fq-gl{color:var(--matcha)}.fq-grp.p .fq-gl{color:var(--warn)}
+.fq-gl span{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
+.fq-cols{display:flex;gap:6px}
+.fq-col{display:flex;flex-direction:column;gap:5px;width:7.4rem}
+@media (max-width:899px){.fq-col{width:6.4rem}}
+.fq-ch{height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.fq-ch b{font-size:.98rem;color:var(--ink)}
+.fq-grp.g .fq-ch{background:color-mix(in srgb,var(--matcha) 22%,var(--matcha-soft))}.fq-grp.p .fq-ch{background:color-mix(in srgb,var(--warn) 18%,var(--warn-soft))}
+.fq-t{height:46px;box-sizing:border-box;border-radius:8px;border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font:inherit;color:var(--ink);cursor:pointer}
+.fq-grp.g .fq-t{background:var(--matcha-soft)}.fq-grp.p .fq-t{background:var(--warn-soft)}
+.fq-grp.g .fq-t.irr{border-color:var(--matcha)}.fq-grp.p .fq-t.irr{border-color:var(--warn)}
+.fq-t.on{box-shadow:0 0 0 3px var(--ai)}
+.fq-r{font-size:.68rem;line-height:1.1;color:var(--muted)}.fq-t b{font-size:1.1rem;line-height:1.25}
+.fq-ni{width:40px;flex:none;align-self:stretch;margin-top:66px;border-radius:20px;background:color-mix(in srgb,var(--line) 70%,var(--paper));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.fq-ni b{font-size:1.7rem}.fq-ni span{font-size:.7rem;color:var(--muted)}
+.fq-segs{display:none}
+@media (max-width:759px){
+  .fq-formula{margin-left:0}
+  .fq-segs{display:grid;gap:8px;margin-bottom:12px}
+  .fq-col:not(.sel){display:none}.fq-col{width:auto;flex:1}.fq-grp,.fq-cols{flex:1}.fq-gl span{display:none}
+  .fq-ni{width:34px}
+}
+.fq-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px}
+.fq-seg.g{background:color-mix(in srgb,var(--matcha) 18%,var(--matcha-soft))}.fq-seg.p{background:color-mix(in srgb,var(--warn) 14%,var(--warn-soft))}
+.fq-seg button{min-height:42px;border:0;border-radius:10px;background:transparent;font:inherit;color:var(--ink);cursor:pointer}
+.fq-seg button[aria-pressed="true"]{background:var(--surface);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fq-build,.fq-rem{padding:16px 18px}
+.fq-h{display:block;margin-bottom:8px}
+.fq-res{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--paper)}
+.fq-resw{flex:1;display:flex;flex-direction:column}
+.fq-big{font-size:1.6rem;line-height:1.9}
+.fq-big .g{background:var(--matcha-soft);border-radius:6px;padding:0 4px}.fq-big .p{background:var(--warn-soft);border-radius:6px;padding:0 4px}
+.fq-en{font-size:.85rem;color:var(--muted)}
+.fq-res .say,.fq-sent .say{margin-left:auto;flex:none}
+.fq-sent{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:1.05rem}
+.fq-ask{display:flex;gap:10px;margin-top:6px;font-size:.9rem;color:var(--muted)}.fq-ask span:first-child{font-weight:700}
+.fq-lab{display:block;margin-top:12px;font-size:.82rem;color:var(--muted)}
+#fq-verb{width:100%;box-sizing:border-box;margin-top:4px;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:1.05rem}
+.fq-rem>div{font-size:.9rem;padding:8px 0;border-top:1px solid var(--line)}
+.gp-chart{margin-top:8px}
 /* Dec 5 (option 7): Grammar lives under Review */
 .tab[data-tab="grammar"]{display:none!important}
 .j-lib.g-back{display:inline-flex}
@@ -3940,17 +4038,32 @@ function rcMine(f,key){
     return '<div class="rc-pair"><button type="button" class="rc-try" data-act="rc-try" data-v="'+esc(W.jp)+'" title="Try this verb"><span lang="ja">'+rcRuby(W.jp,W.kana)+'</span><span class="rc-arr" aria-hidden="true">→</span><b lang="ja">'+rcShow(W,f)+'</b></button>'+rcSay(W,f)+'</div>'; }).join("")+'</div>';
 }
 function rcRow(f,key,end,to,ex,warn){
-  var open=S.rvRow===key;
-  return '<div class="rc-row'+(open?' on':'')+'"><button type="button" class="rc-head" data-act="rc-row" data-k="'+esc(key)+'" aria-expanded="'+open+'"><b class="rc-end" lang="ja">'+rubyText(end)+'</b><span class="rc-arr" aria-hidden="true">→</span><b class="rc-to" lang="ja">'+rubyText(to)+'</b>'+(ex?'<span class="rc-ex" lang="ja">'+ex+'</span>':'')+(warn?'<span class="rc-warn">'+warn+'</span>':'')+'<span class="rc-car" aria-hidden="true"></span></button>'+(open?'<div class="rc-body">'+rcMine(f,key)+'</div>':'')+'</div>';
+  var open=S.rvRow===key, p=rcExParts(f,ex);
+  return '<div class="rc-row'+(open?' on':'')+(warn?' rc-exc':'')+'"><button type="button" class="rc-head" data-act="rc-row" data-k="'+esc(key)+'" aria-expanded="'+open+'"><span class="rc-tl"><b class="rc-end" lang="ja">'+rubyText(end)+'</b>'+(p[0]?'<span class="rc-ex" lang="ja">'+p[0]+'</span>':'')+'</span><span class="rc-arr" aria-hidden="true">→</span><span class="rc-tr"><b class="rc-to" lang="ja">'+rubyText(to)+'</b>'+(p[1]?'<span class="rc-ex" lang="ja">'+p[1]+'</span>':'')+'</span>'+rcChips(f,key)+(warn?'<span class="rc-warn">'+warn+'</span>':'')+'<span class="rc-car" aria-hidden="true"></span></button>'+(open?'<div class="rc-body">'+rcMine(f,key)+'</div>':'')+'</div>';
 }
-function rcExample(f,ex){ if(!ex) return ""; var m=ex.match(/^(.+)\((.+)\)(.*)$/), jp=m?m[1]+m[3]:ex; var W=rcVerbs().filter(function(x){return x.jp===jp;})[0]; if(!W) return rubyText(ex); return rcRuby(W.jp,W.kana)+' → '+rcShow(W,f); }
+/* Dec 8: green ending tile → pink result tile. The example splits into its two sides. */
+function rcExParts(f,ex){ if(!ex) return ["",""]; var m=ex.match(/^(.+)\((.+)\)(.*)$/), jp=m?m[1]+m[3]:ex; var W=rcVerbs().filter(function(x){return x.jp===jp;})[0]; if(!W) return [rubyText(ex),""]; return [rcRuby(W.jp,W.kana),rcShow(W,f)]; }
+/* one of your own verbs beside a row (wide screens only) */
+function rcChips(f,key){
+  var vs=rcVerbs().filter(function(W){ return W.mine&&rcRowOf(W,f)===key&&rcForm(W.jp,W,f); }).slice(0,1);
+  if(!vs.length) return '';
+  return '<span class="rc-chips" aria-hidden="true">'+vs.map(function(W){ return '<span class="rc-chip" lang="ja">'+rcRuby(W.jp,W.kana)+' → '+rcShow(W,f)+'</span>'; }).join("")+'</span>';
+}
+/* one example verb per ending for the column chart: yours first, then Genki */
+function rcEnd1(f,l){
+  var vs=rcVerbs().filter(function(W){ return rcRowOf(W,f)===l&&rcForm(W.jp,W,f); }), W=vs.filter(function(x){return x.mine;})[0]||vs[0];
+  return W?[rcRuby(W.jp,W.kana),rcShow(W,f)]:["",""];
+}
 function rcChartHtml(f){
-  var R=rcRows(f), h='<div class="rc-grp">る-verbs</div><div class="rc-card">'+rcRow(f,"ru",R.ru[0],R.ru[1],rcExample(f,R.ru[2]))+'</div><div class="rc-grp">う-verbs</div>';
-  if(!R.grid) h+='<div class="rc-card">'+R.u.map(function(r){return rcRow(f,r[0],r[1],r[2],rcExample(f,r[3]));}).join("")+'</div>';
+  var R=rcRows(f), h='<div class="rc-grp">る-verbs · Group 2</div><div class="rc-rows">'+rcRow(f,"ru",R.ru[0],R.ru[1],R.ru[2])+'</div><div class="rc-grp">う-verbs · Group 1</div>';
+  if(!R.grid) h+='<div class="rc-rows">'+R.u.map(function(r){return rcRow(f,r[0],r[1],r[2],r[3]);}).join("")+'</div>';
   else {
-    h+='<div class="rc-card rc-gridcard"><div class="rc-grid">'+R.u.map(function(r){ var on=S.rvRow===r[0]; return '<button type="button" class="rc-cell'+(on?' on':'')+'" data-act="rc-row" data-k="'+r[0]+'" aria-expanded="'+on+'"><b lang="ja">'+r[1]+'</b><span aria-hidden="true">↓</span><b class="rc-to" lang="ja">'+r[2]+'</b></button>'; }).join("")+'</div><p class="rc-note" lang="ja">'+rubyText(R.note)+'</p>'+(R.u.some(function(r){return r[0]===S.rvRow;})?'<div class="rc-body">'+rcMine(f,S.rvRow)+'</div>':'')+'</div>';
+    var ex=R.u.map(function(r){ return rcEnd1(f,r[0]); }), sel=R.u.some(function(r){return r[0]===S.rvRow;});
+    function cell(r,i,side){ var on=S.rvRow===r[0], e=ex[i][side]; return '<button type="button" class="'+(side?'rc-cp':'rc-cg')+(on?' on':'')+'" data-act="rc-row" data-k="'+r[0]+'"'+(side?' tabindex="-1" aria-hidden="true"':' aria-expanded="'+on+'"')+'><b lang="ja">'+r[side?2:1]+'</b>'+(e?'<span class="rc-ex" lang="ja">'+e+'</span>':'')+'</button>'; }
+    h+='<p class="rc-note" lang="ja">'+rubyText(R.note)+'</p><div class="rc-colchart"><div class="rc-cols"><div class="rc-colg">'+R.u.map(function(r,i){return cell(r,i,0);}).join("")+'</div><div class="rc-colbar" aria-hidden="true"><b>→</b><span lang="ja">'+(f==="nai"?"あ row + ない":"え row + る")+'</span></div><div class="rc-colp">'+R.u.map(function(r,i){return cell(r,i,1);}).join("")+'</div></div>'+
+      '<div class="rc-colside">'+(sel?'<div class="rc-body">'+rcMine(f,S.rvRow)+'</div>':'<p class="rc-none">Tap an ending to see your verbs.</p>')+'</div></div>';
   }
-  h+='<div class="rc-grp">Irregular</div><div class="rc-card">'+R.irr.map(function(r){return rcRow(f,r[0],r[1],r[2],"",r[3]);}).join("")+'</div>';
+  h+='<div class="rc-grp">Irregular · Group 3</div><div class="rc-rows">'+R.irr.map(function(r){return rcRow(f,r[0],r[1],r[2],"",r[3]);}).join("")+'</div>';
   if(f==="pot") h+='<div class="rc-grp">Remember</div><div class="rc-card rc-rem"><div><b>を often becomes が</b><span lang="ja">'+rubyText("日本語(にほんご)が話(はな)せます。")+'</span></div><div><b>They act like る-verbs</b><span lang="ja">'+rubyText("話(はな)せる → 話(はな)せない・話(はな)せて")+'</span></div><div><b>ある has no potential</b><span>Use another verb.</span></div></div>';
   return h;
 }
@@ -3983,7 +4096,7 @@ function rcTryOut(f){
   var steps=rcSteps(W,f).map(function(t,i){return '<li><span class="rc-n">'+(i+1)+'</span><span lang="ja">'+rubyText(t)+'</span></li>';}).join("");
   var side=RC_FORMS.map(function(F){ var on=F[0]===f, show=rcShow(W,F[0],true); return '<div class="rc-sb'+(on?' on':'')+'"><span class="rc-sbf" lang="ja">'+rubyText(F[2])+'</span><b lang="ja">'+(show||'<span class="rc-muted">none</span>')+'</b>'+rcSay(W,F[0])+'</div>'; }).join("");
   return '<div class="rc-tag">'+tag+(r.ruGuess?'. Some verbs ending in える or いる are う-verbs, like 帰(かえ)る.':'')+'</div><ol class="rc-steps">'+steps+'</ol>'+
-    (res?'<div class="rc-res"><b lang="ja">'+rcShow(W,f,true)+'</b>'+rcSay(W,f)+'</div>':'')+
+    (res?'<div class="rc-res"><span class="rc-tl"><b lang="ja">'+rcRuby(W.jp,W.kana)+'</b></span><span class="rc-arr" aria-hidden="true">→</span><span class="rc-tr"><b lang="ja">'+rcShow(W,f,true)+'</b></span>'+rcSay(W,f)+'</div>':'')+
     '<div class="rc-side"><div class="rc-sideh"><b>Side by side</b><span lang="ja">'+rcRuby(W.jp,W.kana)+'</span></div>'+side+'</div>';
 }
 function rcHtml(){
@@ -3993,11 +4106,67 @@ function rcHtml(){
   return '<div class="rc-top"><button type="button" class="j-lib rc-back" data-act="rc-close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Review</span></button><h2 class="rc-title"><b lang="ja">'+rubyText("活用表(かつようひょう)")+'</b><span>Verb charts</span></h2></div>'+tabs+
     '<div class="rc-grid2"><div class="rc-try-col"><div class="rc-card rc-trybox"><label for="rc-in"><b>Try a verb</b></label><input id="rc-in" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="飲む or のむ" value="'+esc(S.rvTry)+'"><div id="rc-out">'+rcTryOut(f)+'</div></div></div><div class="rc-chart">'+rcChartHtml(f)+'</div></div>';
 }
+var RC_CHIP={te:"んで",nai:"まない",ta:"んだ",pot:"める"};
 function rvChartsCard(){
   return '<div class="rv-card rc-entry"><div class="rv-card-h"><b class="k" lang="ja">'+rubyText("活用表(かつようひょう)")+'</b><b>Verb charts</b><span class="rc-sub">Rules, your verbs, try any verb</span></div><div class="rc-entry-row">'+
-    RC_FORMS.map(function(F){ return '<button type="button" data-act="rc-open" data-f="'+F[0]+'"><b lang="ja">'+rubyText(F[1])+'</b><span lang="ja">'+F[2]+'</span></button>'; }).join("")+'</div></div>';
+    RC_FORMS.map(function(F){ return '<button type="button" data-act="rc-open" data-f="'+F[0]+'" aria-label="'+F[2]+'"><span class="rc-mini" aria-hidden="true"><i class="g" lang="ja">む</i><span>→</span><i class="p" lang="ja">'+RC_CHIP[F[0]]+'</i></span><span lang="ja">'+F[2]+'</span></button>'; }).join("")+'</div></div>'+rvCountersCard();
 }
-function rcOpen(f){ S.rvChart=f; S.rvRow=null; renderReview(); window.scrollTo({top:0,behavior:"smooth"}); }
+/* Dec 8: 数え方 Counters. First chart: 頻度 Frequency (Period に Frequency), Genki L13. Nothing is saved to the sheet. */
+S.fq=null;
+/* grammar points that open a chart on Review › Grammar */
+var GP_CHART={"g13-69":"fq","g13-64":"pot"};
+var FQ_P=[["d","〜日","days","day",[["一日","いちにち"],["二日","ふつか"],["三日","みっか"],["四日","よっか"],["五日","いつか"],["六日","むいか"],["七日","なのか"],["八日","ようか"],["九日","ここのか"],["十日","とおか"]],[]],
+  ["w","〜週間","weeks","week",[["一週間","いっしゅうかん"],["二週間","にしゅうかん"],["三週間","さんしゅうかん"],["四週間","よんしゅうかん"],["五週間","ごしゅうかん"],["六週間","ろくしゅうかん"],["七週間","ななしゅうかん"],["八週間","はっしゅうかん"],["九週間","きゅうしゅうかん"],["十週間","じゅっしゅうかん"]],[1,8,10]],
+  ["m","〜ヶ月","months","month",[["一ヶ月","いっかげつ"],["二ヶ月","にかげつ"],["三ヶ月","さんかげつ"],["四ヶ月","よんかげつ"],["五ヶ月","ごかげつ"],["六ヶ月","ろっかげつ"],["七ヶ月","ななかげつ"],["八ヶ月","はちかげつ"],["九ヶ月","きゅうかげつ"],["十ヶ月","じゅっかげつ"]],[1,6,10]],
+  ["y","〜年","years","year",[["一年","いちねん"],["二年","にねん"],["三年","さんねん"],["四年","よねん"],["五年","ごねん"],["六年","ろくねん"],["七年","ななねん"],["八年","はちねん"],["九年","きゅうねん"],["十年","じゅうねん"]],[4]]];
+var FQ_F=[["h","〜時間","hours","hour",[["一時間","いちじかん"],["二時間","にじかん"],["三時間","さんじかん"],["四時間","よじかん"],["五時間","ごじかん"],["六時間","ろくじかん"],["七時間","しちじかん"],["八時間","はちじかん"],["九時間","くじかん"],["十時間","じゅうじかん"]],[4,7,9]],
+  ["t","〜回","times","time",[["一回","いっかい"],["二回","にかい"],["三回","さんかい"],["四回","よんかい"],["五回","ごかい"],["六回","ろっかい"],["七回","ななかい"],["八回","はっかい"],["九回","きゅうかい"],["十回","じゅっかい"]],[1,6,8,10]]];
+var FQ_NUM=["one","two","three","four","five","six","seven","eight","nine","ten"];
+function fqRuby(k,r){ return '<ruby>'+esc(k)+'<rt>'+esc(r)+'</rt></ruby>'; }
+function fqFind(list,key){ for(var i=0;i<list.length;i++){ var c=list[i], n=+key.slice(1); if(c[0]===key[0]&&c[4][n-1]) return {k:c[4][n-1][0],r:c[4][n-1][1],n:n,unit:c[3],col:c[0]}; } var d=list[0][4][0]; return {k:d[0],r:d[1],n:1,unit:list[0][3],col:list[0][0]}; }
+function rvCountersCard(){
+  return '<div class="rv-card rc-entry fq-entry"><div class="rv-card-h"><b class="k" lang="ja">'+rubyText("数(かぞ)え方(かた)")+'</b><b>Counters</b><span class="rc-sub">How often, how long</span></div>'+
+    '<button type="button" class="fq-ebtn" data-act="fq-open"><b class="fq-ek" lang="ja">'+rubyText("頻度(ひんど)")+'</b><span class="fq-chip g" lang="ja">'+fqRuby("一週間","いっしゅうかん")+'</span><span class="fq-chip n" lang="ja">に</span><span class="fq-chip p" lang="ja">'+fqRuby("三回","さんかい")+'</span><span class="fq-esub">Frequency · Genki L13 ›</span></button></div>';
+}
+function fqRefresh(){ var y=window.scrollY; renderReview(); window.scrollTo(0,y); }
+function fqOpen(){ S.fq={p:"w1",f:"t3",verb:"ジムに行(い)きます"}; S.rvChart=null; renderReview(); window.scrollTo({top:0,behavior:"smooth"}); }
+function fqCol(kind,c,sel){
+  var cur=kind==="p"?S.fq.p:S.fq.f;
+  return '<div class="fq-col'+(sel?' sel':'')+'"><div class="fq-ch"><b lang="ja">'+c[1]+'</b><span>'+c[2]+'</span></div>'+c[4].map(function(x,i){ var key=c[0]+(i+1), on=cur===key;
+    return '<button type="button" class="fq-t'+(c[5].indexOf(i+1)>-1?' irr':'')+(on?' on':'')+'" data-act="fq-'+kind+'" data-k="'+key+'" aria-pressed="'+on+'"><span class="fq-r" lang="ja">'+x[1]+'</span><b lang="ja">'+x[0]+'</b></button>'; }).join("")+'</div>';
+}
+function fqOut(){
+  var P=fqFind(FQ_P,S.fq.p), F=fqFind(FQ_F,S.fq.f);
+  var per=P.n===1?"a "+P.unit:"every "+FQ_NUM[P.n-1]+" "+P.unit+"s";
+  var fr=F.unit==="time"?(F.n===1?"once":F.n===2?"twice":FQ_NUM[F.n-1]+" times"):"for "+FQ_NUM[F.n-1]+(F.n===1?" hour":" hours");
+  var v=String(S.fq.verb||"").trim().replace(/[。.]+$/,""), say=P.r+"に"+F.r;
+  var h='<div class="fq-res"><div class="fq-resw"><b class="fq-big" lang="ja"><span class="g">'+fqRuby(P.k,P.r)+'</span>に<span class="p">'+fqRuby(F.k,F.r)+'</span></b><span class="fq-en">'+fr+' '+per+'</span></div>'+sayBtn(say,"Play "+say)+'</div>';
+  if(v){
+    var ask=rubyText(F.unit==="time"?"何(なん)回(かい)":"何(なん)時間(じかん)ぐらい");
+    h+='<div class="fq-sent"><span lang="ja">'+fqRuby(P.k,P.r)+'に'+fqRuby(F.k,F.r)+rubyText(v)+'。</span>'+sayBtn(say+v+"。","Play the sentence")+'</div>'+
+      '<div class="fq-ask"><span>Ask</span><span lang="ja">'+fqRuby(P.k,P.r)+'に'+ask+rubyText(v)+'か。</span></div>';
+  } else h+='<p class="rc-none">Type what you do, like ジムに行(い)きます.</p>';
+  return h;
+}
+function fqHtml(){
+  var pc=S.fq.p[0], fc=S.fq.f[0];
+  var top='<div class="rc-top"><button type="button" class="j-lib rc-back" data-act="fq-close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span>Review</span></button><h2 class="rc-title"><b lang="ja">'+rubyText("頻度(ひんど)")+'</b><span>Frequency</span><small class="rc-sub" lang="ja">'+rubyText("数(かぞ)え方(かた)")+' Counters · Genki L13</small></h2>'+
+    '<div class="fq-formula" aria-label="Period, に, frequency, optional ぐらい or か, verb"><span class="g">Period</span><span class="n" lang="ja">に</span><span class="p">Frequency</span><span class="o" lang="ja">ぐらい / か</span><span class="v">Verb</span></div></div>';
+  var seg='<div class="fq-segs"><div class="fq-seg g" role="group" aria-label="Period">'+FQ_P.map(function(c){return '<button type="button" data-act="fq-pc" data-c="'+c[0]+'" aria-pressed="'+(c[0]===pc)+'" lang="ja">'+c[1]+'</button>';}).join("")+'</div>'+
+    '<div class="fq-seg p" role="group" aria-label="Frequency">'+FQ_F.map(function(c){return '<button type="button" data-act="fq-fc" data-c="'+c[0]+'" aria-pressed="'+(c[0]===fc)+'"><span lang="ja">'+c[1]+'</span> '+c[2]+'</button>';}).join("")+'</div></div>';
+  var chart='<div class="fq-chart"><div class="fq-grp g"><div class="fq-gl">Period <span>tap one</span></div><div class="fq-cols">'+FQ_P.map(function(c){return fqCol("p",c,c[0]===pc);}).join("")+'</div></div>'+
+    '<div class="fq-ni" aria-hidden="true"><b lang="ja">に</b><span>per</span></div>'+
+    '<div class="fq-grp p"><div class="fq-gl">Frequency <span>tap one</span></div><div class="fq-cols">'+FQ_F.map(function(c){return fqCol("f",c,c[0]===fc);}).join("")+'</div></div></div>';
+  var build='<div class="rc-card fq-build"><b class="fq-h">Build it</b><div id="fq-out">'+fqOut()+'</div><label for="fq-verb" class="fq-lab">Add a verb</label><input id="fq-verb" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ジムに行(い)きます" value="'+esc(S.fq.verb)+'"></div>';
+  var rem='<div class="rc-card fq-rem"><b class="fq-h">Remember</b>'+
+    '<div lang="ja">'+rubyText("時間(じかん)")+' how long · '+rubyText("回(かい)")+' how many times</div>'+
+    '<div lang="ja">'+rubyText("一日(いちにち)")+' means per day here. ついたち is the 1st of the month.</div>'+
+    '<div>Dark border = sound change: いっ, ろっ, はっ, じゅっ, よ, く, しち</div>'+
+    '<div lang="ja">'+fqRuby("六ヶ月","ろっかげつ")+' = '+fqRuby("半年","はんとし")+' · '+rubyText("二(に)、三回(さんかい)")+' = two or three times</div>'+
+    '<div lang="ja">'+fqRuby("二日","ふつか")+'に'+fqRuby("一回","いっかい")+' = once every two days</div></div>';
+  return top+seg+'<div class="fq-grid2"><div class="fq-main">'+chart+'</div><div class="fq-side">'+build+rem+'</div></div>';
+}
+function rcOpen(f){ S.fq=null; S.rvChart=f; S.rvRow=null; renderReview(); window.scrollTo({top:0,behavior:"smooth"}); }
 function rvOpenGrammar(f,set){
   if(f){S.gfilter=f;} else S.gfilter="all";
   if(set){ var t=["tr","fm","pt","mx"].indexOf(S.qsel)>-1?S.qsel:"fm"; S.qopen=t; }
@@ -4019,6 +4188,7 @@ function renderReview(){
     el.classList.remove("rv-wide");
     var side=rvSide();
     if(side==="g"&&S.rvChart){ el.innerHTML=rcHtml(); return; }
+    if(side==="g"&&S.fq){ el.innerHTML=fqHtml(); return; }
     if(side==="g"){ el.innerHTML=rvSwitchHtml(d)+rvGrammarHtml(); rvRankAnim(); return; }
     el.innerHTML=rvSwitchHtml(d)+rvWordRankHtml()+'<div class="rv-grid"><div class="rv7-l">'+dkHtml(d)+dkChipsHtml(voiceNote)+'</div><div class="rv7-r">'+rvWordSideHtml(d)+'</div></div>';
     dkInit();
@@ -4191,15 +4361,19 @@ document.addEventListener("keydown",function(e){
   var t=e.target; if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable)) return;
   if(e.key==="ArrowRight"){ e.preventDefault(); dkGo(S.dkI+1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); dkGo(S.dkI-1); }
 });
-$("#review").addEventListener("input",function(e){ if(e.target.id!=="rc-in") return; S.rvTry=e.target.value; var o=$("#rc-out"); if(o) o.innerHTML=rcTryOut(S.rvChart); });
+$("#review").addEventListener("input",function(e){ if(e.target.id==="fq-verb"&&S.fq){ S.fq.verb=e.target.value; var fo=$("#fq-out"); if(fo) fo.innerHTML=fqOut(); return; } if(e.target.id!=="rc-in") return; S.rvTry=e.target.value; var o=$("#rc-out"); if(o) o.innerHTML=rcTryOut(S.rvChart); });
 $("#review").addEventListener("click",function(e){
   var a=e.target.closest("[data-act]"); if(!a) return;
   var act=a.dataset.act;
   if(act==="tea-medal"){ e.preventDefault(); teaMedalPop(); return; }
-  if(act==="rv-side"){ S.rvChart=null; S.rvSide=a.dataset.s==="g"?"g":"w"; store("kc-rvside",S.rvSide); S.rvRankOpen=false; S.animLevel=true; renderReview(); return; }
+  if(act==="rv-side"){ S.rvChart=null; S.fq=null; S.rvSide=a.dataset.s==="g"?"g":"w"; store("kc-rvside",S.rvSide); S.rvRankOpen=false; S.animLevel=true; renderReview(); return; }
   if(act==="rv-rank"){ S.rvRankOpen=!S.rvRankOpen; S.animLevel=true; renderReview(); return; }
   if(act==="rv-g"){ rvStartG(a.dataset.t); return; }
   if(act==="rc-open"){ rcOpen(a.dataset.f); return; }
+  if(act==="fq-open"){ fqOpen(); return; }
+  if(act==="fq-close"){ S.fq=null; renderReview(); window.scrollTo({top:0}); return; }
+  if(act==="fq-p"||act==="fq-f"){ if(!S.fq) return; S.fq[act==="fq-p"?"p":"f"]=a.dataset.k; fqRefresh(); return; }
+  if(act==="fq-pc"||act==="fq-fc"){ if(!S.fq) return; var fk=act==="fq-pc"?"p":"f"; if(S.fq[fk][0]!==a.dataset.c) S.fq[fk]=a.dataset.c+(+S.fq[fk].slice(1)); fqRefresh(); return; }
   if(act==="dk-go"){ dkGo(S.dkI+(+a.dataset.d)); return; }
   if(act==="dk-to"){ dkGo(+a.dataset.i); return; }
   if(act==="dk-jstart"){ var js=$("#dk-jsel"); if(js){ S.dkJ=js.value; startEntryReview(js.value); } return; }
@@ -5375,6 +5549,7 @@ function gCard(pt){
     '<div class="gp-body">'+
       (pt.f?'<div class="gp-f"><span class="gp-lbl">How to form</span><span lang="ja">'+rubyText(pt.f)+'</span></div>':'')+
       (pt.n?'<div class="gp-n" lang="ja">'+rubyText(pt.n)+'</div>':'')+
+      (GP_CHART[pt.id]?'<button class="linkbtn gp-chart" data-act="g-chart" data-c="'+GP_CHART[pt.id]+'">Open the chart ›</button>':'')+
       (pt.ex?'<div class="ex"><div class="row" style="gap:6px;flex-wrap:nowrap"><div lang="ja" class="gp-ex" style="flex:1">'+rubyText(pt.ex)+'</div>'+sayBtn(pt.ex,"Play the example")+'</div><div class="w-en">'+esc(pt.en)+'</div></div>':'')+
       (mine.length?'<div class="gp-lbl" style="margin-top:8px">Your examples</div>'+mine.map(function(x,i){return '<div class="gp-mine"><div class="row" style="gap:6px;flex-wrap:nowrap"><div lang="ja" class="gp-ex" style="flex:1">'+rubyText(x.jp)+'</div>'+sayBtn(x.jp,"Play your example")+'</div>'+(x.en?'<div class="w-en">'+esc(x.en)+'</div>':'')+'<button class="linkbtn" data-act="g-delex" data-id="'+pt.id+'" data-i="'+i+'">Remove</button></div>';}).join(""):'')+
       (pt.sheet&&pt.src?'<div class="hint">'+esc(pt.src)+'</div>':'')+
@@ -6565,6 +6740,7 @@ gEl.addEventListener("toggle",function(e){
 gEl.addEventListener("click",async function(e){
   var a=e.target.closest("[data-act]"); if(!a||a.dataset.act==="say") return;
   var act=a.dataset.act, id=a.dataset.id;
+  if(act==="g-chart"){ S.rvSide="g"; store("kc-rvside","g"); if(a.dataset.c==="fq"){ S.rvChart=null; S.fq={p:"w1",f:"t3",verb:"ジムに行(い)きます"}; } else { S.fq=null; S.rvChart=a.dataset.c; S.rvRow=null; } setTab("review"); window.scrollTo({top:0}); return; }
   if(act==="g-filter"){S.gfilter=a.dataset.f;renderGrammar();}
   else if(act==="g-rf"||act==="g-got"){var want=act==="g-rf"?"rf":"got"; if(gStatus(id)===want) delete S.gram.st[id]; else S.gram.st[id]=want; saveGrammar(); renderGrammar(); renderHome();}
   else if(act==="g-ex"){S.gex=id;S.gopen[id]=true;renderGrammar();}
