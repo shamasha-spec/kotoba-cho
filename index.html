@@ -2513,7 +2513,7 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
   function switchUser(user,role){
     var last=recallUser();
     if((last&&last!==user)||(!last&&role==="learner")){
-      ["kc-stats","kc-grammar","kc-rank","kc-krank","kc-tea-done","kc-grank","kc-hl","kc-pen","kc-draft","kc-chat"].forEach(function(k){ localStorage.removeItem(k); });
+      ["kc-stats","kc-wotd","kc-grammar","kc-rank","kc-krank","kc-tea-done","kc-grank","kc-hl","kc-pen","kc-draft","kc-chat"].forEach(function(k){ localStorage.removeItem(k); });
       Object.keys(localStorage).forEach(function(k){ if(k.indexOf("kc-marks-")===0) localStorage.removeItem(k); });
       try{ indexedDB.deleteDatabase("kc-snap"); }catch(e){} /* Dec 2: the notebook copy on this device */
     }
@@ -4989,15 +4989,22 @@ $("#home-tiles").addEventListener("keydown",function(e){ if((e.key==="Enter"||e.
 
 /* ---------- Words banner: word of the day + slide-out quick add ---------- */
 S.bannerAdd=false; S.bannerQ=""; S.bannerStep="input";
+/* Dec 7: the pick is made once a day, after review stats have loaded, and kept on this device.
+   Before, it was picked from the device copy first and picked again when stats or the sheet arrived, so a different word flashed first. */
 function wotdPick(){
-  if(!S.words.length) return null;
+  var d=today(), c=recall("kc-wotd");
+  if(c&&c.d===d&&c.w){ var live=S.words.filter(function(x){return x.jp===c.w.jp;})[0]; return {w:live||c.w}; }
+  if(!S.words.length) return S.loaded?null:{wait:true};
+  if(!S.statsReady) return {wait:true};
   var tricky=S.words.filter(isStain).sort(function(a,b){return trickiness(b)-trickiness(a);}).slice(0,10);
   var pool=tricky.length?tricky:S.words.filter(function(w){return w.mastery!=="Mastered";}); if(!pool.length) pool=S.words;
-  var n=parseInt(hash("wotd"+today()),36)%pool.length;
-  return {w:pool[n],tricky:tricky.length>0};
+  var n=parseInt(hash("wotd"+d),36)%pool.length, w=pool[n];
+  store("kc-wotd",{d:d,w:{jp:w.jp,kana:w.kana,en:w.en,romaji:w.romaji||""}});
+  return {w:w,tricky:tricky.length>0};
 }
 function wotdHtml(){
   var p=wotdPick();
+  if(p&&p.wait) return '<div class="wb-wotd"><div class="wb-cap"><span lang="ja">今日の言葉</span>Word of the day</div><div class="wb-word"><span class="wb-jp" lang="ja" style="opacity:.25">…</span></div><div class="wb-mean">&nbsp;</div></div>';
   if(!p) return '<div class="wb-wotd"><div class="wb-cap"><span lang="ja">今日の言葉</span>Word of the day</div><div class="wb-mean">Add your first word to start.</div></div>';
   var w=p.w;
   return '<div class="wb-wotd"><div class="wb-cap"><span lang="ja">今日の言葉</span>Word of the day</div>'+
