@@ -6732,6 +6732,7 @@ window.addEventListener("popstate",function(){
   if(S.quiz){ if(S.quiz.done) quitQuiz(); else leaveAsk("quiz",quitQuiz); navGuard(); return; }
   if(S.drill){ if(S.drill.i>=S.drill.items.length) quitDrill(); else leaveAsk("drill",quitDrill); navGuard(); return; }
   if(S.deck){ if(S.deck.i>=S.deck.cards.length) quitDeck(); else leaveAsk("review",quitDeck); navGuard(); return; }
+  if(S.tab==="review"&&(S.rvChart||S.fq)){ S.rvChart=null; S.rvRow=null; S.fq=null; renderReview(); window.scrollTo(0,0); navGuard(); return; } /* Dec 8: a verb chart or the Frequency chart closes back to Review */
   if(S.jlpt&&S.tab==="add"&&jxBackStep()){ navGuard(); return; }
   if(S.tab==="journal"&&anyOpen()){ jfExit(jfCloseEntry); navGuard(); return; }
   if(S.tab==="journal"&&S.composerOpen){ S.composerOpen=false; S.confirmDiscard=false; S.jClosed=true; renderComposer(); navGuard(); return; }
