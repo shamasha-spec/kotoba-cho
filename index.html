@@ -1723,10 +1723,56 @@ body.kc-locked{overflow:hidden}
 .kc-jlib .tab[data-tab="journal"]{display:none!important}
 
 
+
+/* Dec 8: section bar by screen (kc-nav-top / kc-nav-rail / kc-nav-bottom, set in JS) */
+.tab-ic{display:none}
+.tabs-brand,.tabs-dot{display:none}
+.tabs-brand{align-items:center;gap:8px;border:0;background:none;padding:0 6px;cursor:pointer;color:var(--ai);font:inherit}
+.tabs-brand .logo{width:24px;height:30px}
+.tabs-brand b{font-family:var(--serif);font-size:1.3rem;line-height:1.1}
+.tabs-brand rt{font-family:var(--sans);font-size:.42em;font-weight:500}
+.tabs-dot{border:1px solid var(--line)!important;background:var(--surface)!important}
+/* laptop: logo and dot slide in once the big header is gone */
+html.kc-nav-top .tabs-brand,html.kc-nav-top .tabs-dot{display:flex;position:absolute;top:50%;opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.22,.9,.24,1)}
+html.kc-nav-top .tabs-brand{left:20px;transform:translate(-10px,-50%)}
+html.kc-nav-top .tabs-dot{display:grid;right:20px;width:38px;height:38px;place-items:center;transform:translate(10px,-50%)}
+html.kc-nav-top.kc-slim .tabs-brand,html.kc-nav-top.kc-slim .tabs-dot{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+@media (max-width:1180px){html.kc-nav-top .tabs-brand b{display:none}}
+/* tablet landscape: rail on the left */
+html.kc-nav-rail body{padding-left:96px}
+html.kc-nav-rail nav.tabs{position:fixed;left:0;top:0;bottom:0;width:96px;z-index:30;border-bottom:0;border-right:1px solid var(--line);box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
+html.kc-nav-rail nav.tabs .wrap{flex-direction:column;align-items:center;gap:8px;max-width:none;margin:0;padding:96px 0 80px;height:100%;box-sizing:border-box}
+html.kc-nav-rail nav.tabs .tab{flex:0 0 auto;width:76px;min-height:68px;padding:8px 0;border:0;border-radius:18px;gap:4px;justify-content:center}
+html.kc-nav-rail nav.tabs .tab small{display:none}
+html.kc-nav-rail nav.tabs .tab b{font-size:.74rem;font-weight:500}
+html.kc-nav-rail nav.tabs .tab[aria-selected="true"]{background:color-mix(in srgb,var(--ai) 13%,var(--surface));color:var(--ai)}
+html.kc-nav-rail nav.tabs .tab[aria-selected="true"] b{font-weight:700}
+html.kc-nav-rail .tab-ic{display:block;line-height:0}
+html.kc-nav-rail .tab-ind{display:none}
+html.kc-nav-rail .tabs-brand{display:flex;position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:0;right:0;justify-content:center}
+html.kc-nav-rail .tabs-brand b{display:none}
+html.kc-nav-rail .tabs-brand .logo{width:32px;height:40px}
+html.kc-nav-rail .tabs-dot{display:grid;place-items:center;position:absolute;bottom:20px;left:50%;width:40px;height:40px;transform:translateX(-50%)}
+/* phone and tablet portrait: floating bar at the bottom */
+html.kc-nav-bottom nav.tabs{position:fixed;top:auto;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 24px));transform:translateX(-50%);z-index:30;border:1px solid var(--line);border-radius:36px;background:color-mix(in srgb,var(--surface) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 30px -12px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.22,.9,.24,1),opacity .25s}
+html.kc-nav-bottom nav.tabs .wrap{max-width:none;padding:6px;gap:2px}
+html.kc-nav-bottom nav.tabs .tab{min-height:56px;padding:6px 0;border:0;border-radius:28px;gap:2px;justify-content:center;transition:background .25s,color .25s}
+html.kc-nav-bottom nav.tabs .tab small{display:none}
+html.kc-nav-bottom nav.tabs .tab b{font-size:.7rem;font-weight:500}
+html.kc-nav-bottom nav.tabs .tab[aria-selected="true"]{background:var(--ai);color:#fff}
+html.kc-nav-bottom nav.tabs .tab[aria-selected="true"] b{font-weight:700}
+html.kc-nav-bottom .tab-ic{display:block;line-height:0}
+html.kc-nav-bottom .tab-ind{display:none}
+html.kc-nav-bottom .tab-badge{position:absolute;margin:-30px 0 0 18px}
+html.kc-nav-bottom main.wrap{padding-bottom:120px}
+html.kc-nav-bottom .toast,html.kc-nav-bottom #kc-upd{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+html.kc-nav-bottom body.tools-on nav.tabs,html.kc-nav-bottom.kc-insession nav.tabs,html.kc-nav-bottom.kc-typing nav.tabs,html.kc-nav-bottom body.lib-open nav.tabs{transform:translate(-50%,calc(100% + 30px));opacity:0;pointer-events:none}
+html.kc-nav-bottom body.tools-on .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+@media (prefers-reduced-motion:reduce){html.kc-nav-bottom nav.tabs,html.kc-nav-top .tabs-brand,html.kc-nav-top .tabs-dot{transition:none}}
 /* Dec 7 (option A): deck carousel + settings chips + neater stubborn card */
 .rv7-l,.rv7-r{min-width:0}
 .dk{position:relative;margin:0 -4px}
-.dk-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.dk-track{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .dk-track{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:10px calc(50% - min(220px,41%)) 18px}
 .dk-track::-webkit-scrollbar{display:none}
 .dk-card{flex:0 0 min(440px,82%);scroll-snap-align:center;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:0 18px 34px -24px rgba(28,34,32,.45);transform:scale(.92);opacity:.5;transition:transform .35s cubic-bezier(.22,.9,.24,1),opacity .3s;cursor:pointer}
@@ -2634,13 +2680,15 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
 </div></header>
 
 <nav class="tabs" aria-label="Sections">
+  <button type="button" class="tabs-brand" id="tabs-brand" aria-label="Back to top"><svg class="logo" viewBox="0 0 48 60" aria-hidden="true"><rect x="11" y="6" width="33" height="46" rx="3" fill="var(--logo-back)"/><rect x="6" y="3" width="35" height="48" rx="4" fill="var(--logo)"/><rect x="19" y="10" width="16" height="22" rx="1.5" fill="var(--logo-page)"/><text x="27" y="26.5" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="700" font-size="13" fill="var(--logo)">言</text><path d="M31 51v8l3.5-2.6L38 59v-8z" fill="var(--logo-ribbon)"/></svg><b lang="ja"><ruby>言葉帳<rt>ことばちょう</rt></ruby></b></button>
+  <button type="button" class="pill-face tabs-dot" id="tabs-dot" aria-label="Sync status"><span class="sync-dot"></span></button>
   <div class="wrap" role="tablist"><span class="tab-ind" id="tab-ind" aria-hidden="true"></span>
-    <button class="tab" role="tab" data-tab="add"><b>Home</b><small lang="ja">ホーム</small></button>
-    <button class="tab" role="tab" data-tab="words"><b>Words<span class="tab-badge" id="words-badge" hidden></span></b><small lang="ja">単語</small></button>
-    <button class="tab" role="tab" data-tab="review"><b>Review</b><small lang="ja">復習</small></button>
-    <button class="tab" role="tab" data-tab="journal"><b>Journal</b><small lang="ja">日記</small></button>
-    <button class="tab" role="tab" data-tab="grammar"><b>Grammar</b><small lang="ja">文法</small></button>
-    <button class="tab" role="tab" data-tab="library"><b>Library</b><small lang="ja">図書館</small></button>
+    <button class="tab" role="tab" data-tab="add"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><b>Home</b><small lang="ja">ホーム</small></button>
+    <button class="tab" role="tab" data-tab="words"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg></i><b>Words<span class="tab-badge" id="words-badge" hidden></span></b><small lang="ja">単語</small></button>
+    <button class="tab" role="tab" data-tab="review"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="13" height="16" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v13"/><path d="M8 13l2 2 4-4"/></svg></i><b>Review</b><small lang="ja">復習</small></button>
+    <button class="tab" role="tab" data-tab="journal"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M15 3v8l-2-1.5L11 11V3"/></svg></i><b>Journal</b><small lang="ja">日記</small></button>
+    <button class="tab" role="tab" data-tab="grammar"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></i><b>Grammar</b><small lang="ja">文法</small></button>
+    <button class="tab" role="tab" data-tab="library"><i class="tab-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.7 1-3.6 14.3-3.7-1z"/></svg></i><b>Library</b><small lang="ja">図書館</small></button>
   </div>
 </nav>
 
@@ -2952,7 +3000,7 @@ function renderStatus(){
       '<div class="sync-sub">'+(S.loading?'Syncing…':'Synced '+S.lastSync.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))+'</div>';
   } else {cls="busy";body='<div class="sync-main">Connecting</div><div class="sync-sub">Reaching your sheet…</div>';}
   el.innerHTML='<div class="sync-txt">'+body+'</div>'+btns;
-  var face=$("#sync-face"); face.className="pill-face st-"+cls;
+  var face=$("#sync-face"); face.className="pill-face st-"+cls; var td=$("#tabs-dot"); if(td) td.className="pill-face tabs-dot st-"+cls;
   var lab=cls==="ok"?"Synced. Tap for details":cls==="err"?"Sync problem. Tap for details":"Syncing"; face.title=lab; face.setAttribute("aria-label",lab);
   if(S.error) el.title=String(sheetErr(S.error)).replace(/<[^>]+>/g,"");
   sizePill($("#sync-pill"));
@@ -2962,6 +3010,29 @@ function indRect(t){var b=document.querySelector('.tab[data-tab="'+t+'"]'); if(!
 function placeInd(r,trans){var el=$("#tab-ind"); if(!el) return; el.style.transition=trans||"none"; el.style.transform="translateX("+r.x+"px)"; el.style.width=r.w+"px";}
 
 window.addEventListener("resize",function(){placeInd(indRect(S.tab));});
+/* Dec 8: the section bar follows the screen. Laptop: the tabs stay on top and the logo and sync dot slide into them once the
+   big header scrolls away. Tablet landscape: a rail on the left. Phone and tablet portrait: a floating bar at the bottom,
+   which slides away while journal tools, a flashcard session or the keyboard are open. */
+function navSession(){ document.documentElement.classList.toggle("kc-insession",S.tab==="review"&&!!S.deck); }
+(function(){
+  var root=document.documentElement, mode="";
+  function pick(){
+    var w=window.innerWidth, h=window.innerHeight, coarse=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+    var m=(coarse&&w>h&&w>=900)?"rail":(w<900||coarse)?"bottom":"top";
+    if(m===mode) return; mode=m;
+    root.classList.remove("kc-nav-top","kc-nav-rail","kc-nav-bottom"); root.classList.add("kc-nav-"+m);
+    requestAnimationFrame(function(){ if(typeof S!=="undefined"&&S.tab) placeInd(indRect(S.tab)); });
+  }
+  pick(); window.addEventListener("resize",pick); window.addEventListener("orientationchange",function(){ setTimeout(pick,200); });
+  var hd=document.querySelector("header.top");
+  function slim(){ if(hd) root.classList.toggle("kc-slim",window.scrollY>hd.offsetHeight*0.6); }
+  window.addEventListener("scroll",slim,{passive:true}); slim();
+  document.addEventListener("focusin",function(e){ var t=e.target; if(t&&(t.tagName==="TEXTAREA"||t.isContentEditable||(t.tagName==="INPUT"&&!/^(checkbox|radio|range|button|submit)$/.test(t.type)))) root.classList.add("kc-typing"); });
+  document.addEventListener("focusout",function(){ setTimeout(function(){ var t=document.activeElement; if(!t||!(t.tagName==="TEXTAREA"||t.tagName==="INPUT"||t.isContentEditable)) root.classList.remove("kc-typing"); },50); });
+  var tb=document.getElementById("tabs-brand"); if(tb) tb.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+  var dt=document.getElementById("tabs-dot"); if(dt) dt.addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){ var f=document.getElementById("sync-face"); if(f) f.click(); },450); });
+})();
+
 function renderTab(t){
   if(t==="review") S.animLevel=true;
   if(t==="words"&&S.homeAdd){ S.homeAdd=false; returnAddBox(); }
@@ -2989,7 +3060,7 @@ function setTab(t,opts){
   S.prevTab=t;
   if(!opts.keepInd) placeInd(indRect(lit), from>-1?"transform .3s "+EASE_IND+", width .3s "+EASE_IND:"none");
   if(!opts.noRender) renderTab(t);
-  updateDock();
+  updateDock(); navSession();
 }
 function renderAll(){renderStatus();checkDup();renderHome();if(S.tab==="grammar")renderGrammar();if(S.tab==="words")renderWords();if(S.tab==="review")renderReview();if(S.tab==="journal"){renderComposer();renderEntries();}if(S.tab==="library")renderLibrary();}
 
@@ -3858,6 +3929,7 @@ function rvStartG(t){
   else { S.qsel=t; store("kc-qsel",t); quizStart(t); }
 }
 function renderReview(){
+  navSession();
   var el=$("#review");
   if(!S.loaded){el.innerHTML='<p class="empty">'+(S.noMcp?"Connect your notebook to review your words.":"Loading your words…")+'</p>';return;}
   if(!S.deck){
