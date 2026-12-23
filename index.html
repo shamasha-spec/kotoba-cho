@@ -6869,7 +6869,7 @@ gEl.addEventListener("click",async function(e){
 (function(){
   var TABS=window.KC_LEARNER?["add","words","review"]:["add","words","review","journal"]; /* Dec 5: Grammar lives under Review */
   if(libOwner()){ TABS.push("library"); TABS=TABS.filter(function(k){ return k!=="journal"; }); } /* Dec 5: the journal lives in the Library */
-  var BLOCK="select,.card,.dock,.ladder,.sheet,.theme-pick,.shelf,.mt-row,.gq-track,.dk";
+  var BLOCK="select,.card,.dock,.ladder,.sheet,.theme-pick,.shelf,.sh-row,.mt-row,.gq-track,.dk";
   var mainEl=$("main"), nav=$("nav.tabs");
   var g=null, raf=0, EASE="cubic-bezier(.22,.8,.24,1)";
   function cleanup(){
