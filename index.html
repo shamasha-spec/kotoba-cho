@@ -7249,7 +7249,7 @@ function libJournalHtml(){
     '<span class="lib-meta">'+(n?n+(n===1?' entry':' entries')+(t?' · newest: <span lang="ja">'+t+'</span>':''):'Write your first entry')+'</span></button>';
 }
 function libShelf(k,head,items){ var on=!!LIB.all[k];
-  return '<section class="lib-shelf" data-shelf="'+k+'"><div class="sh-h">'+head+'<button type="button" class="linkbtn sh-all" data-act="lib-all" aria-expanded="'+on+'"'+(on?'':' hidden')+'>'+(on?'Show less':'See all ›')+'</button></div><div class="'+(on?'sh-grid':'sh-row')+'">'+items+'</div><div class="sh-ledge" aria-hidden="true"><i hidden></i></div></section>'; }
+  return '<section class="lib-shelf" data-shelf="'+k+'"><div class="sh-h">'+head+'<button type="button" class="linkbtn sh-all" data-act="lib-all" aria-expanded="'+on+'"'+(on?'':' lang="ja" hidden')+'>'+(on?'Show less':'すべて ›')+'</button></div><div class="'+(on?'sh-grid':'sh-row')+'">'+items+'</div><div class="sh-ledge" aria-hidden="true"><i hidden></i></div></section>'; }
 /* Dec 23: the marker on the ledge follows the shelf. See all is only offered when some books are out of sight. */
 function libShelfMark(row){
   var sec=row.parentNode, w=row.clientWidth, sw=row.scrollWidth, more=sw>w+1, m=sec.querySelector(".sh-ledge i");
@@ -7266,7 +7266,7 @@ function libShelfAll(sec){
   var a=pos(), h0=box.offsetHeight;
   box.getAnimations({subtree:true}).forEach(function(x){ x.cancel(); });
   LIB.all[k]=on; box.className=on?"sh-grid":"sh-row"; box.scrollLeft=0;
-  btn.setAttribute("aria-expanded",String(on)); btn.textContent=on?"Show less":"See all ›";
+  btn.setAttribute("aria-expanded",String(on)); btn.textContent=on?"Show less":"すべて ›"; btn.lang=on?"en":"ja";
   if(!on) libShelfMark(box);
   if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   var z=pos(), h1=box.offsetHeight, R=box.getBoundingClientRect(), T={duration:450,easing:"cubic-bezier(.22,.9,.24,1)"};
