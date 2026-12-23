@@ -2692,6 +2692,16 @@ html[data-theme="light"] .jx,html[data-theme="reading"] .jx{--jx-mid:#7A5B12;--j
 .lib-home .lib-cover.bk,.ls-hd .lib-cover.bk{width:58px;height:82px}
 .ls-hd .lib-cover.bk{width:56px;height:80px}
 .lib-home .lib-cover.bk .bk-t,.lib-home .lib-cover.bk .bk-badge,.lib-home .lib-cover.bk .bk-vol,.lib-home .lib-cover.bk .bk-seal,.ls-hd .lib-cover.bk .bk-t,.ls-hd .lib-cover.bk .bk-badge,.ls-hd .lib-cover.bk .bk-vol,.ls-hd .lib-cover.bk .bk-seal{display:none}
+/* Dec 23: shelves glide and settle on a book, the ledge shows how far along you are, and See all opens the shelf into rows */
+.lib-shelf .sh-row{scroll-snap-type:x proximity;scroll-padding:0 26px;overscroll-behavior-x:contain}
+.lib-shelf .sh-row .lib-book{scroll-snap-align:start}
+.sh-ledge i{position:absolute;left:0;top:3px;height:4px;border-radius:2px;background:var(--matcha);will-change:transform}
+.sh-h .sh-all{margin-left:auto;align-self:center;flex:none}
+.sh-h .sh-all[hidden]{display:none}
+.lib-shelf .sh-grid{--pt:26px;display:grid;grid-template-columns:repeat(auto-fill,124px);justify-content:space-between;gap:48px 26px;padding:var(--pt) 26px 14px;border-radius:18px;box-shadow:inset 0 14px 22px -12px color-mix(in srgb,var(--ink) 40%,transparent);background:repeating-linear-gradient(transparent 0 176px,color-mix(in srgb,var(--ink) 18%,var(--paper)) 176px 186px,color-mix(in srgb,var(--ink) 9%,var(--paper)) 186px 192px,transparent 192px 224px) 0 var(--pt) no-repeat,color-mix(in srgb,var(--ink) 3%,var(--paper))}
+.lib-shelf[data-shelf="ser"] .sh-grid{grid-template-columns:repeat(auto-fill,minmax(0,290px))}
+.lib-shelf .sh-grid+.sh-ledge{display:none}
+@media (max-width:600px){.lib-shelf .sh-row{scroll-padding:0 16px}.lib-shelf .sh-grid{--pt:22px;gap:48px 22px;padding:var(--pt) 16px 12px}}
 @media (max-width:600px){.lib-shelf .sh-row{gap:22px;padding:22px 16px 12px}.lib-cont .lc-w{display:none}}
 </style>
 <script>
@@ -7133,7 +7143,7 @@ document.addEventListener("visibilitychange",function(){
 /* ---------- Phase 6 (Oct 2026): Library. PDFs from the "Kotoba-chō Library" Drive folder, owner only.
    The shelf list is cached in kc-lib-list. Your page per book is kept on this device in kc-lib-pos.
    The open book is kept in memory for this session only. ---------- */
-var LIB={books:recall("kc-lib-list"),loading:false,err:"",asked:false,max:30,bytes:{},open:null,jsP:null,zoom:+(recall("kc-lib-zoom")||1)||1,
+var LIB={all:{},books:recall("kc-lib-list"),loading:false,err:"",asked:false,max:30,bytes:{},open:null,jsP:null,zoom:+(recall("kc-lib-zoom")||1)||1,
   tool:"read",hc:recall("kc-lib-hl")||"y",pc:recall("kc-lib-pen")||"red",marks:{},hist:[],redo:[],card:null,note:null,drag:null,sawPen:false};
 var PDFJS_BASE="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 var LIB_COLORS=["#2C4870","#2B7A78","#A63A4A","#56752C","#8B5A3C","#6A4C93","#3F6187"];
@@ -7238,7 +7248,36 @@ function libJournalHtml(){
     '<span class="lib-name"><span lang="ja">'+rubyText("日記(にっき)")+'</span> Journal</span>'+
     '<span class="lib-meta">'+(n?n+(n===1?' entry':' entries')+(t?' · newest: <span lang="ja">'+t+'</span>':''):'Write your first entry')+'</span></button>';
 }
-function libShelf(head,items){ return '<section class="lib-shelf"><div class="sh-h">'+head+'</div><div class="sh-row">'+items+'</div><div class="sh-ledge" aria-hidden="true"></div></section>'; }
+function libShelf(k,head,items){ var on=!!LIB.all[k];
+  return '<section class="lib-shelf" data-shelf="'+k+'"><div class="sh-h">'+head+'<button type="button" class="linkbtn sh-all" data-act="lib-all" aria-expanded="'+on+'"'+(on?'':' hidden')+'>'+(on?'Show less':'See all ›')+'</button></div><div class="'+(on?'sh-grid':'sh-row')+'">'+items+'</div><div class="sh-ledge" aria-hidden="true"><i hidden></i></div></section>'; }
+/* Dec 23: the marker on the ledge follows the shelf. See all is only offered when some books are out of sight. */
+function libShelfMark(row){
+  var sec=row.parentNode, w=row.clientWidth, sw=row.scrollWidth, more=sw>w+1, m=sec.querySelector(".sh-ledge i");
+  if(!w) return;
+  sec.querySelector(".sh-all").hidden=!more; m.hidden=!more; if(!more) return;
+  var L=m.parentNode.clientWidth, mw=Math.max(36,L*w/sw), p=Math.max(0,Math.min(1,row.scrollLeft/(sw-w)));
+  m.style.width=mw+"px"; m.style.transform="translate3d("+(L-mw)*p+"px,0,0)";
+}
+function libShelfFit(){ document.querySelectorAll("#library .sh-row").forEach(libShelfMark); }
+/* the books glide from the shelf to their place in the rows, and back */
+function libShelfAll(sec){
+  var k=sec.dataset.shelf, box=sec.querySelector(".sh-row,.sh-grid"), btn=sec.querySelector(".sh-all"), books=[].slice.call(box.children), on=!LIB.all[k];
+  var pos=function(){ return books.map(function(b){ return b.getBoundingClientRect(); }); };
+  var a=pos(), h0=box.offsetHeight;
+  box.getAnimations({subtree:true}).forEach(function(x){ x.cancel(); });
+  LIB.all[k]=on; box.className=on?"sh-grid":"sh-row"; box.scrollLeft=0;
+  btn.setAttribute("aria-expanded",String(on)); btn.textContent=on?"Show less":"See all ›";
+  if(!on) libShelfMark(box);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  var z=pos(), h1=box.offsetHeight, R=box.getBoundingClientRect(), T={duration:450,easing:"cubic-bezier(.22,.9,.24,1)"};
+  box.animate([{height:h0+"px",overflow:"hidden",boxSizing:"border-box"},{height:h1+"px",overflow:"hidden",boxSizing:"border-box"}],T);
+  books.forEach(function(b,i){
+    var out=on?a[i].left>=R.right||a[i].right<=R.left:z[i].left>=R.right; /* was, or will be, out of sight on the shelf */
+    var dx=Math.max(-R.width,Math.min(R.width,a[i].left-z[i].left)), dy=a[i].top-z[i].top;
+    if(on&&out) b.animate([{opacity:0,transform:"translateY(-24px)"},{opacity:1,transform:"none"}],T);
+    else if(!out) b.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"none"}],T);
+  });
+}
 /* 読みかけ: the book or chapter you opened last, one tap to carry on */
 function libContHtml(pos){
   var best=null, bp=null; libAll().forEach(function(x){ var p=pos[x.id]; if(p&&p.at&&p.n&&(!bp||p.at>bp.at)){ best=x; bp=p; } });
@@ -7258,16 +7297,22 @@ function renderLibrary(){
   if(LIB.err) h+='<div class="msg err">'+LIB.err+'</div><div style="height:14px"></div>';
   h+=libContHtml(pos);
   var SER=(B||[]).filter(function(b){ return b.series; }), ONE=(B||[]).filter(function(b){ return !b.series; });
-  if(SER.length) h+=libShelf('<b lang="ja">シリーズ</b><span>Collections · '+SER.length+'</span>',SER.map(function(b){ return libBookHtml(b,pos[b.id]); }).join(""));
-  h+=libShelf('<b lang="ja">'+rubyText("本(ほん)")+'</b><span>Books and notes · '+(ONE.length+1)+'</span>',libJournalHtml()+ONE.map(function(b){ return libBookHtml(b,pos[b.id]); }).join(""));
+  if(SER.length) h+=libShelf("ser",'<b lang="ja">シリーズ</b><span>Collections · '+SER.length+'</span>',SER.map(function(b){ return libBookHtml(b,pos[b.id]); }).join(""));
+  h+=libShelf("one",'<b lang="ja">'+rubyText("本(ほん)")+'</b><span>Books and notes · '+(ONE.length+1)+'</span>',libJournalHtml()+ONE.map(function(b){ return libBookHtml(b,pos[b.id]); }).join(""));
   if(!B&&LIB.loading) h+='<p class="lib-meta" style="margin-top:14px">Opening your shelf…</p>';
   else if(B&&!B.length) h+='<div class="lib-empty" style="margin-top:18px"><b>No PDFs yet</b>Put a PDF in the <i>Kotoba-chō Library</i> folder in your Google Drive, then tap refresh.</div>';
+  var at={}; el.querySelectorAll(".sh-row").forEach(function(r){ at[r.parentNode.dataset.shelf]=r.scrollLeft; });
   el.innerHTML=h;
+  el.querySelectorAll(".sh-row").forEach(function(r){ r.scrollLeft=at[r.parentNode.dataset.shelf]||0; }); /* a refresh keeps your place on the shelf */
+  libShelfFit();
 }
+$("#library").addEventListener("scroll",function(e){ var r=e.target; if(r.classList&&r.classList.contains("sh-row")) requestAnimationFrame(function(){ if(r.isConnected&&r.className==="sh-row") libShelfMark(r); }); },{passive:true,capture:true});
+if(window.ResizeObserver) new ResizeObserver(libShelfFit).observe($("#library")); /* turning the tablet, or the tab coming into view */
 $("#library").addEventListener("click",function(e){
   var a=e.target.closest("[data-act]"); if(!a) return;
   if(a.dataset.act==="lib-rmall"){ if(LOFF.rm!=="all"){ LOFF.rm="all"; renderLibrary(); setTimeout(function(){ if(LOFF.rm==="all"){ LOFF.rm=null; renderLibrary(); } },4000); return; } LOFF.rm=null; libOffDel(Object.keys(LOFF.ids)).then(function(){ renderLibrary(); toast("Saved books removed from this device."); }); return; }
   if(a.dataset.act==="lib-refresh") libLoad(true);
+  else if(a.dataset.act==="lib-all") libShelfAll(a.closest(".lib-shelf"));
   else if(a.dataset.act==="lib-open") libOpen(a.dataset.id);
   else if(a.dataset.act==="lib-series") libSeries(a.dataset.id);
   else if(a.dataset.act==="lib-journal"){ hopEl(a); setTimeout(function(){ setTab("journal"); window.scrollTo(0,0); },160); }
